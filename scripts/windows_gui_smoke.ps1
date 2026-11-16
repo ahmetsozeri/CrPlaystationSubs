@@ -61,3 +61,6 @@ try {
     $report | ConvertTo-Json -Depth 3 | Write-Host
 }
 if ($report.status -ne 'passed_frozen_windows_ui_host') { exit 2 }
+# PowerShell may inherit a stale LASTEXITCODE from a previous native command.
+# Report success deterministically after all host GUI assertions pass.
+exit 0
