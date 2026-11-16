@@ -47,9 +47,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     steps:
+      # Latest source/test scripts; the APK remains the already verified
+      # native binary from run 43945725935. This CI does not rebuild it.
       - uses: actions/checkout@v4
-        with:
-          ref: 90027dccbe7183f4067b72f7ba22c95dba01e0eb
       - name: Enable emulator hardware acceleration on GitHub runner
         shell: bash
         run: |
