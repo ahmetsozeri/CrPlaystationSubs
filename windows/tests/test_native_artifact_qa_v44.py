@@ -59,6 +59,17 @@ class ArtifactIdentityTests(unittest.TestCase):
         self.assertTrue(result['sdk_aapt2_verified'])
 
     @patch('verify_release.subprocess.run')
+    def test_aapt2_inlined_minimum_sdk_is_still_checked(self, runner):
+        result_text = BADGING.replace("sdkVersion:'26'", "uses-sdk: sdkVersion:'26'")
+        runner.return_value = Mock(returncode=0, stdout=result_text)
+        result = verify_apk_identity(self.apk, self.aapt2, self.gradle)
+        self.assertEqual(result['min_sdk'], 26)
+        runner.return_value = Mock(returncode=0, stdout=result_text.replace(
+            "sdkVersion:'26'", "sdkVersion:'28'"))
+        with self.assertRaisesRegex(ValueError, 'differs'):
+            verify_apk_identity(self.apk, self.aapt2, self.gradle)
+
+    @patch('verify_release.subprocess.run')
     def test_old_wrong_or_unreadable_apk_rejected(self, runner):
         for text in (
             BADGING.replace('versionCode=\'44\'', 'versionCode=\'43\''),
