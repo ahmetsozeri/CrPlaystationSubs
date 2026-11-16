@@ -57,6 +57,11 @@ jobs:
         run: |
           $signer = Join-Path $env:ANDROID_HOME 'build-tools\35.0.0\apksigner.bat'
           $aapt2 = Join-Path $env:ANDROID_HOME 'build-tools\35.0.0\aapt2.exe'
+          Write-Host 'Android SDK aapt2 identity evidence:'
+          & $aapt2 dump badging ./release/CrPlaystationSubs_TV_debug.apk |
+            Where-Object { $_ -match 'sdk|package:' } |
+            Select-Object -First 12 |
+            ForEach-Object { Write-Host $_ }
           & python ./windows/verify_release.py --release ./release --write --apksigner $signer --aapt2 $aapt2
           if ($LASTEXITCODE -ne 0) { throw 'Native integrity failed; no release published' }
           & python ./scripts/package_verified_native.py --release ./release --output ./CrPlaystationSubs_NATIVE_RELEASE.zip
