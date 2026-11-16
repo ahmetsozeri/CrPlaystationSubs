@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "windows"))
 from crps.lan import EventBus, LanServer
 from crps.contracts import TvEvent, new_session, now_epoch_ms
-from android_emulator_smoke import adb, tap_control, get_ui, overlay_attached
+from android_emulator_smoke import adb, tap_control, get_ui, overlay_window_registered
 from android_visible_overlay_evidence import capture_visible_text, foreground_changed_from_tv
 
 PKG = "com.crplaystationsubs.tv"
@@ -110,9 +110,11 @@ def run(output):
         if not evidence["different_foreground_app"]:
             raise RuntimeError("TV setup remains foreground, cross-app overlay untested")
         windows = adb("shell", "dumpsys", "window", "windows", timeout=25)
-        evidence["real_overlay_on_other_app"] = overlay_attached(windows)
-        if not evidence["real_overlay_on_other_app"]:
-            raise RuntimeError("Android overlay window is not attached over launcher")
+        evidence["registered_overlay_on_other_app"] = overlay_window_registered(windows)
+        if not evidence["registered_overlay_on_other_app"]:
+            raise RuntimeError("Android overlay window is not registered over launcher")
+        # Before any SHOW event the TextView is intentionally INVISIBLE.
+        # Only screenshot OCR after the LAN ACK may claim visible pixels.
         # The transport is real, the test caption is deliberately synthetic.
         # Nothing here is a substitute for the model's separate Windows tests.
         orig = new_session()
