@@ -247,10 +247,33 @@ if (-not $SkipNeuralAcceptance) {
         Write-Host 'Native EXE 3/3 synthetic text inputs reached CaptionEngine within production 1600 ms.'
     }
     Write-Host 'Native EXE real CT2 -> CaptionEngine -> PIN-paired localhost HTTP ACK passed.'
+
+    # Real Windows visible desktop HWND pixels are captured by the same
+    # WindowScreenSource used by the app; other-window occlusion is rejected.
+    # This is NOT real PS5 capture or physical ONVO HDMI evidence.
+    $visibleReport = Join-Path $app 'WINDOW_CAPTURE_BINARY_SELFTEST.json'
+    Invoke-BoundedFrozenCheck -BinaryPath $binary -Arguments (
+        '--visible-window-selfcheck-out "' + $visibleReport + '"') `
+        -ReportPath $visibleReport -MaxSeconds 240
+    $visible = Get-Content -LiteralPath $visibleReport -Raw | ConvertFrom-Json
+    if ($visible.status -ne 'passed' -or
+        $visible.real_visible_windows_pixels_tested -ne $true -or
+        $visible.real_win32_occlusion_rejection -ne $true -or
+        $visible.real_bundled_neural_translation -ne $true -or
+        $visible.sample_count -ne 2 -or
+        $visible.real_ps5_tested -ne $false -or
+        $visible.remote_play_video_verified -ne $false -or
+        $visible.onvo_external_hdmi_tested -ne $false -or
+        $visible.product_ready -ne $false) {
+        throw 'Real visible Windows HWND screen capture / MarianMT / occlusion acceptance FAILED'
+    }
+    Write-Host 'Real Win32 window -> ImageGrab -> Tesseract -> MarianMT -> CaptionEngine passed.'
+
 } else {
     # A development build must not inherit stale positive neural evidence.
     Remove-Item -LiteralPath (Join-Path $app 'NEURAL_BINARY_SELFTEST.json') -Force -ErrorAction SilentlyContinue
     Remove-Item -LiteralPath (Join-Path $app 'PIPELINE_BINARY_SELFTEST.json') -Force -ErrorAction SilentlyContinue
+    Remove-Item -LiteralPath (Join-Path $app 'WINDOW_CAPTURE_BINARY_SELFTEST.json') -Force -ErrorAction SilentlyContinue
     Write-Warning 'Neural and LAN pipeline acceptance deliberately SKIPPED; development-only EXE, not accepted.'
 }
 
