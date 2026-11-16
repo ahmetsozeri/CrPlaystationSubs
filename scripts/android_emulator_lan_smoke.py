@@ -17,7 +17,8 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "windows"))
 from crps.lan import EventBus, LanServer
 from crps.contracts import TvEvent, new_session, now_epoch_ms
-from android_emulator_smoke import adb, tap_control, get_ui
+from android_emulator_smoke import adb, tap_control, get_ui, overlay_attached
+from android_visible_overlay_evidence import capture_visible_text, foreground_changed_from_tv
 
 PKG = "com.crplaystationsubs.tv"
 
@@ -55,6 +56,7 @@ def run(output):
         "real_android_http_pairing": False,
         "real_android_foreground_listener": False,
         "real_android_ack_received": False,
+        "real_caption_pixels_over_other_android_app": False,
         "real_ps5_tested": False, "neural_model_tested_in_this_step": False,
         "external_hdmi_compositor_tested": False,
         "status": "blocked"
@@ -95,6 +97,17 @@ def run(output):
             time.sleep(0.5)
         if not evidence["real_android_foreground_listener"]:
             raise RuntimeError("Android TV caption listener is not running")
+        # ACKs alone are not proof of Android cross-app visibility.
+        adb("shell", "input", "keyevent", "3")  # HOME, not HDMI
+        time.sleep(1.0)
+        resumed = adb("shell", "dumpsys", "activity", "activities", timeout=25)
+        evidence["different_foreground_app"] = foreground_changed_from_tv(resumed, PKG)
+        if not evidence["different_foreground_app"]:
+            raise RuntimeError("TV setup remains foreground, cross-app overlay untested")
+        windows = adb("shell", "dumpsys", "window", "windows", timeout=25)
+        evidence["real_overlay_on_other_app"] = overlay_attached(windows)
+        if not evidence["real_overlay_on_other_app"]:
+            raise RuntimeError("Android overlay window is not attached over launcher")
         # The transport is real, the test caption is deliberately synthetic.
         # Nothing here is a substitute for the model's separate Windows tests.
         orig = new_session()
@@ -111,7 +124,15 @@ def run(output):
                 break
         if not evidence["real_android_ack_received"]:
             raise RuntimeError("Real Android overlay listener did not ACK a received LAN caption")
-        evidence["status"] = "passed_android_emulator_lan_ack_only"
+        # Verify visible pixels while another app is foreground. Window
+        # attachment plus LAN ACK is not enough to establish drawn captions.
+        rendered = capture_visible_text(output, "subtitle_over_launcher",
+                         expected=("TURKCE", "ALTYAZI", "DOGRULAMA"), minimum=2)
+        evidence["caption_screenshot_ocr"] = rendered
+        evidence["real_caption_pixels_over_other_android_app"] = rendered["visible_text_confirmed"]
+        if not evidence["real_caption_pixels_over_other_android_app"]:
+            raise RuntimeError("LAN ACK was received but subtitle pixels were invisible")
+        evidence["status"] = "passed_android_emulator_lan_ack_and_screenshot_only"
     except Exception as exc:
         evidence["error"] = type(exc).__name__ + ": " + str(exc)[:600]
     finally:
