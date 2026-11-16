@@ -1,0 +1,62 @@
+name: CrPlaystationSubs measured CPU subtitle deadline audit
+on:
+  push:
+    paths:
+      - '.github/workflows/native-latency-audit.yml'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  inspect:
+    runs-on: windows-2022
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          repository: ahmetsozeri/CrPlaystationSubs
+          run-id: 43895675299
+          github-token: ${{ github.token }}
+          name: crps-native-windows-exe
+          path: release/CrPlaystationSubs
+      - name: Audit actual packaged MarianMT inference and 1600ms live subtitle deadline
+        shell: pwsh
+        run: |
+          $d = './release/CrPlaystationSubs'
+          $pipeline = Get-Content (Join-Path $d 'PIPELINE_BINARY_SELFTEST.json') -Raw | ConvertFrom-Json
+          $neural = Get-Content (Join-Path $d 'NEURAL_BINARY_SELFTEST.json') -Raw | ConvertFrom-Json
+          $ocr = Get-Content (Join-Path $d 'BINARY_SELFTEST.json') -Raw | ConvertFrom-Json
+          if ($pipeline.status -ne 'passed' -or $neural.status -ne 'passed' -or $ocr.status -ne 'passed') {
+            throw 'Not all real frozen EXE functional tests passed'
+          }
+          $result = [ordered]@{
+            app = 'CrPlaystationSubs'
+            native_win_exe = $true
+            ocr_real = $true
+            neural_real = $true
+            lan_real_loopback = $true
+            realtime_deadline_ms = $pipeline.realtime_deadline_ms
+            realtime_trials = $pipeline.realtime_trials
+            realtime_shown = $pipeline.realtime_shown
+            realtime_latencies_ms = $pipeline.realtime_latencies_ms
+            realtime_engine_candidate = $pipeline.realtime_engine_candidate
+            neural_sample_inference_ms = $neural.inference_ms
+            real_ps5_confirmed = $false
+            actual_onvo_hdmi_confirmed = $false
+          }
+          $result | ConvertTo-Json -Depth 4 | Set-Content -Path ./native-latency-audit.json -Encoding utf8
+          $result | ConvertTo-Json -Depth 4
+          if ($pipeline.realtime_trials -ne 3 -or $pipeline.realtime_deadline_ms -ne 1600) {
+            throw 'Live deadline measurement missing'
+          }
+          if ($pipeline.realtime_shown -lt 3) {
+            Write-Warning 'This test host failed the live subtitle deadline. Build accepted, product speed not accepted.'
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crps-native-cpu-deadline-evidence
+          path: native-latency-audit.json
+          if-no-files-found: warn
+          retention-days: 7
