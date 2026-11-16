@@ -28,8 +28,7 @@ if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $video)) {
 $env:LOCALAPPDATA = Join-Path $destination 'empty-user-profile'
 New-Item -ItemType Directory -Force -Path $env:LOCALAPPDATA | Out-Null
 Remove-Item -LiteralPath $report -ErrorAction SilentlyContinue
-$arguments = ('--accept-video "' + $video + '" --left 0 --top 0 --width 850 --height 125 '
-            + '--fps 8 --seconds 22 --report "' + $report + '"')
+$arguments = "--accept-video `"$video`" --left 0 --top 0 --width 850 --height 125 --fps 8 --seconds 22 --report `"$report`""
 $proc = Start-Process -FilePath $exe -ArgumentList $arguments -WorkingDirectory (Split-Path -Parent $exe) -PassThru
 try {
     if (-not $proc.WaitForExit(150000)) {
