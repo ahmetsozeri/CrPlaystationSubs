@@ -56,15 +56,26 @@ def verify_apk_identity(apk: Path, aapt2: Path, source_gradle: Path) -> dict:
                             capture_output=True, text=True, timeout=45, check=False)
     if result.returncode != 0:
         raise ValueError('Android SDK aapt2 could not inspect downloaded APK')
-    package = re.search(r"^package:\s+name='([^']+)'\s+versionCode='([^']+)'\s+versionName='([^']+)'",
-                        result.stdout, flags=re.MULTILINE)
-    sdk = re.search(r"^sdkVersion:'([^']+)'", result.stdout, flags=re.MULTILINE)
-    target = re.search(r"^targetSdkVersion:'([^']+)'", result.stdout, flags=re.MULTILINE)
-    if (not package or not sdk or not target or
-            package.group(1) != app_id or package.group(2) != version_code or
-            package.group(3) != version_name or sdk.group(1) != min_sdk or
-            target.group(1) != target_sdk):
-        raise ValueError('Real APK package/version/Android SDK differs from source')
+    # aapt2 may interleave platformBuildVersionCode/compileSdkVersion
+    # attributes with package identity. Require actual field VALUES, but
+    # never depend on their presentation order inside the package line.
+    line = next((row.strip() for row in result.stdout.splitlines()
+                 if row.strip().startswith('package:')), '')
+    attributes = dict(re.findall(r"([A-Za-z][A-Za-z0-9_]*)='([^']*)'", line))
+    sdk = re.search(r"^sdkVersion:\\s*'([^']+)'", result.stdout, flags=re.MULTILINE)
+    target = re.search(r"^targetSdkVersion:\\s*'([^']+)'", result.stdout, flags=re.MULTILINE)
+    actual = {'package': attributes.get('name'),
+              'version_code': attributes.get('versionCode'),
+              'version_name': attributes.get('versionName'),
+              'min_sdk': sdk.group(1) if sdk else None,
+              'target_sdk': target.group(1) if target else None}
+    expected = {'package': app_id, 'version_code': version_code,
+                'version_name': version_name, 'min_sdk': min_sdk,
+                'target_sdk': target_sdk}
+    if actual != expected:
+        raise ValueError('Real APK package/version/Android SDK differs from source: '
+                         + ' observed=' + repr(actual)
+                         + ' expected=' + repr(expected))
     return {'package': app_id, 'version_code': int(version_code),
             'version_name': version_name, 'min_sdk': int(min_sdk),
             'target_sdk': int(target_sdk), 'sdk_aapt2_verified': True}
