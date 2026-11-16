@@ -5,10 +5,10 @@ param([switch]$Offline)
 $ErrorActionPreference = 'Stop'
 if (-not $env:ProgramFiles) { throw 'Windows Program Files path is unavailable' }
 
-function Test-CrpsJdk([string]$home) {
-    if ([string]::IsNullOrWhiteSpace($home)) { return $false }
-    $java = Join-Path $home 'bin\java.exe'
-    $javac = Join-Path $home 'bin\javac.exe'
+function Test-CrpsJdk([string]$jdkPath) {
+    if ([string]::IsNullOrWhiteSpace($jdkPath)) { return $false }
+    $java = Join-Path $jdkPath 'bin\java.exe'
+    $javac = Join-Path $jdkPath 'bin\javac.exe'
     if (-not (Test-Path -LiteralPath $java -PathType Leaf) -or
         -not (Test-Path -LiteralPath $javac -PathType Leaf)) { return $false }
     try {
