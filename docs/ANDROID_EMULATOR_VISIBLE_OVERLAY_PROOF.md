@@ -24,3 +24,20 @@ PS5 Remote Play are separate unresolved acceptance gates.
 
 CI: .github/workflows/pre-device-smoke.yml. Reuses the already compiled,
 signed v0.46 APK; it does not re-download MarianMT or rebuild the 390 MB EXE.
+
+
+## Actual Android 9 CI proof — passed, 2026-11-16
+
+GitHub Actions run 43956782456 completed both Windows desktop GUI and
+Android 9 emulator jobs successfully. The *real* emulator framebuffer
+showed HDMI/KATMAN/TESTI (3/3) over Android HOME, and the 60-second
+test overlay was automatically removed. The production Python LAN
+server paired via PIN, received a real Android ACK, and the actual
+Android HOME screenshot contained TURKCE/ALTYAZI/DOGRULAMA (3/3).
+
+Artifact ID 14272148481: crps-android9-emulator-evidence, SHA-256
+05462333f8b1a6647acd531a8a7365ebd9b8b3c35ff6f6b22d6a9e9a6c75a0e8.
+
+This is Android HOME compositing, not vendor HDMI input compositing.
+The TV proof phrase is synthetic and not an ONVO game subtitle.
+Real MarianMT Windows CI acceptance exists separately.
