@@ -65,10 +65,17 @@ jobs:
           github-token: ${{ github.token }}
           name: crps-native-android-apk
           path: release
-      - name: Verify Android 9 WindowManager evidence parser never invents overlays
+      - name: Verify Android WindowManager and actual screenshot proof parsers
         shell: bash
         run: |
           python3 -m unittest discover -s scripts -p 'test_android_emulator_smoke.py' -v
+          python3 -m unittest discover -s scripts -p 'test_android_visible_overlay_evidence.py' -v
+      - name: Install real screenshot OCR runtime
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr
+          tesseract --version
       - name: Boot actual Android 9 emulator and exercise TV setup + overlay
         uses: reactivecircus/android-emulator-runner@v2
         with:
