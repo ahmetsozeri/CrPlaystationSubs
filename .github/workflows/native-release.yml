@@ -1,5 +1,6 @@
 name: CrPlaystationSubs native EXE + Android APK
 
+# Native CI retry 2: avoid PowerShell automatic $HOME variable collision.
 # Explicit launch only. An ordinary source push must not repeatedly download a
 # 470 MB model or publish a development-only artifact by accident.
 on:
