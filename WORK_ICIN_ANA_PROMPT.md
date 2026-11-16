@@ -1,4 +1,4 @@
-
+## GÜNCEL DEVİR v0.47.0-dev — canlı Windows pencere OCR kabulü\nGerçek Win32 HWND/Tk pikselleri → üretim WindowScreenSource.grab → Tesseract OCR → paketli resmî CTranslate2 MarianMT → CaptionEngine 1600ms; ayrıca yabancı üst pencere altında CaptureOccluded doğrulaması zorunlu. Yeni start.py --visible-window-selfcheck-out ve release'de WINDOW_CAPTURE_BINARY_SELFTEST.json kapısı var. Linux host kaynak regresyonu 634/634 geçti; gerçek Windows CI sonucunu ayrıca doğrula ve APK+EXE'yi ancak native başarıdan sonra teslim et. Bu test PS5 Remote Play, ONVO haricî HDMI veya kullanıcının PC performansını kanıtlamaz. Fiziksel ONVO için kullanıcıya yalnız tek seferlik 60s HDMI katman denemesi yaptır.\n\n
 ## SON DURUM: Android 9 HOME üstü gerçek altyazı görünürlük kabulü
 
 16 Kasım 2026 run **43956782456 BAŞARILI**: Gerçek v0.46 APK,
