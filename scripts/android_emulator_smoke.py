@@ -166,6 +166,16 @@ def main():
         evidence["initial_screen_title"] = bool(find_control(get_ui(), "CrPlaystationSubs TV"))
         if not evidence["initial_screen_title"]:
             raise RuntimeError("MainActivity visible screen heading missing")
+        # Physically emulate the Android TV remote OK, NOT an on-screen touch.
+        adb("shell", "input", "keyevent", "23")  # DPAD_CENTER
+        time.sleep(0.7)
+        evidence["remote_dpad_ok_visible"] = bool(find_control(get_ui(), "OK algılandı"))
+        if not evidence["remote_dpad_ok_visible"]:
+            raise RuntimeError("TV remote DPAD_CENTER did not visibly activate KUMANDA TESTI")
+        evidence["pinned_permission_visible"] = bool(find_control(
+            get_ui(), "KATMAN İZNİ"))
+        if not evidence["pinned_permission_visible"]:
+            raise RuntimeError("TV permission feedback hidden on unscrolled screen")
         adb("shell", "appops", "set", PKG, "SYSTEM_ALERT_WINDOW", "allow")
         ops = adb("shell", "appops", "get", PKG, "SYSTEM_ALERT_WINDOW")
         evidence["overlay_permission_granted"] = "allow" in ops.lower()
