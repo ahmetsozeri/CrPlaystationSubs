@@ -1,3 +1,13 @@
+## v0.46.0-dev — İlk gerçek frozen Windows video + MarianMT kabulü
+
+Windows CI üzerinde paketli gerçek EXE'ye 9 saniyelik özgün MP4 verildi:
+71 FFmpeg karesi, 3 gerçek Tesseract OCR satırı, 3/3 yerel MarianMT
+çevirisi, p95 468 ms, üretim son tarihi 1600 ms.
+Kanıt: GitHub Actions 43944949539; testte PS5 ya da ONVO HDMI kullanılmadı.
+0.46 kaynaklarında model replay'den önce ısınıyor; yeni native EXE ayrıca
+yeniden derlenip doğrulanacak. Detay: docs/PRE_DEVICE_ACCEPTANCE_PHASE46.md.
+---
+
 ## Güncel kaynak v0.45.0-dev — gerçek cihazsız kabul testleri
 
 Video prova yolu üretimdeki CaptionEngine ile **aynı 1600 ms** zaman sınırını

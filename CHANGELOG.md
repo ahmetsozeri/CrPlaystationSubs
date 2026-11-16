@@ -1,3 +1,15 @@
+## v0.46.0-dev — Frozen Windows MP4→OCR→MarianMT native kabulü
+
+- Gerçek paketli Windows EXE özgün 9 saniyelik MP4 üzerinde FFmpeg→Tesseract
+  → pretrained MarianMT→CaptionEngine zincirini geçti (3/3, p95 468 ms).
+- Replay'de gerçek CTranslate2 modeli video başlamadan önce ısıtılıyor.
+  Test adapterları bu kanıtı taklit edemez.
+- Native CI sonrası aynı derleme run'ındaki EXE ile otomatik video sınaması;
+  Android 9 minSdk 26 / targetSdk 32 ve kaynak sürüm 0.46.0-dev.
+- Test ortamında FFmpeg ayrıca kuruldu; ayrı haricî HDMI compositor ve PS5
+  oynanış eşzamanlılığı fiziksel olarak doğrulanmadı.
+---
+
 ## 0.45.0-dev — 16 Kasım 2026 — Cihazsız son kabul zinciri
 
 - Gerçek video/FFmpeg/OCR/MarianMT prova yolu, canlı altyazının **1600 ms** geçerlilik süresini kullanır; önceki 1900 ms toleransı gerçek oynatımda geç kalan altyazıyı yanlışlıkla yeterli gösterebiliyordu. JSON kanıtına `live_caption_deadline_ms` eklendi.

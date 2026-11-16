@@ -1,3 +1,14 @@
+# EN GÜNCEL DEVİR — CrPlaystationSubs 0.46.0-dev
+
+Kaynak + resmî MarianMT + gerçek EXE/APK CI doğrulandı. 43944949539
+Windows frozen EXE ile özgün MP4'dan 71 FFmpeg kare/3 OCR/3 gerçek EN→TR
+CaptionEngine gösterimi, p95 468 ms. Yeni kaynak CT2'yi replay öncesi
+ısıtıyor. Native v0.46 derlemesi ve aynı-run Android 9/Windows testini izle.
+PS5 Remote Play+HDMI eşzamanlılığı ve ONVO haricî HDMI Android üst katmanı
+fiziksel olarak hala bilinmiyor. Kullanıcıya tekrar tekrar USB testi yaptırma.
+Son rapor: docs/PRE_DEVICE_ACCEPTANCE_PHASE46.md.
+---
+
 # GÜNCEL DEVİR — v0.45.0-dev, 16 Kasım 2026
 
 Önceki tüm kullanıcı kararları aynen geçerlidir. 0.45 sürümünde, özel Android

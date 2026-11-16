@@ -104,6 +104,14 @@ def rehearse(video: Path, region: CaptureRegion, settings, *, fps: float = 8,
     real_adapter = translator is None
     backend = settings.backend
     engine_adapter = local_neural_translator(settings) if real_adapter else translator
+    # Prewarm genuine CT2 kernels before the first video frame. Never treat
+    # an injected test translator as pretrained MarianMT evidence.
+    if real_adapter and settings.backend in ("ctranslate2", "hybrid"):
+        warm = getattr(engine_adapter, "warm_up", None)
+        if not callable(warm):
+            raise RuntimeError("Real CTranslate2 adapter cannot warm before video OCR")
+        progress("Gerçek yerel MarianMT modeli video öncesi ısıtılıyor…")
+        warm()
     history = _InMemoryHistory()
     bus = EventBus()
     # Capture aggregate numbers without retaining user-owned game dialogue

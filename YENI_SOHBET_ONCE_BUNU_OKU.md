@@ -1,3 +1,8 @@
+**EN GÜNCEL 0.46.0-dev.** Gerçek frozen Windows video/FFmpeg/OCR/MarianMT
+kanıtı Actions 43944949539 (3/3, p95 468ms), PS5 ve ONVO HDMI değil.
+Güncel detay docs/PRE_DEVICE_ACCEPTANCE_PHASE46.md. Önceki kararlar geçerli.
+---
+
 **GÜNCEL v0.45.0-dev:** Gerçek kaynak/güvenlik/cihazsız kabul ilerlemesi
 `docs/PRE_DEVICE_ACCEPTANCE_PHASE45.md` dosyasında. Önceki v0.44
 native EXE/APK başarısı geçerli; bu kaynak sürümünün yeni native iş akışı
