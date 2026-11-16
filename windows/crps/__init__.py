@@ -1,2 +1,2 @@
 """CrPlaystationSubs original Windows caption pipeline."""
-__version__ = "0.47.0-dev"
+__version__ = "0.48.0-dev"
