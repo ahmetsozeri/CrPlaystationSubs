@@ -1,4 +1,5 @@
 name: CrPlaystationSubs native EXE + Android APK
+# 0.47: actual Win32 HWND live pixels + OCR + CT2 + occlusion required before release.
 # 0.46: prewarmed CT2 video acceptance; real frozen MP4 smoke runs after native build.
 # 0.45: real source/video deadline and Android SDK35 minSdkVersion support.
 
@@ -91,6 +92,12 @@ jobs:
             throw 'Tesseract or real English OCR data not installed'
           }
           & $exe --version
+      - name: Validate new visible-window native proof and release manifest source contracts
+        shell: pwsh
+        run: |
+          $env:PYTHONPATH = "$env:GITHUB_WORKSPACE\windows;$env:GITHUB_WORKSPACE"
+          & python -m unittest windows.tests.test_visible_window_selftest_v48 windows.tests.test_release_integrity_v21 windows.tests.test_native_artifact_qa_v44 -q
+          if ($LASTEXITCODE -ne 0) { throw 'Real visible-window source contract tests failed' }
       - name: Install pinned weights, actually translate, build EXE and run frozen acceptance
         shell: pwsh
         run: |
@@ -100,7 +107,7 @@ jobs:
           & (Join-Path $env:GITHUB_WORKSPACE 'scripts/build_release_windows.ps1')
           if (-not $?) { throw 'Native EXE and frozen acceptance failed' }
           Set-Location $env:GITHUB_WORKSPACE
-          foreach ($name in @('BINARY_SELFTEST.json','NEURAL_BINARY_SELFTEST.json','PIPELINE_BINARY_SELFTEST.json')) {
+          foreach ($name in @('BINARY_SELFTEST.json','NEURAL_BINARY_SELFTEST.json','PIPELINE_BINARY_SELFTEST.json','WINDOW_CAPTURE_BINARY_SELFTEST.json')) {
             $report = Join-Path 'release/CrPlaystationSubs' $name
             if (-not (Test-Path $report)) { throw "Missing real binary report: $name" }
             $doc = Get-Content -LiteralPath $report -Raw | ConvertFrom-Json
