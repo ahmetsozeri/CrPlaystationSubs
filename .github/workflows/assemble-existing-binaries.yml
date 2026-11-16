@@ -1,0 +1,65 @@
+name: CrPlaystationSubs verified native delivery from successful binary jobs
+# Pinned to the first fully successful real Windows and Android binary build.
+# Only assembly validation is retried; the 470 MB source model and PyInstaller
+# build are NOT repeated. This is NOT physical PS5/ONVO HDMI acceptance.
+on:
+  push:
+    paths:
+      - '.github/workflows/assemble-existing-binaries.yml'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  assemble:
+    runs-on: windows-2022
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK validation tools
+        shell: pwsh
+        run: |
+          sdkmanager 'build-tools;35.0.0' 'platforms;android-35'
+          if ($LASTEXITCODE -ne 0) { throw 'Android SDK tools not available' }
+      - uses: actions/download-artifact@v4
+        with:
+          repository: ahmetsozeri/CrPlaystationSubs
+          run-id: 43895675299
+          github-token: ${{ github.token }}
+          name: crps-native-windows-exe
+          path: release/CrPlaystationSubs
+      - uses: actions/download-artifact@v4
+        with:
+          repository: ahmetsozeri/CrPlaystationSubs
+          run-id: 43895675299
+          github-token: ${{ github.token }}
+          name: crps-native-android-apk
+          path: release
+      - name: Revalidate identity, real native reports and generate SHA256 delivery
+        shell: pwsh
+        run: |
+          $signer = Join-Path $env:ANDROID_HOME 'build-tools\35.0.0\apksigner.bat'
+          $aapt2 = Join-Path $env:ANDROID_HOME 'build-tools\35.0.0\aapt2.exe'
+          & python ./windows/verify_release.py --release ./release --write --apksigner $signer --aapt2 $aapt2
+          if ($LASTEXITCODE -ne 0) { throw 'Native integrity failed; no release published' }
+          & python ./scripts/package_verified_native.py --release ./release --output ./CrPlaystationSubs_NATIVE_RELEASE.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Native ZIP packaging failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CrPlaystationSubs-verified-EXE-APK-release
+          path: |
+            CrPlaystationSubs_NATIVE_RELEASE.zip
+            CrPlaystationSubs_NATIVE_RELEASE.zip.sha256
+          if-no-files-found: error
+          retention-days: 14
