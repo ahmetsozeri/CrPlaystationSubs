@@ -11,6 +11,7 @@ import android.graphics.Typeface;
 import android.view.ViewGroup;
 import android.view.Gravity;
 import android.view.View;
+import android.view.KeyEvent;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -30,6 +31,8 @@ public final class MainActivity extends Activity {
     private TextView state, styleState, hdmiEvidenceState, runtimeDiagnosticsState;
     private TextView permissionState;
     private int remoteTestCount;
+    private Button remoteTestButton;
+    private boolean initialRemoteFocusSet;
     private final SetupRequestGuard requests = new SetupRequestGuard();
 
     @Override public void onCreate(Bundle stateBundle) {
@@ -60,7 +63,10 @@ public final class MainActivity extends Activity {
             remoteTestCount++;
             showNotice("OK algılandı: " + remoteTestCount + " (kumanda çalışıyor)");
         });
-        root.addView(remoteTest);
+        // Keep first-time remote diagnostics permanently visible above the scroll.
+        remoteTest.setFocusableInTouchMode(true);
+        remoteTestButton = remoteTest;
+        outer.addView(remoteTest);
         root.addView(text("Bu test tepki verirse katman iznine ve HDMI testine geç.",
                 14, Color.WHITE));
 
@@ -130,7 +136,35 @@ public final class MainActivity extends Activity {
         outer.addView(scroll, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         setContentView(outer);
-        remoteTest.post(() -> remoteTest.requestFocus());
+        remoteTest.post(() -> focusInitialRemoteTest());
+    }
+
+    private void focusInitialRemoteTest() {
+        if (remoteTestButton != null && !initialRemoteFocusSet && hasWindowFocus()) {
+            initialRemoteFocusSet = remoteTestButton.requestFocus();
+        }
+    }
+
+    @Override public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        // onCreate may run before Android grants focus. Do not steal focus
+        // once the user has navigated into the PIN or permission controls.
+        if (hasFocus && !initialRemoteFocusSet && remoteTestButton != null) {
+            remoteTestButton.post(() -> focusInitialRemoteTest());
+        }
+    }
+
+    @Override public boolean dispatchKeyEvent(KeyEvent event) {
+        int code = event.getKeyCode();
+        // Only intercept OK/Enter on the diagnostic itself, or when no view
+        // owns focus. Never hijack a selected pairing or permissions button.
+        if ((code == KeyEvent.KEYCODE_DPAD_CENTER || code == KeyEvent.KEYCODE_ENTER) &&
+                remoteTestButton != null &&
+                (getCurrentFocus() == remoteTestButton || getCurrentFocus() == null)) {
+            if (event.getAction() == KeyEvent.ACTION_UP) remoteTestButton.performClick();
+            return true;
+        }
+        return super.dispatchKeyEvent(event);
     }
 
     @Override protected void onResume() {

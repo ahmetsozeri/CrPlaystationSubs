@@ -1,3 +1,7 @@
+## EN GÜNCEL ONVO v0.48.1-DP ADIMI
+
+ONVO'daki eski v0.47 düğmelere basıldığında tepki görünmedi. v0.48.0 Android 9 emülatöründe gerçek DPAD_CENTER kontrolü başarısız oldu (run 43970230188), APK derlemesi geçti. v0.48.1 ilk kumanda düğmesini üste sabitler, odak ve olay yönlendirmesini düzeltir, gerçek Android emülatörü için UI XML/PNG kanıtını zorunlu kılar. Emülatörde `OK algılandı` doğrulanmadan kullanıcıya USB testi yaptırma. HDMI haricî giriş desteği hâlâ bilinmiyor.
+
 ## GÜNCEL DEVİR v0.47.0-dev — canlı Windows pencere OCR kabulü\nGerçek Win32 HWND/Tk pikselleri → üretim WindowScreenSource.grab → Tesseract OCR → paketli resmî CTranslate2 MarianMT → CaptionEngine 1600ms; ayrıca yabancı üst pencere altında CaptureOccluded doğrulaması zorunlu. Yeni start.py --visible-window-selfcheck-out ve release'de WINDOW_CAPTURE_BINARY_SELFTEST.json kapısı var. Linux host kaynak regresyonu 634/634 geçti; gerçek Windows CI sonucunu ayrıca doğrula ve APK+EXE'yi ancak native başarıdan sonra teslim et. Bu test PS5 Remote Play, ONVO haricî HDMI veya kullanıcının PC performansını kanıtlamaz. Fiziksel ONVO için kullanıcıya yalnız tek seferlik 60s HDMI katman denemesi yaptır.\n\n
 ## SON DURUM: Android 9 HOME üstü gerçek altyazı görünürlük kabulü
 

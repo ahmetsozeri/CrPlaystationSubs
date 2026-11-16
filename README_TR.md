@@ -1,3 +1,5 @@
+> **17 Kasım 2026: ONVO v0.48.1 odak onarımı.** v0.48 Android 9 emülatöründe gerçek DPAD_CENTER kabulü başarısız oldu; v0.48.1 test düğmesini üste sabitleyerek pencere odağı ve güvenli OK/Enter işleme düzeltmesi içerir. Gerçek ONVO HDMI desteği hâlâ doğrulanmamıştır. Bkz. `docs/ONVO_V0481_REMOTE_FOCUS_FIX.md`.
+
 > **v0.47.0-dev — Windows gerçek pencere yakalama kabulü eklendi.** Tam kaynak regresyonu 634/634 başarılı (145 modül); bu sonuç native Windows kabulü değildir. EXE artık görünür HWND piksellerini Tesseract ile okuma, paketli MarianMT çevirisi, 1600ms CaptionEngine ve yabancı pencere örtme (CaptureOccluded) testini geçmeden release alamaz. Detay: docs/WINDOWS_REAL_WINDOW_CAPTURE_ACCEPTANCE_V47.md. Fiziksel ONVO HDMI ve PS5 HDMI+Remote Play testi henüz yapılmadı. Kullanıcı tek test yaptığında HDMI testinde yazıyı GÖRDÜM/GÖRMEDİM bildirecek.\n\n
 > **16 Kasım 2026 Android 9 gerçek piksel kabulü:** GitHub Actions
 > [43956782456](https://github.com/ahmetsozeri/CrPlaystationSubs/actions/runs/43956782456)

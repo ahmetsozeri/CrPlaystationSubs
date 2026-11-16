@@ -37,6 +37,14 @@ def get_ui():
         raise RuntimeError("UiAutomator returned no Android XML hierarchy")
     return ET.fromstring(xml[at:])
 
+def find_control_node(root, label):
+    for node in root.iter("node"):
+        title = node.attrib.get("text", "") or node.attrib.get("content-desc", "")
+        if label in title:
+            return node
+    return None
+
+
 def find_control(root, label):
     for node in root.iter("node"):
         title = node.attrib.get("text", "") or node.attrib.get("content-desc", "")
@@ -163,13 +171,30 @@ def main():
             raise RuntimeError("MainActivity did not start and remain running")
         evidence["activity_launched"] = True
         evidence["initial_activity_pid"] = process
-        evidence["initial_screen_title"] = bool(find_control(get_ui(), "CrPlaystationSubs TV"))
+        initial_ui = get_ui()
+        evidence["initial_screen_title"] = bool(find_control(initial_ui, "CrPlaystationSubs TV"))
         if not evidence["initial_screen_title"]:
             raise RuntimeError("MainActivity visible screen heading missing")
-        # Physically emulate the Android TV remote OK, NOT an on-screen touch.
-        adb("shell", "input", "keyevent", "23")  # DPAD_CENTER
-        time.sleep(0.7)
-        evidence["remote_dpad_ok_visible"] = bool(find_control(get_ui(), "OK algılandı"))
+        diagnostic = find_control_node(initial_ui, "KUMANDA TESTİ")
+        evidence["remote_button_in_hierarchy"] = diagnostic is not None
+        evidence["remote_button_initial_focus"] = (diagnostic.attrib.get("focused") == "true"
+                                                    if diagnostic is not None else False)
+        (args.output / "remote_before.xml").write_text(ET.tostring(initial_ui, encoding="unicode"), encoding="utf-8")
+        # A real DPAD_CENTER button event, NOT touch emulation.
+        adb("shell", "input", "keyevent", "23")
+        time.sleep(0.9)
+        after_ui = get_ui()
+        (args.output / "remote_after.xml").write_text(ET.tostring(after_ui, encoding="unicode"), encoding="utf-8")
+        evidence["remote_dpad_ok_visible"] = bool(find_control(after_ui, "OK algılandı"))
+        if not evidence["remote_dpad_ok_visible"]:
+            evidence["focused_after_ok"] = [
+                (node.attrib.get("text","")[:90],node.attrib.get("class",""))
+                for node in after_ui.iter("node") if node.attrib.get("focused") == "true"
+            ][:5]
+            screenshot = subprocess.run(["adb","exec-out","screencap","-p"],
+                                        capture_output=True, timeout=25)
+            if screenshot.returncode == 0 and screenshot.stdout.startswith(b"\x89PNG"):
+                (args.output / "remote_after.png").write_bytes(screenshot.stdout)
         if not evidence["remote_dpad_ok_visible"]:
             raise RuntimeError("TV remote DPAD_CENTER did not visibly activate KUMANDA TESTI")
         evidence["pinned_permission_visible"] = bool(find_control(

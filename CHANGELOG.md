@@ -1,3 +1,10 @@
+## v0.48.1-dev — ONVO DPAD_CENTER native kabul onarımı (2026-11-17)
+
+- Kumanda test düğmesi ekranın üstüne sabitlendi ve ilk pencere odağı güvenli şekilde atandı.
+- OK/Enter yalnız tanılama düğmesi odaklıyken özel işleniyor; PIN/izin kontrolleri etkilenmiyor.
+- Gerçek Android 9 DPAD testinde OK öncesi/sonrası UI XML ve hata durumunda PNG kaydı eklendi.
+- versionCode 49 / versionName 0.48.1-dev. Fiziksel ONVO HDMI ve PS5 kabulü açık.
+
 ## v0.47.0-dev — Gerçek Windows pencere görüntü yakalama kabulü\n- Yeni frozen EXE kabulü: Win32 görünür pencere → ImageGrab → Tesseract → paketli MarianMT → CaptionEngine ve başka uygulama penceresini OCR reddi.\n- Zorunlu WINDOW_CAPTURE_BINARY_SELFTEST.json, SHA manifesti ve 1600ms tazelik kontrolü.\n- Kaynak regresyonu 634/634, 145 modül başarılı; gerçek PS5/ONVO kabulü yapılmadı.\n\n## v0.46.0-dev — Frozen Windows MP4→OCR→MarianMT native kabulü
 
 - Gerçek paketli Windows EXE özgün 9 saniyelik MP4 üzerinde FFmpeg→Tesseract

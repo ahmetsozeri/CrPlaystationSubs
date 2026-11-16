@@ -16,7 +16,13 @@ class RemoteUiTests(unittest.TestCase):
     def test_remote_ok_visible_feedback(self):
         self.assertIn('KUMANDA TESTİ',MAIN)
         self.assertIn('OK algılandı:',MAIN)
-        self.assertIn('remoteTest.requestFocus()',MAIN)
+        self.assertIn('remoteTest.setFocusableInTouchMode(true)',MAIN)
+        self.assertIn('outer.addView(remoteTest);',MAIN)
+        self.assertNotIn('root.addView(remoteTest);',MAIN)
+        self.assertIn('onWindowFocusChanged(boolean hasFocus)',MAIN)
+        self.assertIn('remoteTestButton.requestFocus()',MAIN)
+        self.assertIn('dispatchKeyEvent(KeyEvent event)',MAIN)
+        self.assertIn('remoteTestButton.performClick()',MAIN)
         self.assertIn('BASILDI:',MAIN)
     def test_vendor_permission_settings_fallback(self):
         self.assertIn('Settings.ACTION_APPLICATION_DETAILS_SETTINGS',MAIN)

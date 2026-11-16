@@ -35,15 +35,15 @@ jobs:
           $aapt2 = Join-Path $env:ANDROID_HOME 'build-tools\35.0.0\aapt2.exe'
           if (-not (Test-Path $apk)) { throw 'APK not produced' }
           $info = (& $aapt2 dump badging $apk | Out-String)
-          if ($LASTEXITCODE -ne 0 -or $info -notmatch "versionCode='48'" -or
-              $info -notmatch "versionName='0[.]48[.]0-dev'" -or
+          if ($LASTEXITCODE -ne 0 -or $info -notmatch "versionCode='49'" -or
+              $info -notmatch "versionName='0[.]48[.]1-dev'" -or
               $info -notmatch "(?:minSdkVersion|sdkVersion)\s*:\s*'26'" -or
               $info -notmatch "targetSdkVersion:'32'") {
             throw 'Signed native APK has wrong version or Android 9 compatibility'
           }
       - uses: actions/upload-artifact@v4
         with:
-          name: CrPlaystationSubs-ONVO-v048-remote-debug-APK
+          name: CrPlaystationSubs-ONVO-v0481-remote-debug-APK
           path: release/CrPlaystationSubs_TV_debug.apk
           if-no-files-found: error
           retention-days: 14
@@ -90,7 +90,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: CrPlaystationSubs-ONVO-v048-remote-evidence
+          name: CrPlaystationSubs-ONVO-v0481-remote-evidence
           path: android-emulator-evidence/
           retention-days: 14
           if-no-files-found: warn

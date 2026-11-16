@@ -42,6 +42,10 @@ STUBS = {
    public class Activity extends android.content.Context {
        protected void onCreate(android.os.Bundle state){}
        protected void onResume(){}
+       public void onWindowFocusChanged(boolean focused){}
+       public boolean hasWindowFocus(){return true;}
+       public android.view.View getCurrentFocus(){return null;}
+       public boolean dispatchKeyEvent(android.view.KeyEvent event){return false;}
        public void setContentView(android.view.View v){}
        public void runOnUiThread(Runnable run){}
        protected void onDestroy(){}
@@ -107,6 +111,10 @@ STUBS = {
    public class Typeface {public static final Typeface DEFAULT=new Typeface();public static final int BOLD=1;}
    ''',
  'android/graphics/PixelFormat.java':'package android.graphics; public class PixelFormat {public static final int TRANSLUCENT=1;}',
+ 'android/view/KeyEvent.java':'''package android.view; public class KeyEvent {
+       public static final int KEYCODE_DPAD_CENTER=23,KEYCODE_ENTER=66,ACTION_UP=1;
+       public int getKeyCode(){return 0;}public int getAction(){return 0;}
+   }''',
  'android/view/Gravity.java':'package android.view; public class Gravity {public static final int CENTER=1,BOTTOM=2,CENTER_HORIZONTAL=4;}',
  'android/view/View.java':'''package android.view;
    public class View {public View(android.content.Context c){}
@@ -117,6 +125,9 @@ STUBS = {
        public void setOnFocusChangeListener(OnFocusChangeListener listener){}
        public void setMinHeight(int height){} public void post(Runnable runnable){}
        public boolean requestFocus(){return true;}
+       public boolean hasWindowFocus(){return true;}
+       public boolean performClick(){return true;}
+       public void setFocusableInTouchMode(boolean value){}
        public void setVisibility(int state){}public void setBackgroundColor(int color){}
        public void setPadding(int l,int t,int r,int b){} }
    ''',
