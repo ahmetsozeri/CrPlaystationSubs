@@ -47,12 +47,12 @@ class ArtifactIdentityTests(unittest.TestCase):
 
     @patch('verify_release.subprocess.run')
     def test_aapt2_with_extra_fields_and_different_field_order(self, runner):
-        # Real SDK output may interleave compileSdkVersion and platform values;
-        # the source identity and SDK must still be checked individually.
+        # The SDK's package line may interleave unrelated build metadata.
+        # Blank/indented SDK lines must still be parsed and VERIFIED.
         shuffled = ("package: platformBuildVersionCode='35' "
                     "versionName='0.44.0-dev' name='com.crplaystationsubs.tv' "
-                    "compileSdkVersion='35' versionCode='44'\\n"
-                    "sdkVersion:'26'\\ntargetSdkVersion:'32'\\n")
+                    "compileSdkVersion='35' versionCode='44'\n"
+                    "   sdkVersion:'26'\n   targetSdkVersion:'32'\n")
         runner.return_value = Mock(returncode=0, stdout=shuffled)
         result = verify_apk_identity(self.apk, self.aapt2, self.gradle)
         self.assertEqual(result['version_code'], 44)
