@@ -68,6 +68,11 @@ def run(output):
         server.start()
         evidence["production_lan_server"] = True
         pin = server.gate.open()
+        # The previous screenshot proof switched to HOME. Bring the publicly
+        # exported MainActivity to foreground before editing setup fields.
+        # Do NOT start the non-exported service directly through ADB.
+        adb("shell", "am", "start", "-W", "-n", f"{PKG}/.MainActivity")
+        time.sleep(1.0)
         # Get to the top of the setup screen even if prior HDMI probe scrolled.
         for _ in range(5):
             adb("shell", "input", "swipe", "500", "350", "500", "1480", "250")
