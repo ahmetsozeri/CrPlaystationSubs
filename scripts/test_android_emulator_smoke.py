@@ -1,6 +1,6 @@
 """Pure parser regressions for real Android 9 WindowManager output."""
 import unittest
-from android_emulator_smoke import overlay_attached, private_service_denied
+from android_emulator_smoke import overlay_attached, overlay_window_registered, private_service_denied
 
 HEADER = """WINDOW MANAGER WINDOWS (dumpsys window windows)
   Window #0 Window{123 u0 com.android.systemui}:
@@ -41,6 +41,13 @@ class OverlayWindowParserTests(unittest.TestCase):
     def test_no_overlay_only_main_activity(self):
         data = HEADER.replace("ty=APPLICATION_OVERLAY", "ty=BASE_APPLICATION")
         self.assertFalse(overlay_attached(data))
+
+    def test_registered_empty_window_is_not_false_visible_proof(self):
+        empty = HEADER.replace("Surface: shown=true layer=0", "Surface: shown=false layer=0")
+        self.assertTrue(overlay_window_registered(empty))
+        self.assertFalse(overlay_attached(empty))
+        self.assertFalse(overlay_window_registered(empty.replace(
+            "ty=APPLICATION_OVERLAY", "ty=BASE_APPLICATION")))
 
     def test_overlay_window_exists_but_no_surface(self):
         self.assertFalse(overlay_attached(HEADER.replace(
