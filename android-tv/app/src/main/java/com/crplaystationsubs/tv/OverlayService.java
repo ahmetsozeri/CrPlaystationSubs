@@ -83,7 +83,11 @@ public final class OverlayService extends Service {
     }
 
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
-        if (!Settings.canDrawOverlays(this)) { stopSelf(); return START_NOT_STICKY; }
+        if (!Settings.canDrawOverlays(this)) {
+            getSharedPreferences("crps_tv", MODE_PRIVATE).edit()
+                    .putString("diag_overlay_error", "Katman izni yok").apply();
+            stopSelf(); return START_NOT_STICKY;
+        }
         if (!alive) {
             if (!createOverlay()) { stopSelf(); return START_NOT_STICKY; }
             alive = true;
@@ -205,9 +209,14 @@ public final class OverlayService extends Service {
             wm.addView(caption, params);
             overlayAttached = true;
             getSharedPreferences("crps_tv", MODE_PRIVATE).edit()
-                    .putBoolean("diag_window_attached", true).apply();
+                    .putBoolean("diag_window_attached", true)
+                    .remove("diag_overlay_error").apply();
             return true;
         } catch (Exception exception) {
+            getSharedPreferences("crps_tv", MODE_PRIVATE).edit()
+                    .putBoolean("diag_window_attached", false)
+                    .putString("diag_overlay_error",
+                            "Pencere hatası: " + exception.getClass().getSimpleName()).apply();
             return false;
         }
     }
