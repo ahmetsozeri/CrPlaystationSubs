@@ -54,6 +54,14 @@ jobs:
     timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
+      - name: Grant emulator hardware acceleration on GitHub Linux runner
+        shell: bash
+        run: |
+          if [ ! -e /dev/kvm ]; then
+            echo "Android emulator acceleration device missing; not an APK failure"
+            exit 2
+          fi
+          sudo chmod 666 /dev/kvm
       - uses: actions/download-artifact@v4
         with:
           name: CrPlaystationSubs-ONVO-v048-remote-debug-APK
