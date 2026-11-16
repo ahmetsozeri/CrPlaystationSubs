@@ -1,0 +1,79 @@
+name: CrPlaystationSubs pre-device Windows UI + Android 9 emulator acceptance
+
+# These jobs exercise the EXACT successful native EXE and debug APK from the
+# build. This is explicitly not PlayStation/HDMI vendor hardware acceptance.
+on:
+  push:
+    paths:
+      - '.github/workflows/pre-device-smoke.yml'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  native-windows-ui:
+    name: Run real packaged Windows desktop GUI
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          repository: ahmetsozeri/CrPlaystationSubs
+          run-id: 43895675299
+          github-token: ${{ github.token }}
+          name: crps-native-windows-exe
+          path: release/CrPlaystationSubs
+      - name: Run frozen EXE and prove the desktop window is usable
+        shell: pwsh
+        run: |
+          & ./scripts/windows_gui_smoke.ps1 -ExePath ./release/CrPlaystationSubs/CrPlaystationSubs.exe -OutputPath ./windows-ui-evidence.json
+          if ($LASTEXITCODE -ne 0) { throw 'Windows GUI could not be verified' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crps-windows-ui-evidence
+          path: windows-ui-evidence.json
+          retention-days: 7
+          if-no-files-found: warn
+
+  android-9-emulator:
+    name: Android 9 install + real launcher + overlay window check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable emulator hardware acceleration on GitHub runner
+        shell: bash
+        run: |
+          if [ ! -e /dev/kvm ]; then
+            echo "Missing /dev/kvm on the runner: Android emulator cannot be certified."
+            exit 2
+          fi
+          sudo chmod 666 /dev/kvm
+      - uses: actions/download-artifact@v4
+        with:
+          repository: ahmetsozeri/CrPlaystationSubs
+          run-id: 43895675299
+          github-token: ${{ github.token }}
+          name: crps-native-android-apk
+          path: release
+      - name: Boot actual Android 9 emulator and exercise TV setup + overlay
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 28
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-animations: true
+          script: python3 scripts/android_emulator_smoke.py --apk release/CrPlaystationSubs_TV_debug.apk --output android-emulator-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crps-android9-emulator-evidence
+          path: android-emulator-evidence/
+          retention-days: 7
+          if-no-files-found: warn
