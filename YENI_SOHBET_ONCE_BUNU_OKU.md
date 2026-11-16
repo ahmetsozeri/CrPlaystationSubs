@@ -1,4 +1,4 @@
-**EN GÜNCEL 0.46.0-dev.** Gerçek frozen Windows video/FFmpeg/OCR/MarianMT
+> v0.47.0-dev: Windows gerçek HWND görüntü yakalama/MarianMT/occlusion native acceptance eklendi. 634 Python testinden geçen host kaynaklarını gerçek EXE sayma. Yeni CI sonucu + fiziksel ONVO HDMI ve PS5 eşzamanlılık açık. docs/WINDOWS_REAL_WINDOW_CAPTURE_ACCEPTANCE_V47.md.\n\n**EN GÜNCEL 0.46.0-dev.** Gerçek frozen Windows video/FFmpeg/OCR/MarianMT
 kanıtı Actions 43944949539 (3/3, p95 468ms), PS5 ve ONVO HDMI değil.
 Güncel detay docs/PRE_DEVICE_ACCEPTANCE_PHASE46.md. Önceki kararlar geçerli.
 ---
