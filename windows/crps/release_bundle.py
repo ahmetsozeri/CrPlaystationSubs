@@ -101,6 +101,7 @@ def check_reports(directory: Path, *, require_neural: bool = True) -> dict:
     binary = _json(app / 'BINARY_SELFTEST.json')
     neural = _json(app / 'NEURAL_BINARY_SELFTEST.json') if require_neural else None
     pipeline = _json(app / 'PIPELINE_BINARY_SELFTEST.json') if require_neural else None
+    window = _json(app / 'WINDOW_CAPTURE_BINARY_SELFTEST.json') if require_neural else None
     ocr = (binary.get('status') == 'passed' and binary.get('frozen_windows_binary') is True
            and binary.get('ocr_synthetic_sample_confirmed') is True
            and binary.get('runtime_modules_present') is True
@@ -144,9 +145,31 @@ def check_reports(directory: Path, *, require_neural: bool = True) -> dict:
         pipeline['accepted_tv_receipts'] >= 3
     ):
         raise ValueError('Native EXE neural/LAN pipeline acceptance was not confirmed')
+    # MP4 replay cannot prove live Windows visible-window ImageGrab. Reject
+    # any native release that skipped the actual HWND OCR / occlusion test.
+    if window is not None and not (
+        window.get('schema') == 1 and
+        window.get('status') == 'passed' and
+        window.get('host') == 'real-windows-visible-desktop' and
+        window.get('real_visible_windows_pixels_tested') is True and
+        window.get('real_win32_occlusion_rejection') is True and
+        window.get('real_bundled_neural_translation') is True and
+        window.get('sample_count') == 2 and
+        isinstance(window.get('samples'), list) and len(window['samples']) == 2 and
+        all(isinstance(x, dict) and x.get('show_event_observed') is True and
+            isinstance(x.get('ocr'), str) and bool(x['ocr']) and
+            isinstance(x.get('turkish'), str) and bool(x['turkish'])
+            for x in window['samples']) and
+        window.get('product_ready') is False and
+        window.get('real_ps5_tested') is False and
+        window.get('remote_play_video_verified') is False and
+        window.get('onvo_external_hdmi_tested') is False
+    ):
+        raise ValueError('Real Win32 visible-window OCR/MarianMT/occlusion acceptance was not confirmed')
     return {'native_exe_ocr_report_passed': True,
             'native_exe_neural_report_passed': neural is not None,
             'native_exe_pipeline_report_passed': pipeline is not None,
+            'native_visible_window_capture_report_passed': window is not None,
             'requires_neural': require_neural}
 
 
@@ -174,6 +197,8 @@ def create_bundle_report(directory: Path, *, require_neural: bool = True,
             raise ValueError('Missing distribution requirement: ' + required)
     if require_neural and f'{APP}/NEURAL_BINARY_SELFTEST.json' not in names:
         raise ValueError('Neural acceptance report missing')
+    if require_neural and f'{APP}/WINDOW_CAPTURE_BINARY_SELFTEST.json' not in names:
+        raise ValueError('Real Win32 desktop capture acceptance report missing')
     if require_neural and f'{APP}/PIPELINE_BINARY_SELFTEST.json' not in names:
         raise ValueError('Native neural-to-LAN acceptance report missing')
     if require_neural:
@@ -221,7 +246,8 @@ def verify_bundle_report(directory: Path, *, report_name='DELIVERY_BUNDLE.json')
             report['apk_evidence'].get('source_identity_verified') is True and
             isinstance(report.get('native_reports'), dict) and
             report['native_reports'].get('native_exe_neural_report_passed') is True and
-            report['native_reports'].get('native_exe_pipeline_report_passed') is True):
+            report['native_reports'].get('native_exe_pipeline_report_passed') is True and
+            report['native_reports'].get('native_visible_window_capture_report_passed') is True):
         raise ValueError('Native APK identity/signature or neural report evidence incomplete')
     expected = report.get('files')
     if not isinstance(expected, list) or not expected or len(expected) > MAX_FILES:
