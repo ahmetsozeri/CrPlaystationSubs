@@ -1,4 +1,4 @@
-## v0.46.0-dev — Frozen Windows MP4→OCR→MarianMT native kabulü
+## v0.47.0-dev — Gerçek Windows pencere görüntü yakalama kabulü\n- Yeni frozen EXE kabulü: Win32 görünür pencere → ImageGrab → Tesseract → paketli MarianMT → CaptionEngine ve başka uygulama penceresini OCR reddi.\n- Zorunlu WINDOW_CAPTURE_BINARY_SELFTEST.json, SHA manifesti ve 1600ms tazelik kontrolü.\n- Kaynak regresyonu 634/634, 145 modül başarılı; gerçek PS5/ONVO kabulü yapılmadı.\n\n## v0.46.0-dev — Frozen Windows MP4→OCR→MarianMT native kabulü
 
 - Gerçek paketli Windows EXE özgün 9 saniyelik MP4 üzerinde FFmpeg→Tesseract
   → pretrained MarianMT→CaptionEngine zincirini geçti (3/3, p95 468 ms).
