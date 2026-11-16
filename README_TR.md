@@ -1,3 +1,12 @@
+
+> **16 Kasım 2026 Android 9 gerçek piksel kabulü:** GitHub Actions
+> [43956782456](https://github.com/ahmetsozeri/CrPlaystationSubs/actions/runs/43956782456)
+> başarılı. APK'nın HDMI deneme katmanı Android HOME üstünde gerçekten
+> görüntülendi, gerçek LAN/PIN/ACK üzerinden gelen Türkçe altyazı yine HOME
+> üstünde görüntülendi (iki gerçek screenshot OCR 3/3). **Bu ONVO'nun fiziksel
+> HDMI girişini veya PS5 eşzamanlılığını ispatlamaz.**
+> Ayrıntı: `docs/ANDROID_EMULATOR_VISIBLE_OVERLAY_PROOF.md`.
+
 > **TESLİM DOSYASI BÜTÜNLÜĞÜ (16.11.2026):** Sohbetten indirilen eski ~288 MB v0.46 native ZIP eksik indi; **kullanmayın**. Tam paket **392557435 bayt**, SHA-256 `bb330b03a865581cd28a9dc6973c4cf0cbad65cd5813f251a10bbbf6f41c1288`. [GitHub doğrulanmış tam binary artifact](https://github.com/ahmetsozeri/CrPlaystationSubs/actions/runs/43945725935/artifacts/14263569414) kullanılmalı. [8 parçalı doğrulanmış aktarım](https://github.com/ahmetsozeri/CrPlaystationSubs/actions/runs/43951341326) da hazır. Fiziksel ONVO HDMI/PS5 kabulü yapılmadı. Ayrıntı: [docs/NATIVE_DELIVERY_TRANSPORT_SHA256_V47.md](docs/NATIVE_DELIVERY_TRANSPORT_SHA256_V47.md).
 
 ## v0.46.0-dev — İlk gerçek frozen Windows video + MarianMT kabulü
