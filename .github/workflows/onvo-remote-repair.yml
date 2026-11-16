@@ -1,0 +1,88 @@
+name: CrPlaystationSubs ONVO remote and overlay diagnostic APK
+# This build diagnoses TV remote buttons/permissions. Emulator is NOT HDMI.
+on:
+  push:
+    paths:
+      - '.github/workflows/onvo-remote-repair.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tv-apk:
+    runs-on: windows-2022
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - name: Install real Android SDK
+        shell: pwsh
+        run: |
+          sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools'
+          if ($LASTEXITCODE -ne 0) { throw 'SDK installation failed' }
+      - name: Compile signed v0.48 APK and verify Android 9 compatibility
+        shell: pwsh
+        run: |
+          & (Join-Path $env:GITHUB_WORKSPACE 'scripts/build_tv_windows.ps1')
+          if (-not $?) { throw 'Native Android APK build failed' }
+          Set-Location $env:GITHUB_WORKSPACE
+          $apk = './release/CrPlaystationSubs_TV_debug.apk'
+          $aapt2 = Join-Path $env:ANDROID_HOME 'build-tools\35.0.0\aapt2.exe'
+          if (-not (Test-Path $apk)) { throw 'APK not produced' }
+          $info = (& $aapt2 dump badging $apk | Out-String)
+          if ($LASTEXITCODE -ne 0 -or $info -notmatch "versionCode='48'" -or
+              $info -notmatch "versionName='0[.]48[.]0-dev'" -or
+              $info -notmatch "(?:minSdkVersion|sdkVersion)\s*:\s*'26'" -or
+              $info -notmatch "targetSdkVersion:'32'") {
+            throw 'Signed native APK has wrong version or Android 9 compatibility'
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CrPlaystationSubs-ONVO-v048-remote-debug-APK
+          path: release/CrPlaystationSubs_TV_debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  android9-remote-acceptance:
+    needs: tv-apk
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: CrPlaystationSubs-ONVO-v048-remote-debug-APK
+          path: release
+      - name: Verify TV remote and Android overlay test contracts
+        shell: bash
+        run: |
+          python3 -m unittest discover -s scripts -p 'test_tv_remote_ui_v48.py' -v
+          python3 -m unittest discover -s scripts -p 'test_android_emulator_smoke.py' -v
+          python3 -m unittest discover -s scripts -p 'test_android_visible_overlay_evidence.py' -v
+      - name: Install genuine screenshot OCR
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr
+      - name: Actual Android 9 DPAD_CENTER, permission, visible overlay and LAN
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 28
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-animations: true
+          script: python3 scripts/android_emulator_smoke.py --apk release/CrPlaystationSubs_TV_debug.apk --output android-emulator-evidence && python3 scripts/android_emulator_lan_smoke.py --output android-emulator-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: CrPlaystationSubs-ONVO-v048-remote-evidence
+          path: android-emulator-evidence/
+          retention-days: 14
+          if-no-files-found: warn
