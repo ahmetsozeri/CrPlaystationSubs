@@ -62,8 +62,8 @@ def verify_apk_identity(apk: Path, aapt2: Path, source_gradle: Path) -> dict:
     line = next((row.strip() for row in result.stdout.splitlines()
                  if row.strip().startswith('package:')), '')
     attributes = dict(re.findall(r"([A-Za-z][A-Za-z0-9_]*)='([^']*)'", line))
-    sdk = re.search(r"^sdkVersion:\\s*'([^']+)'", result.stdout, flags=re.MULTILINE)
-    target = re.search(r"^targetSdkVersion:\\s*'([^']+)'", result.stdout, flags=re.MULTILINE)
+    sdk = re.search(r"^\s*sdkVersion:\s*'([^']+)'", result.stdout, flags=re.MULTILINE)
+    target = re.search(r"^\s*targetSdkVersion:\s*'([^']+)'", result.stdout, flags=re.MULTILINE)
     actual = {'package': attributes.get('name'),
               'version_code': attributes.get('versionCode'),
               'version_name': attributes.get('versionName'),
