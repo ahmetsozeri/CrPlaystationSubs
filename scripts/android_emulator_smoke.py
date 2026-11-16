@@ -62,11 +62,24 @@ def tap_control(title):
     return False
 
 def overlay_attached(windows):
-    # WindowManager may report "ty=2038" or "type=2038" depending on image.
-    # Never accept merely a running service or a permission grant as proof.
-    entries = re.split(r"(?=Window #\d+ Window|Window\{)", windows)
-    return any(PKG in piece and re.search(r"(?:ty|type)=2038\b", piece)
-               for piece in entries)
+    """Recognize the actual Android WindowManager overlay, not a service.
+
+    Android 9's dumpsys calls it ty=APPLICATION_OVERLAY (symbolic), rather
+    than numeric ty=2038. Verify the actual window belongs to our app, has
+    a drawn surface and is visible. A service without a window must fail.
+    """
+    entries = re.split(r"(?=^\s*Window #\d+ Window\{)", windows,
+                       flags=re.MULTILINE)
+    for piece in entries:
+        if not re.search(r"\bpackage=com\.crplaystationsubs\.tv\b", piece):
+            continue
+        if not re.search(r"\bty=(?:APPLICATION_OVERLAY|2038)\b", piece):
+            continue
+        if ("Surface: shown=true" in piece and
+                re.search(r"\bisVisible=true\b", piece)):
+            return True
+    return False
+
 
 def main():
     ap = argparse.ArgumentParser()
