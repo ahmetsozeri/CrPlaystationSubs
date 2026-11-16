@@ -46,6 +46,19 @@ class ArtifactIdentityTests(unittest.TestCase):
         self.assertEqual(runner.call_args[0][0][1:3], ['dump', 'badging'])
 
     @patch('verify_release.subprocess.run')
+    def test_aapt2_with_extra_fields_and_different_field_order(self, runner):
+        # Real SDK output may interleave compileSdkVersion and platform values;
+        # the source identity and SDK must still be checked individually.
+        shuffled = ("package: platformBuildVersionCode='35' "
+                    "versionName='0.44.0-dev' name='com.crplaystationsubs.tv' "
+                    "compileSdkVersion='35' versionCode='44'\\n"
+                    "sdkVersion:'26'\\ntargetSdkVersion:'32'\\n")
+        runner.return_value = Mock(returncode=0, stdout=shuffled)
+        result = verify_apk_identity(self.apk, self.aapt2, self.gradle)
+        self.assertEqual(result['version_code'], 44)
+        self.assertTrue(result['sdk_aapt2_verified'])
+
+    @patch('verify_release.subprocess.run')
     def test_old_wrong_or_unreadable_apk_rejected(self, runner):
         for text in (
             BADGING.replace('versionCode=\'44\'', 'versionCode=\'43\''),
