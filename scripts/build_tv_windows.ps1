@@ -48,9 +48,10 @@ else {
         Write-Host 'İlk Gradle kurulumu: resmi dağıtım indiriliyor (yaklaşık 130 MB), imzası SHA-256 ile doğrulanacak.'
         # SHA-256 is fetched independently from the official HTTPS distribution
         # endpoint and checked BEFORE extracting executable code.
-        $checksumText = (Invoke-WebRequest -Uri "$download.sha256" -UseBasicParsing).Content
-        $expected = ([string]$checksumText).Trim().Split(' ')[0].ToLowerInvariant()
-        if ($expected -notmatch '^[0-9a-f]{64}$') { throw 'Geçerli resmi Gradle SHA-256 değeri alınamadı' }
+        # Independently published official Gradle 8.7 -bin SHA-256.
+        # https://gradle.org/release-checksums/ — avoids relying on a runtime
+        # .sha256 HTTP response that PowerShell sometimes receives as bytes.
+        $expected = '544c35d6bd849ae8a5ed0bcea39ba677dc40f49df7d1835561582da2009b961d'
         Invoke-WebRequest -Uri $download -OutFile $archive -UseBasicParsing
         $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath $archive).Hash.ToLowerInvariant()
         if ($actual -ne $expected) {
