@@ -1,3 +1,18 @@
+## Güncel gerçek kabul — 16 Kasım 2026
+
+v0.44.0-dev kaynaklarından **gerçek Windows EXE + Android APK** artık GitHub
+Actions üzerinde derlendi. Birleşik native ZIP CRC/SHA-256 denetimini geçti;
+Windows EXE gerçek MarianMT, Tesseract, PIN'li LAN ve arayüz başlatma
+testlerini geçti. Android 9 emülatöründe gerçek APK açıldı ve
+`TYPE_APPLICATION_OVERLAY` penceresi çizildi. MarianMT üç cümleyi
+üretimdeki 1600 ms zaman sınırına 141/203/156 ms ile yetiştirdi.
+
+**Bunlar ONVO HDMI ve PS5 oynanış kabulü değildir.** Aşağıdaki eski geliştirme
+notları tarihî kaynak durumudur. Güncel teknik kanıt:
+[Gerçek native/cihazsız kabul raporu](docs/PRE_DEVICE_NATIVE_ACCEPTANCE_20261116.md).
+
+---
+
 ## v0.44.0-dev — Native APK kimliği, sınırlandırılmış EXE kabulü
 
 Windows/native teslim zincirine SDK `aapt2` ile ikinci kez APK paket/sürüm/Android 9
