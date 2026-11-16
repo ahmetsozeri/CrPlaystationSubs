@@ -30,7 +30,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           repository: ahmetsozeri/CrPlaystationSubs
-          run-id: ${{ github.event.workflow_run.id || 43922139147 }}
+          run-id: ${{ github.event.workflow_run.id || 43945725935 }}
           github-token: ${{ github.token }}
           name: crps-native-windows-exe
           path: release/CrPlaystationSubs
