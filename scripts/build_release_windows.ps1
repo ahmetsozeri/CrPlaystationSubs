@@ -144,7 +144,12 @@ function Invoke-BoundedFrozenCheck {
             throw "Frozen EXE selftest TIMEOUT after $MaxSeconds seconds: $ReportPath"
         }
         if ($process.ExitCode -ne 0 -or -not (Test-Path -LiteralPath $ReportPath -PathType Leaf)) {
-            throw "Frozen EXE selftest failed (exit=$($process.ExitCode)): $ReportPath"
+            $diagnostic = ""
+            if (Test-Path -LiteralPath $ReportPath -PathType Leaf) {
+                $diagnostic = Get-Content -LiteralPath $ReportPath -Raw -ErrorAction SilentlyContinue
+                if ($diagnostic.Length -gt 4000) { $diagnostic = $diagnostic.Substring(0,4000) }
+            }
+            throw "Frozen EXE selftest failed (exit=$($process.ExitCode)): $ReportPath`n$diagnostic"
         }
     } finally {
         $process.Dispose()
