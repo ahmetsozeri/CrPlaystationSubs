@@ -16,6 +16,8 @@ def main(argv=None):
                         help='Headless real MarianMT smoke INSIDE frozen EXE; JSON report')
     parser.add_argument('--require-bundled-model', action='store_true',
                         help='For release testing: refuse user-profile models, test packaged weights only')
+    parser.add_argument('--visible-window-selfcheck-out', metavar='JSON',
+                        help='Live Win32 pixels, Tesseract, bundled MarianMT and occlusion proof')
     parser.add_argument('--pipeline-selfcheck-out', metavar='JSON',
                         help='Real packaged CT2 to CaptionEngine to authenticated HTTP loopback TV pipeline')
     parser.add_argument('--accept-video', metavar='MP4',
@@ -37,6 +39,9 @@ def main(argv=None):
     if options.pipeline_selfcheck_out:
         from crps.native_pipeline_selftest import write_native_pipeline_report
         return write_native_pipeline_report(options.pipeline_selfcheck_out)
+    if options.visible_window_selfcheck_out:
+        from crps.visible_window_selftest import write_visible_window_report
+        return write_visible_window_report(options.visible_window_selfcheck_out)
     if options.accept_video is not None:
         # --windowed native EXE has no console. Always write a machine-readable
         # success or blocker report to the current user's local app-data dir.
