@@ -1,0 +1,106 @@
+name: CrPlaystationSubs transport-safe native EXE APK delivery
+# Restores the exact successful real Windows/Android binary ZIP without chat download truncation.
+on:
+  push:
+    paths:
+      - '.github/workflows/chunked-native-delivery.yml'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  split:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          repository: ahmetsozeri/CrPlaystationSubs
+          run-id: 43945725935
+          github-token: ${{ github.token }}
+          name: CrPlaystationSubs-verified-EXE-APK-release
+          path: original
+      - name: Verify original native EXE/APK checksum and split
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f original/CrPlaystationSubs_NATIVE_RELEASE.zip
+          test -f original/CrPlaystationSubs_NATIVE_RELEASE.zip.sha256
+          (cd original && sha256sum -c CrPlaystationSubs_NATIVE_RELEASE.zip.sha256)
+          python scripts/split_verified_native.py split --source original/CrPlaystationSubs_NATIVE_RELEASE.zip --sha256 bb330b03a865581cd28a9dc6973c4cf0cbad65cd5813f251a10bbbf6f41c1288 --part-mib 48 --output-dir transport-parts
+          python - <<'PY'
+          import json
+          d = json.load(open('transport-parts/PARTS.json'))
+          assert d['bytes'] == 392557435
+          assert len(d['parts']) == 8
+          assert d['product_ready'] is False
+          assert d['physical_hdmi_acceptance'] is False
+          print('Verified transport chunks', len(d['parts']))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crps-native-parts-manifest
+          path: transport-parts/PARTS.json
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crps-native-chunk-00
+          path: transport-parts/part-00
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crps-native-chunk-01
+          path: transport-parts/part-01
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crps-native-chunk-02
+          path: transport-parts/part-02
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crps-native-chunk-03
+          path: transport-parts/part-03
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crps-native-chunk-04
+          path: transport-parts/part-04
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crps-native-chunk-05
+          path: transport-parts/part-05
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crps-native-chunk-06
+          path: transport-parts/part-06
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crps-native-chunk-07
+          path: transport-parts/part-07
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
