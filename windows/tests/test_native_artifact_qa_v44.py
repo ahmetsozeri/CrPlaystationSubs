@@ -70,6 +70,18 @@ class ArtifactIdentityTests(unittest.TestCase):
             verify_apk_identity(self.apk, self.aapt2, self.gradle)
 
     @patch('verify_release.subprocess.run')
+    def test_real_android_sdk35_minsdkversion_field(self, runner):
+        # Exact field spelling observed in the real GitHub Windows SDK logs.
+        badging = BADGING.replace("sdkVersion:'26'", "minSdkVersion:'26'")
+        runner.return_value = Mock(returncode=0, stdout=badging)
+        result = verify_apk_identity(self.apk, self.aapt2, self.gradle)
+        self.assertEqual(result['min_sdk'], 26)
+        runner.return_value = Mock(returncode=0, stdout=badging.replace(
+            "minSdkVersion:'26'", "minSdkVersion:'28'"))
+        with self.assertRaisesRegex(ValueError, 'differs'):
+            verify_apk_identity(self.apk, self.aapt2, self.gradle)
+
+    @patch('verify_release.subprocess.run')
     def test_old_wrong_or_unreadable_apk_rejected(self, runner):
         for text in (
             BADGING.replace('versionCode=\'44\'', 'versionCode=\'43\''),
