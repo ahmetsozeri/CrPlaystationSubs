@@ -62,8 +62,8 @@ def verify_apk_identity(apk: Path, aapt2: Path, source_gradle: Path) -> dict:
     line = next((row.strip() for row in result.stdout.splitlines()
                  if row.strip().startswith('package:')), '')
     attributes = dict(re.findall(r"([A-Za-z][A-Za-z0-9_]*)='([^']*)'", line))
-    sdk = re.search(r"^\s*sdkVersion:\s*'([^']+)'", result.stdout, flags=re.MULTILINE)
-    target = re.search(r"^\s*targetSdkVersion:\s*'([^']+)'", result.stdout, flags=re.MULTILINE)
+    sdk = re.search(r"\bsdkVersion\s*:\s*'(\d+)'", result.stdout)
+    target = re.search(r"\btargetSdkVersion\s*:\s*'(\d+)'", result.stdout)
     actual = {'package': attributes.get('name'),
               'version_code': attributes.get('versionCode'),
               'version_name': attributes.get('versionName'),
@@ -73,9 +73,14 @@ def verify_apk_identity(apk: Path, aapt2: Path, source_gradle: Path) -> dict:
                 'version_name': version_name, 'min_sdk': min_sdk,
                 'target_sdk': target_sdk}
     if actual != expected:
+        # Include only SDK and package lines for actionable Windows CI
+        # diagnostics. Never substitute this text for a verified value.
+        sdk_lines = [line.strip()[:180] for line in result.stdout.splitlines()
+                     if 'sdk' in line.lower() or line.lstrip().startswith('package:')]
         raise ValueError('Real APK package/version/Android SDK differs from source: '
                          + ' observed=' + repr(actual)
-                         + ' expected=' + repr(expected))
+                         + ' expected=' + repr(expected)
+                         + ' aapt2=' + repr(sdk_lines[:12]))
     return {'package': app_id, 'version_code': int(version_code),
             'version_name': version_name, 'min_sdk': int(min_sdk),
             'target_sdk': int(target_sdk), 'sdk_aapt2_verified': True}
