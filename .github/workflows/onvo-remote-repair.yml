@@ -64,7 +64,7 @@ jobs:
           sudo chmod 666 /dev/kvm
       - uses: actions/download-artifact@v4
         with:
-          name: CrPlaystationSubs-ONVO-v048-remote-debug-APK
+          name: CrPlaystationSubs-ONVO-v0481-remote-debug-APK
           path: release
       - name: Verify TV remote and Android overlay test contracts
         shell: bash
