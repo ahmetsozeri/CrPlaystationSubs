@@ -46,6 +46,22 @@ class BuildDistributionTests(unittest.TestCase):
             'realtime_deadline_ms':1600, 'realtime_trials':3, 'realtime_shown':3,
             'realtime_latencies_ms':[100,150,200], 'realtime_engine_candidate':True
         }))
+        # Synthetic host fixture. Only the real frozen EXE may claim this
+        # after actual Win32 HWND, Tesseract, CT2 and occlusion assertions.
+        (app / 'WINDOW_CAPTURE_BINARY_SELFTEST.json').write_text(json.dumps({
+            'schema':1, 'status':'passed','host':'real-windows-visible-desktop',
+            'real_visible_windows_pixels_tested':True,
+            'real_win32_occlusion_rejection':True,
+            'real_bundled_neural_translation':True,
+            'sample_count':2,
+            'samples':[
+                {'ocr':'Where are you going?', 'turkish':'Nereye gidiyorsun?',
+                 'show_event_observed':True},
+                {'ocr':'We must leave now!', 'turkish':'Şimdi gitmeliyiz!',
+                 'show_event_observed':True}],
+            'product_ready':False,'real_ps5_tested':False,
+            'remote_play_video_verified':False,'onvo_external_hdmi_tested':False
+        }))
         # A production distribution is invalid without its *actual* portable
         # model directory. Only this host fixture uses synthetic model bytes.
         source = Path(self.temp.name) / 'local_fake_model'
@@ -173,6 +189,7 @@ class BuildDistributionTests(unittest.TestCase):
         self.assertIn('& taskkill.exe /PID $process.Id /T /F', builder)
         self.assertIn('--model-selfcheck-out', builder)
         self.assertIn('--pipeline-selfcheck-out', builder)
+        self.assertIn('--visible-window-selfcheck-out', builder)
         full=(root/'scripts/prepare_and_build_windows.ps1').read_text()
         self.assertIn('apksigner.bat',full)
         self.assertIn('aapt2.exe',full)
