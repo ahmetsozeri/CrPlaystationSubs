@@ -1,0 +1,7 @@
+CrPlaystationSubs v0.27.0-dev — 16 Kasım 2026
+Python: 464/464 PASS, 110 modules, 37 batches, 0 skipped.
+Java host: 104/104 PASS; Android source compiled against test-only API stubs: 48 Java source files.
+Python .pyz selfcheck & Xvfb GUI smoke: PASS.
+Initial batch 25 temporary SQLite teardown race: FAILED; failure retained as batch-25-first-failure-v27.log. Fixed teardown, repeat batch 25 PASS.
+Real PS5 video: NOT TESTED. Real neural EN->TR: NOT TESTED.
+Windows native EXE / Android APK: NOT BUILT. ONVO HDMI physical acceptance: NOT TESTED.

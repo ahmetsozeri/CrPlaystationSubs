@@ -1,0 +1,10 @@
+{
+  "scenario": "real_sqlite_and_engine_synthetic_280ms_delay",
+  "max_caption_age_ms": 150,
+  "slow_sqlite_ms": 280,
+  "model_calls_after_caption_expiry": 0,
+  "elapsed_ms": 340,
+  "real_neural_inference": false,
+  "real_ps5": false,
+  "real_hdmi_output": false
+}

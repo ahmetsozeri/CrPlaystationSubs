@@ -1,0 +1,235 @@
+{
+  "version": "0.25.0-dev",
+  "total_modules": 107,
+  "total_test_groups": 36,
+  "all_batches_have_successful_run": true,
+  "first_full_run_complete": false,
+  "initial_video_test_failed_once": true,
+  "retry_of_batch_33_passed": true,
+  "tests_in_successful_runs": 439,
+  "skipped": 0,
+  "real_ps5_tested": false,
+  "real_neural_inference_tested": false,
+  "real_windows_exe_built": false,
+  "android_apk_built": false,
+  "physical_android_tested": false,
+  "batches": [
+    {
+      "batch": 1,
+      "passed_tests": 13,
+      "log": "batch-01.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 2,
+      "passed_tests": 6,
+      "log": "batch-02.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 3,
+      "passed_tests": 10,
+      "log": "batch-03.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 4,
+      "passed_tests": 23,
+      "log": "batch-04.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 5,
+      "passed_tests": 11,
+      "log": "batch-05.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 6,
+      "passed_tests": 14,
+      "log": "batch-06.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 7,
+      "passed_tests": 7,
+      "log": "batch-07.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 8,
+      "passed_tests": 13,
+      "log": "batch-08.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 9,
+      "passed_tests": 8,
+      "log": "batch-09.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 10,
+      "passed_tests": 11,
+      "log": "batch-10.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 11,
+      "passed_tests": 16,
+      "log": "batch-11.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 12,
+      "passed_tests": 11,
+      "log": "batch-12.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 13,
+      "passed_tests": 9,
+      "log": "batch-13.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 14,
+      "passed_tests": 25,
+      "log": "batch-14.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 15,
+      "passed_tests": 11,
+      "log": "batch-15.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 16,
+      "passed_tests": 12,
+      "log": "batch-16.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 17,
+      "passed_tests": 14,
+      "log": "batch-17.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 18,
+      "passed_tests": 18,
+      "log": "batch-18.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 19,
+      "passed_tests": 13,
+      "log": "batch-19.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 20,
+      "passed_tests": 14,
+      "log": "batch-20.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 21,
+      "passed_tests": 9,
+      "log": "batch-21.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 22,
+      "passed_tests": 9,
+      "log": "batch-22.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 23,
+      "passed_tests": 24,
+      "log": "batch-23.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 24,
+      "passed_tests": 12,
+      "log": "batch-24.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 25,
+      "passed_tests": 7,
+      "log": "batch-25.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 26,
+      "passed_tests": 7,
+      "log": "batch-26.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 27,
+      "passed_tests": 16,
+      "log": "batch-27.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 28,
+      "passed_tests": 23,
+      "log": "batch-28.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 29,
+      "passed_tests": 11,
+      "log": "batch-29.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 30,
+      "passed_tests": 6,
+      "log": "batch-30.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 31,
+      "passed_tests": 7,
+      "log": "batch-31.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 32,
+      "passed_tests": 10,
+      "log": "batch-32.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 33,
+      "passed_tests": 10,
+      "log": "retry-batch-33-v25.log",
+      "first_run_failed": true
+    },
+    {
+      "batch": 34,
+      "passed_tests": 12,
+      "log": "batch-34.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 35,
+      "passed_tests": 12,
+      "log": "batch-35.log",
+      "first_run_failed": false
+    },
+    {
+      "batch": 36,
+      "passed_tests": 5,
+      "log": "batch-36.log",
+      "first_run_failed": false
+    }
+  ],
+  "warning": "Original first run failed on FFmpeg/Tesseract video replay batch 33; the failure is retained in batch-33.log and summary.json. Repeat pass does not establish timing reliability on a real PS5."
+}

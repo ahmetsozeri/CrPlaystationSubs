@@ -1,0 +1,16 @@
+test_turkish_reaches_tv_with_pairing (windows.tests.test_integration.TestIntegratedLocalSubtitle.test_turkish_reaches_tv_with_pairing) ... ok
+test_health (windows.tests.test_lan.TestLan.test_health) ... ok
+test_latest_only_in_fast_dialogues (windows.tests.test_lan.TestLan.test_latest_only_in_fast_dialogues) ... ok
+test_long_poll_is_woken_by_event (windows.tests.test_lan.TestLan.test_long_poll_is_woken_by_event) ... ok
+test_pair_pin_one_use (windows.tests.test_lan.TestLan.test_pair_pin_one_use) ... ok
+test_pair_rate_limit (windows.tests.test_lan.TestLan.test_pair_rate_limit) ... ok
+test_pair_then_receive_turkish (windows.tests.test_lan.TestLan.test_pair_then_receive_turkish) ... ok
+test_unauthenticated_cannot_read_subtitles (windows.tests.test_lan.TestLan.test_unauthenticated_cannot_read_subtitles) ... ok
+test_current_show_ack_is_still_accepted_via_real_http (windows.tests.test_lan_latest_ack_http_v32.LatestHttpAckTests.test_current_show_ack_is_still_accepted_via_real_http) ... ok
+test_old_show_ack_rejected_when_new_show_is_latest (windows.tests.test_lan_latest_ack_http_v32.LatestHttpAckTests.test_old_show_ack_rejected_when_new_show_is_latest) ... ok
+test_old_show_cannot_be_accepted_by_tv_after_clear (windows.tests.test_lan_latest_ack_http_v32.LatestHttpAckTests.test_old_show_cannot_be_accepted_by_tv_after_clear) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 5.564s
+
+OK

@@ -1,0 +1,6 @@
+[1/1] test_this_module_does_not_exist: 1 tests, 0.8s, FAIL
+[1/1] test_ct2_thread_budget_v21: 7 tests, 0.8s, PASS
+----------------------------------------------------------------------
+Ran 12 tests in 1.571s
+
+OK

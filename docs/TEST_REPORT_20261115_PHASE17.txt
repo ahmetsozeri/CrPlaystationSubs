@@ -1,0 +1,23 @@
+CRPLAYSTATIONSUBS 0.17.0-dev — SOURCE BUILD PREPARATION AND HOST TESTS
+2026-11-15
+
+PYTHON: 309/309 successful tests (85 modules, 29 independently run batches, 0 skipped).
+  Evidence: docs/test-output/summary.json; batch-01..29.log
+JAVA: 104/104 JVM host assertions, real javac/java. Not an Android SDK build.
+  Evidence: docs/JAVA_HOST_TESTS_V17.log
+ANDROID SOURCES: 48 Java sources compiled with temporary Android stubs.
+  Not a real APK; no Android OS / ONVO HDMI test.
+WINDOW SOURCE LAUNCHER: .pyz --selfcheck and --gui-smoke passed under Linux virtual X server.
+REAL MODEL: no actual EN->TR neural inference (official weights absent; DNS restricted).
+REAL PLAYSTATION: no PS5 video session.
+REAL NATIVE EXE: NOT BUILT.
+REAL ANDROID APK: NOT BUILT.
+
+NEW BUILD PATH:
+  BUILD_WINDOWS.cmd -> scripts/prepare_and_build_windows.ps1
+  Model 2-phrase real smoke test -> PyInstaller exe -> Gradle APK.
+  scripts/prepare_android_sdk_windows.ps1 uses official pinned commandline-tools archive,
+  SHA256 verification before extraction and interactive SDK license approval.
+  These scripts were source-reviewed and contract tested, not executed on Windows.
+
+RUNNING AN EXE OR APK, AND HDMI OVERLAY PERFORMANCE, REMAIN UNVERIFIED.

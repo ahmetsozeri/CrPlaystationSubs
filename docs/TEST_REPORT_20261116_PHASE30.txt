@@ -1,0 +1,13 @@
+CrPlaystationSubs v0.30.0-dev | 2026-11-16
+Python: 487/487 PASS, 115 modules, 39 batches, 0 skipped.
+Android JVM: 104/104 host assertions PASS.
+Android Java: 48 Java sources host-stub compilation PASS (NOT an APK).
+Portable source PYZ: 0.30.0-dev --selfcheck; Xvfb GUI smoke PASS.
+Before/after with real local SQLite and SYNTHETIC translation adapter:
+  v0.29: 1 wasted model invocation after expiry
+  v0.30: 0 wasted model invocations after expiry
+  both: 280 ms simulated SQLite wait, 150 ms subtitle freshness window.
+Genuine pretrained MarianMT EN->TR: NOT TESTED; weights/CT2 absent.
+Windows native EXE: NOT BUILT; Android SDK APK: NOT BUILT.
+Real PS5 input: NOT TESTED; ONVO HDMI overlay: NOT TESTED.
+Source: docs/STATUS_20261116_PHASE30.md, docs/test-output/summary.json.

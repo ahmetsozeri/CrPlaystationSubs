@@ -1,0 +1,19 @@
+CrPlaystationSubs 0.9.0-dev — host test raporu, 2026-11-15
+================================================================
+Python: 59 test modülü, 20 batch, 210/210 PASS, 0 skipped, bütün gruplar başarılı.
+Kaynak: docs/test-output/summary.json ve docs/test-output/batch-01.log ... batch-20.log
+
+Java host: CaptionOrderGuardTest, ConnectionRetryPolicyTest, CaptionStyleTest,
+ApiClientLocalNetworkTest; toplam 47 kontrol PASS.
+Komut: bash scripts/run_java_host_checks.sh
+
+ZIPAPP: python windows/portable/CrPlaystationSubs.pyz --selfcheck -> PASS.
+Sanal GUI: xvfb-run -a python windows/portable/CrPlaystationSubs.pyz --gui-smoke -> PASS.
+
+Gerçek: Python / Java üretim algoritmaları, localhost TCP HTTP, SQLite,
+mevcut bağımsız testlerde FFmpeg/Tesseract.
+Sentetik/mocked: FFmpeg'e girdi video, test TV istemcisi ve stub Neural/Ollama,
+Java Android bağımlılıkları, model ağırlıkları için sentetik SafeTensors başlığı.
+
+TEST EDİLMEDİ: Gerçek PS5 bağlantısı, gerçek MarianMT/Qwen EN->TR çıkarımı,
+Windows 11 EXE, Android APK, fiziksel ONVO'da HDMI overlay / gecikme.

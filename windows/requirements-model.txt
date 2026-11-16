@@ -1,0 +1,8 @@
+# Runtime; local inference needs no network after the model is installed.
+ctranslate2>=4.4,<5
+sentencepiece>=0.2,<0.3
+safetensors>=0.4.5,<1
+transformers>=4.44,<5
+sacremoses>=0.1.1,<1
+# One-time model conversion (not needed for regular offline play):
+# pip install "torch>=2.2" "huggingface-hub>=0.26,<1"

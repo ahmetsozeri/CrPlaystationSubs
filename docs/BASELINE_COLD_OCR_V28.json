@@ -1,0 +1,1 @@
+{"scenario": "280ms synthetic cold SQLite lookup with real CaptionEngine; NO real PS5/model", "version": "0.28.0-dev", "ocr_on_text_ms": 281.22, "lookup_thread_names": ["MainThread"], "show_event_created": true, "neural_inference_tested": false, "physical_tv_tested": false}

@@ -1,0 +1,22 @@
+CrPlaystationSubs v0.38.0-dev — 2026-11-16 — reproducible build environment inspection
+
+This is a Linux development host, not a native Windows 11 / ONVO Android 9 / PS5 acceptance environment.
+
+Actual checked command/output:
+$ curl -L -I --max-time 8 https://huggingface.co/Helsinki-NLP/opus-mt-tc-big-en-tr/resolve/cba33a6f3befae9c71e6fd87528c0eb3c8a464e6/tokenizer_config.json
+curl: (6) Could not resolve host: huggingface.co
+
+$ curl -I -L --max-time 6 https://dl.google.com/android/repository/repository2-1.xml
+curl: (6) Could not resolve host: dl.google.com
+
+$ python -c 'import importlib.util; print(bool(importlib.util.find_spec("ctranslate2")))'
+False
+
+$ which pwsh gradle aapt2 sdkmanager wine
+No executable found for these tools on PATH.
+
+Available runtime components include native Linux FFmpeg, Tesseract and JDK.
+There is no genuine pretrained MarianMT weight file in this source archive.
+No model conversion, Windows PyInstaller EXE, Android SDK APK or HDMI hardware test succeeded in this host.
+
+The negative DNS and toolchain checks must not be mistaken for model failure or Android build failures on Windows: those real builds have NOT been attempted on a compatible machine.

@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "app": "CrPlaystationSubs",
+  "module_count": 11,
+  "tests_passed": 56,
+  "skipped": 0,
+  "timed_out": 0,
+  "failed": 0,
+  "complete": true,
+  "individual_modules": [
+    {
+      "module": "test_live_dialogue_v02",
+      "tests": 15,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 2.48,
+      "passed": true
+    },
+    {
+      "module": "test_live_ffmpeg_ocr_v07",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 3.44,
+      "passed": true
+    },
+    {
+      "module": "test_live_lan_probe_v15",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.58,
+      "passed": true
+    },
+    {
+      "module": "test_live_model_install_gui_v21",
+      "tests": 7,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.25,
+      "passed": true
+    },
+    {
+      "module": "test_local_ollama_http_v05",
+      "tests": 2,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.53,
+      "passed": true
+    },
+    {
+      "module": "test_lookup_cache_v08",
+      "tests": 5,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 3.35,
+      "passed": true
+    },
+    {
+      "module": "test_machine_cache_v08",
+      "tests": 5,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.14,
+      "passed": true
+    },
+    {
+      "module": "test_memory",
+      "tests": 6,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.15,
+      "passed": true
+    },
+    {
+      "module": "test_metrics",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.0,
+      "passed": true
+    },
+    {
+      "module": "test_model_benchmark_v12",
+      "tests": 7,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 0.91,
+      "passed": true
+    },
+    {
+      "module": "test_model_install_v03",
+      "tests": 4,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.01,
+      "passed": true
+    }
+  ],
+  "real_ps5_tested": false,
+  "real_neural_inference_tested": false,
+  "physical_android_tested": false
+}

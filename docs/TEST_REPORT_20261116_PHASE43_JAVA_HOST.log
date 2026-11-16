@@ -1,0 +1,19 @@
+Note: /mnt/data/crps_v43/CrPlaystationSubs/android-tv/app/src/main/java/com/crplaystationsubs/tv/ApiClient.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+CaptionOrderGuard: 16 assertions passed (host Java, NOT Android runtime)
+Retry policy: 9/9 passed
+TV subtitle style: 11/11 host JVM checks passed
+TV API local network contract: 12/12 host JVM checks passed (JSON stub)
+LatestCaptionUiBuffer: 8/8 host JVM checks passed
+Caption presentation clock: 9/9 JVM assertions (not physical TV display)
+HdmiOverlayProbe: 14/14 host JVM checks passed
+NetworkListenerSupervisor: 15/15 JVM checks passed
+HdmiEvidence: 11/11 host JVM checks passed
+TvRuntimeDiagnostics: 11/11 JVM checks passed
+TV LAN discovery: 9/9 Java host checks passed
+TV connection replacement: 13/13 JVM checks passed (NOT Android runtime)
+TV paired host change over real localhost HTTP: 8/8 JVM checks passed (not physical ONVO)
+TV queue generation isolation: 6/6 host JVM checks passed (not Android runtime)
+SetupRequestGuardTest 20/20
+Two-PC PIN request race over HTTP 6/6 JVM checks passed (not physical ONVO)
+Host-switch caption session: 6/6 JVM checks passed (not Android or HDMI)

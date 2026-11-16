@@ -1,0 +1,414 @@
+package com.crplaystationsubs.tv;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.provider.Settings;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+import android.widget.ScrollView;
+import android.text.InputType;
+import android.text.TextWatcher;
+import android.text.Editable;
+import android.app.AlertDialog;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+/** Fully original remote-control-friendly setup and explicit pairing UI. */
+public final class MainActivity extends Activity {
+    private EditText hostBox, portBox, pinBox;
+    private TextView state, styleState, hdmiEvidenceState, runtimeDiagnosticsState;
+    private final SetupRequestGuard requests = new SetupRequestGuard();
+
+    @Override public void onCreate(Bundle stateBundle) {
+        super.onCreate(stateBundle);
+        int pad = dp(22);
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setPadding(pad, pad, pad, pad);
+        root.setBackgroundColor(Color.rgb(16, 25, 40));
+
+        TextView heading = text("CrPlaystationSubs TV", 27, 0xFF53DDBD);
+        heading.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        root.addView(heading);
+        root.addView(text("Bilgisayarın yerel IP adresini ve eşleştirme kodunu gir.", 16, Color.WHITE));
+
+        hostBox = field("192.168.1.100", getSharedPreferences("crps_tv", MODE_PRIVATE).getString("host", ""));
+        root.addView(hostBox);
+        portBox = field("Windows port (varsayılan 8787)", String.valueOf(
+                getSharedPreferences("crps_tv", MODE_PRIVATE).getInt("port", 8787)));
+        portBox.setInputType(InputType.TYPE_CLASS_NUMBER);
+        root.addView(portBox);
+        pinBox = field("6 haneli eşleştirme kodu", "");
+        pinBox.setInputType(InputType.TYPE_CLASS_NUMBER);
+        root.addView(pinBox);
+        // Any intentional edit retires in-flight network responses. Discovery
+        // results may arrive seconds after the user has manually chosen a PC.
+        TextWatcher addressEdit = changed(() -> requests.addressEdited());
+        hostBox.addTextChangedListener(addressEdit);
+        portBox.addTextChangedListener(addressEdit);
+        pinBox.addTextChangedListener(changed(() -> requests.pinEdited()));
+
+        root.addView(button("Windows bilgisayarını otomatik bul", () -> discoverWindows()));
+        root.addView(text("Aynı özel ağdaki bilgisayarı arar. Bulunamazsa IP adresini elle girebilirsin.",
+                13, 0xFFA7B9D0));
+        Button pair = button("Bilgisayarla eşleştir", () -> pair());
+        root.addView(pair);
+        Button overlay = button("Altyazı katmanı iznini aç", () -> requestOverlay());
+        root.addView(overlay);
+        // This checks the decisive HDMI compositor capability WITHOUT PS5,
+        // Windows pairing, network, model files or translated subtitles.
+        root.addView(button("HDMI katman testi (60 saniye)", () -> startHdmiTest()));
+        root.addView(text("Testi başlatıp televizyonun HDMI girişine geç. Yazıyı görürsen "
+                + "Android katmanı HDMI üzerinde görüntülenebiliyor. Görünmezse bu "
+                + "cihazda farklı bir gösterim yolu gerekebilir.", 13, 0xFFA7B9D0));
+        hdmiEvidenceState = text("", 14, 0xFFA7B9D0);
+        root.addView(hdmiEvidenceState);
+        root.addView(button("HDMI'da TEST yazısını GÖRDÜM", () -> reportHdmiObservation(true)));
+        root.addView(button("HDMI'da TEST yazısını GÖRMEDİM", () -> reportHdmiObservation(false)));
+        root.addView(text("Bu iki düğme otomatik test değildir: HDMI ekranına baktıktan sonra "
+                + "kendi gözlemini yalnız bu TV'ye kaydeder.", 12, 0xFFA7B9D0));
+        refreshHdmiEvidence();
+        Button start = button("Altyazı gösterimini başlat", () -> startOverlay());
+        root.addView(start);
+        runtimeDiagnosticsState = text("", 14, 0xFFA7B9D0);
+        root.addView(runtimeDiagnosticsState);
+        root.addView(button("Gerçek bağlantı durumunu yenile", () -> refreshRuntimeDiagnostics()));
+        refreshRuntimeDiagnostics();
+        Button stop = button("Gösterimi durdur", () -> stopService(new Intent(this, OverlayService.class)));
+        root.addView(stop);
+        root.addView(button("Son diyalogları göster (oyunun üstüne yazmaz)", () -> showHistory()));
+        root.addView(text("Altyazı görünümü (HDMI üzerinde)", 18, 0xFF53DDBD));
+        styleState = text("", 14, 0xFFA7B9D0);
+        root.addView(styleState);
+        LinearLayout sizes = new LinearLayout(this);
+        sizes.setOrientation(LinearLayout.HORIZONTAL);
+        sizes.addView(button("A−", () -> changeStyle(-2, 0, false)));
+        sizes.addView(button("A+", () -> changeStyle(2, 0, false)));
+        sizes.addView(button("Yukarı", () -> changeStyle(0, 20, false)));
+        sizes.addView(button("Aşağı", () -> changeStyle(0, -20, false)));
+        root.addView(sizes);
+        root.addView(button("Arka planı aç/kapat", () -> changeStyle(0, 0, true)));
+        root.addView(text("Görünüm değişiklikleri gösterim yeniden başlatıldığında uygulanır.",
+                12, 0xFFA7B9D0));
+        showStyle();
+        boolean requiresNewPin = getSharedPreferences("crps_tv", MODE_PRIVATE)
+                .getBoolean("pairing_expired", false);
+        state = text(requiresNewPin
+                ? "Eşleştirme süresi doldu veya iptal edildi. Windows'tan yeni PIN oluştur."
+                : "Durum: eşleştirme bekleniyor", 16, 0xFFA7B9D0);
+        root.addView(state);
+        root.addView(text("Yalnız yerel ağda kullan. HTTP aktarımı şifreli değildir.", 13, 0xFFA7B9D0));
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.addView(root);
+        setContentView(scroll);
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (hdmiEvidenceState != null) refreshHdmiEvidence();
+        if (runtimeDiagnosticsState != null) refreshRuntimeDiagnostics();
+    }
+
+    @Override public void onDestroy() {
+        requests.stop();
+        super.onDestroy();
+    }
+
+    private static TextWatcher changed(Runnable change) {
+        return new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                change.run();
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        };
+    }
+
+    private int dp(int n) { return (int) (getResources().getDisplayMetrics().density * n); }
+    private TextView text(String content, int sp, int color) {
+        TextView view = new TextView(this);
+        view.setText(content);
+        view.setTextColor(color);
+        view.setTextSize(sp);
+        view.setPadding(0, dp(10), 0, dp(8));
+        return view;
+    }
+    private EditText field(String hint, String value) {
+        EditText view = new EditText(this);
+        view.setSingleLine(true);
+        view.setTextColor(Color.WHITE);
+        view.setHintTextColor(0xFF99AFC6);
+        view.setHint(hint);
+        view.setText(value);
+        return view;
+    }
+    private Button button(String name, Runnable action) {
+        Button b = new Button(this);
+        b.setText(name);
+        b.setAllCaps(false);
+        b.setFocusable(true);
+        b.setOnClickListener(v -> action.run());
+        return b;
+    }
+
+    private CaptionStyle style() {
+        android.content.SharedPreferences prefs = getSharedPreferences("crps_tv", MODE_PRIVATE);
+        return new CaptionStyle(prefs.getInt("caption_sp", 25),
+                                prefs.getInt("caption_bottom_dp", 88),
+                                prefs.getBoolean("caption_shaded", true));
+    }
+
+    private void showStyle() {
+        if (styleState != null) styleState.setText(style().label());
+    }
+
+    private void changeStyle(int textStep, int verticalStep, boolean background) {
+        CaptionStyle old = style();
+        CaptionStyle next = background ? old.toggleBackground()
+                : new CaptionStyle(old.textSp + textStep, old.bottomDp + verticalStep, old.shaded);
+        getSharedPreferences("crps_tv", MODE_PRIVATE).edit()
+                .putInt("caption_sp", next.textSp)
+                .putInt("caption_bottom_dp", next.bottomDp)
+                .putBoolean("caption_shaded", next.shaded).apply();
+        showStyle();
+    }
+
+    private void discoverWindows() {
+        final long request = requests.startDiscovery();
+        state.setText("Yerel ağda Windows bilgisayarı aranıyor…");
+        new Thread(() -> {
+            try {
+                LanDiscovery.Result result = LanDiscovery.find(2200);
+                runOnUiThread(() -> {
+                    if (!requests.currentDiscovery(request)) return;
+                    if (result == null) {
+                        state.setText("Windows bulunamadı. PC uygulamasının çalıştığını ve "
+                                + "özel ağ güvenlik duvarında 8788/UDP iznini kontrol et; "
+                                + "IP adresini elle de girebilirsin.");
+                    } else {
+                        hostBox.setText(result.ipv4);
+                        portBox.setText(String.valueOf(result.port));
+                        state.setText("Bilgisayar bulundu: " + result.ipv4 + ":" + result.port
+                                + ". Bağlanmak için Windows'taki 6 haneli PIN'i gir.");
+                    }
+                });
+            } catch (Exception failure) {
+                runOnUiThread(() -> {
+                    if (requests.currentDiscovery(request))
+                        state.setText("Otomatik keşif başarısız. "
+                                + "IP/port bilgilerini elle girip eşleştirmeyi dene.");
+                });
+            }
+        }, "crps-tv-local-discovery").start();
+    }
+
+    private void pair() {
+        // Clicking Pair again, even with an invalid PIN, retires a previous
+        // in-flight request. Otherwise the older result can write credentials
+        // after the user is explicitly trying to change/cancel that choice.
+        final long request = requests.startPairing();
+        String host = hostBox.getText().toString().trim();
+        String pin = pinBox.getText().toString().trim();
+        int port;
+        try { port = Integer.parseInt(portBox.getText().toString().trim()); }
+        catch (NumberFormatException e) { port = -1; }
+        if (!host.matches("[0-9.]+") || !pin.matches("[0-9]{6}") || port < 1 || port > 65535) {
+            state.setText("Geçerli IPv4, port ve altı haneli kod gerekli");
+            return;
+        }
+        final int connectionPort = port;
+        state.setText("Bilgisayara bağlanılıyor...");
+        new Thread(() -> {
+            try {
+                String token = new ApiClient(host, connectionPort, "").pair(pin);
+                // Never write SharedPreferences on the background thread. An
+                // older successful response must not overwrite the newest PC.
+                runOnUiThread(() -> {
+                    if (!requests.currentPairing(request)) return;
+                    if (!host.equals(hostBox.getText().toString().trim()) ||
+                            !pin.equals(pinBox.getText().toString().trim()) ||
+                            !String.valueOf(connectionPort).equals(portBox.getText().toString().trim()))
+                        return;
+                    getSharedPreferences("crps_tv", MODE_PRIVATE).edit()
+                            .putString("host", host).putInt("port", connectionPort)
+                            .putString("token", token).putBoolean("pairing_expired", false).apply();
+                    // Never leave a successfully used six-digit PIN visible
+                    // on a TV where other viewers may see the setup screen.
+                    // This edit invalidates the completed request only.
+                    pinBox.setText("");
+                    if (OverlayService.isRunning()) {
+                        // Switch an already running overlay to the new PC;
+                        // do not force a separate Start press after re-pair.
+                        startOverlay();
+                        state.setText("Yeni bilgisayara eşleştirildi; altyazı bağlantısı yenilendi.");
+                    } else {
+                        state.setText("Eşleştirme başarılı. Şimdi katmanı başlatabilirsin.");
+                    }
+                });
+            } catch (Exception error) {
+                runOnUiThread(() -> {
+                    if (requests.currentPairing(request))
+                        state.setText("Eşleştirme başarısız: " + error.getMessage());
+                });
+            }
+        }, "crps-pairing").start();
+    }
+
+    private void showHistory() {
+        final long historyRequest = requests.startHistory();
+        android.content.SharedPreferences prefs = getSharedPreferences("crps_tv", MODE_PRIVATE);
+        String token = prefs.getString("token", "");
+        String host = prefs.getString("host", "");
+        int port = prefs.getInt("port", 8787);
+        if (token.isEmpty()) {
+            state.setText("Önce Windows ile eşleştir");
+            return;
+        }
+        state.setText("Yerel konuşma geçmişi okunuyor...");
+        new Thread(() -> {
+            try {
+                JSONObject obj = new ApiClient(host, port, token).recentHistory(30);
+                JSONArray lines = obj.getJSONArray("entries");
+                StringBuilder body = new StringBuilder();
+                for (int i = lines.length() - 1; i >= 0; i--) {
+                    JSONObject line = lines.getJSONObject(i);
+                    String en = line.optString("english", "");
+                    String tr = line.optString("turkish", "");
+                    if (en.isEmpty()) continue;
+                    if (body.length() > 0) body.append("\n\n");
+                    body.append(en).append("\n");
+                    body.append(tr.isEmpty() ? "(Türkçe çeviri yok / geç kaldı)" : tr);
+                }
+                String message = body.length() > 0 ? body.toString() : "Kayıt bulunamadı";
+                runOnUiThread(() -> {
+                    if (!requests.currentHistory(historyRequest)) return;
+                    android.content.SharedPreferences current =
+                            getSharedPreferences("crps_tv", MODE_PRIVATE);
+                    if (!host.equals(current.getString("host", "")) ||
+                            port != current.getInt("port", 8787) ||
+                            !token.equals(current.getString("token", ""))) return;
+                    state.setText("Konuşma geçmişi açıldı");
+                    new AlertDialog.Builder(this).setTitle("Son yerel altyazılar")
+                            .setMessage(message).setPositiveButton("Kapat", null).show();
+                });
+            } catch (Exception error) {
+                runOnUiThread(() -> {
+                    if (requests.currentHistory(historyRequest))
+                        state.setText("Geçmiş alınamadı: " + error.getMessage());
+                });
+            }
+        }, "crps-history-reader").start();
+    }
+
+    private void requestOverlay() {
+        if (Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(this)) {
+            Toast.makeText(this, "Katman izni zaten mevcut", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        try {
+            startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                    Uri.parse("package:" + getPackageName())));
+        } catch (Exception error) {
+            state.setText("Bu Android TV izin ekranını sunmuyor. ADB doğrulaması gerekebilir.");
+        }
+    }
+
+    private void refreshRuntimeDiagnostics() {
+        android.content.SharedPreferences prefs = getSharedPreferences("crps_tv", MODE_PRIVATE);
+        runtimeDiagnosticsState.setText(TvRuntimeDiagnostics.label(
+                OverlayService.isRunning(), prefs.getBoolean("diag_window_attached", false),
+                !prefs.getString("token", "").isEmpty(),
+                Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(this),
+                prefs.getLong("diag_last_http_epoch", 0L),
+                prefs.getLong("diag_last_show_epoch", 0L),
+                prefs.getBoolean("pairing_expired", false), System.currentTimeMillis()));
+    }
+
+    private void refreshHdmiEvidence() {
+        android.content.SharedPreferences prefs = getSharedPreferences("crps_tv", MODE_PRIVATE);
+        boolean visible = prefs.getBoolean("hdmi_saw_caption", false);
+        long recorded = prefs.getLong("hdmi_confirmed_epoch", 0L);
+        String device = prefs.getString("hdmi_report_model", "");
+        hdmiEvidenceState.setText(HdmiEvidence.label(visible, recorded,
+                System.currentTimeMillis(), device, Build.MODEL));
+    }
+
+    private void reportHdmiObservation(boolean visible) {
+        long now = System.currentTimeMillis();
+        android.content.SharedPreferences prefs = getSharedPreferences("crps_tv", MODE_PRIVATE);
+        if (!HdmiEvidence.mayConfirm(prefs.getLong("hdmi_probe_started_epoch", 0L), now)) {
+            state.setText("Android HDMI test katmanı henüz oluşturulmadı veya test süresi eskidi. "
+                    + "Katman iznini kontrol ederek testi yeniden başlat.");
+            return;
+        }
+        prefs.edit().putBoolean("hdmi_saw_caption", visible)
+                .putLong("hdmi_confirmed_epoch", now)
+                .putString("hdmi_report_model", Build.MODEL)
+                .remove("hdmi_probe_started_epoch").apply();
+        refreshHdmiEvidence();
+        state.setText(visible
+                ? "HDMI sonucu kaydedildi: kullanıcı yazıyı gördü. Gerçek oyun testi ayrıca gerekli."
+                : "HDMI sonucu kaydedildi: kullanıcı yazıyı görmedi. TV-only mimari uyumsuz olabilir.");
+    }
+
+    private void startHdmiTest() {
+        // Invalidate older starts even when this attempt has no permission.
+        // Otherwise a denied new test could still confirm a previous run.
+        getSharedPreferences("crps_tv", MODE_PRIVATE).edit()
+                .remove("hdmi_probe_started_epoch")
+                .remove("hdmi_probe_requested_epoch")
+                .remove("hdmi_confirmed_epoch")
+                .remove("hdmi_saw_caption")
+                .remove("hdmi_report_model").apply();
+        refreshHdmiEvidence();
+        if (Build.VERSION.SDK_INT >= 23 && !Settings.canDrawOverlays(this)) {
+            state.setText("HDMI testi için önce katman iznini aç");
+            requestOverlay();
+            return;
+        }
+        try {
+            getSharedPreferences("crps_tv", MODE_PRIVATE).edit()
+                    .putLong("hdmi_probe_requested_epoch", System.currentTimeMillis())
+                    .apply();
+            Intent test = new Intent(this, OverlayService.class);
+            test.setAction(OverlayService.ACTION_HDMI_TEST);
+            if (Build.VERSION.SDK_INT >= 26) startForegroundService(test);
+            else startService(test);
+            // A startForegroundService request is NOT proof that Android
+            // WindowManager accepted our TYPE_APPLICATION_OVERLAY window.
+            // Only OverlayService may record hdmi_probe_started_epoch, after
+            // making the real view visible. An earlier run's proof expires now.
+            state.setText("HDMI katman testi istendi. Yazının görünmesini HDMI girişinde kontrol et.");
+        } catch (Exception exc) {
+            getSharedPreferences("crps_tv", MODE_PRIVATE).edit()
+                    .remove("hdmi_probe_requested_epoch").apply();
+            state.setText("HDMI katman testi başlatılamadı: " + exc.getClass().getSimpleName());
+        }
+    }
+
+    private void startOverlay() {
+        if (Build.VERSION.SDK_INT >= 23 && !Settings.canDrawOverlays(this)) {
+            state.setText("Önce altyazı katmanı izni verilmeli");
+            return;
+        }
+        if (getSharedPreferences("crps_tv", MODE_PRIVATE).getString("token", "").isEmpty()) {
+            state.setText("Önce Windows ile eşleştir");
+            return;
+        }
+        Intent intent = new Intent(this, OverlayService.class);
+        if (Build.VERSION.SDK_INT >= 26) startForegroundService(intent);
+        else startService(intent);
+        state.setText("Katman başlatma isteği gönderildi. Gerçek Windows bağlantısı ve Android pencere durumu için yukarıdaki bağlantı tanısını yenile. HDMI görünürlüğü ancak fiziksel TV testiyle anlaşılır.");
+    }
+}

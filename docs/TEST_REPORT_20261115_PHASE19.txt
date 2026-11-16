@@ -1,0 +1,13 @@
+CrPlaystationSubs v0.19.0-dev — 15 Kasım 2026
+PYTHON REGRESSIONS: 337/337 PASS, 91 modules, 31 bounded batches, 0 skipped.
+JAVA HOST: 104/104 PASS. Real Java VM, not an Android SDK/physical ONVO test.
+TRUE HOST MEDIA: odd YUV420p 101x55 ROI at x=9/y=11, exact RGB FFmpeg; passed.
+TRUE HOST END TO END: Synthetic MP4, actual FFmpeg, actual Tesseract,
+   real CaptionEngine, real localhost LanServer PIN pairing, SHOW, authenticated ACK.
+   Translator was an EXPLICIT test fake, report 'test_adapter_only'.
+MISSING REAL NEURAL: Genuine MarianMT/Qwen model files unavailable here.
+   No genuine English-to-Turkish neural inference observed.
+MISSING HARDWARE: Native Windows EXE not built; Android SDK APK not built;
+   PS5/ONVO HDMI physical acceptance NOT run.
+DEVELOPER: See docs/test-output/summary.json + batch-XX.log,
+   docs/JAVA_HOST_TESTS_V19.log and docs/REAL_VIDEO_ACCEPTANCE_V19.md.

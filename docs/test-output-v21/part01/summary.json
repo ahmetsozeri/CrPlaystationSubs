@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "app": "CrPlaystationSubs",
+  "module_count": 20,
+  "tests_passed": 81,
+  "skipped": 0,
+  "timed_out": 0,
+  "failed": 0,
+  "complete": true,
+  "individual_modules": [
+    {
+      "module": "test_acceptance_v14",
+      "tests": 7,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.46,
+      "passed": true
+    },
+    {
+      "module": "test_ack_correlation_v15",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 0.9,
+      "passed": true
+    },
+    {
+      "module": "test_android_build_bootstrap_v16",
+      "tests": 2,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 0.91,
+      "passed": true
+    },
+    {
+      "module": "test_android_jvm_order_guard_v03",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 2.36,
+      "passed": true
+    },
+    {
+      "module": "test_android_structure",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.0,
+      "passed": true
+    },
+    {
+      "module": "test_async_history_v07",
+      "tests": 4,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.41,
+      "passed": true
+    },
+    {
+      "module": "test_async_startup_v08",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.17,
+      "passed": true
+    },
+    {
+      "module": "test_atomic_activation_v09",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.45,
+      "passed": true
+    },
+    {
+      "module": "test_binary_postbuild_v18",
+      "tests": 8,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.3,
+      "passed": true
+    },
+    {
+      "module": "test_burst_ocr_v18",
+      "tests": 7,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 3.08,
+      "passed": true
+    },
+    {
+      "module": "test_calibration_v07",
+      "tests": 8,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 2.77,
+      "passed": true
+    },
+    {
+      "module": "test_caption_event_order_v04",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.17,
+      "passed": true
+    },
+    {
+      "module": "test_capture",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.29,
+      "passed": true
+    },
+    {
+      "module": "test_contextual_quality_v08",
+      "tests": 5,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.26,
+      "passed": true
+    },
+    {
+      "module": "test_ct2_config_collision_v07",
+      "tests": 2,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.2,
+      "passed": true
+    },
+    {
+      "module": "test_ct2_thread_budget_v21",
+      "tests": 7,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.09,
+      "passed": true
+    },
+    {
+      "module": "test_delivery_ack_v09",
+      "tests": 5,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 3.62,
+      "passed": true
+    },
+    {
+      "module": "test_diagnostic_java_wire_v15",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 2.72,
+      "passed": true
+    },
+    {
+      "module": "test_diagnostics_v07",
+      "tests": 5,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.08,
+      "passed": true
+    },
+    {
+      "module": "test_dialogue_lan_v03",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.76,
+      "passed": true
+    }
+  ],
+  "real_ps5_tested": false,
+  "real_neural_inference_tested": false,
+  "physical_android_tested": false
+}

@@ -1,0 +1,562 @@
+{
+  "total_modules": 138,
+  "batches": [
+    {
+      "batch": 1,
+      "modules": [
+        "windows.tests.test_acceptance_v14",
+        "windows.tests.test_ack_correlation_v15",
+        "windows.tests.test_active_calibration_v23"
+      ],
+      "tests": 13,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 1.15
+    },
+    {
+      "batch": 2,
+      "modules": [
+        "windows.tests.test_android_build_bootstrap_v16",
+        "windows.tests.test_android_jvm_order_guard_v03",
+        "windows.tests.test_android_structure"
+      ],
+      "tests": 6,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 1.16
+    },
+    {
+      "batch": 3,
+      "modules": [
+        "windows.tests.test_async_history_v07",
+        "windows.tests.test_async_startup_v08",
+        "windows.tests.test_atomic_activation_v09"
+      ],
+      "tests": 10,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 0.92
+    },
+    {
+      "batch": 4,
+      "modules": [
+        "windows.tests.test_binary_postbuild_v18",
+        "windows.tests.test_burst_ocr_v18",
+        "windows.tests.test_calibration_v07"
+      ],
+      "tests": 23,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 3.28
+    },
+    {
+      "batch": 5,
+      "modules": [
+        "windows.tests.test_caption_event_order_v04",
+        "windows.tests.test_capture",
+        "windows.tests.test_cold_ocr_cache_boundary_v29"
+      ],
+      "tests": 12,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 1.47
+    },
+    {
+      "batch": 6,
+      "modules": [
+        "windows.tests.test_contextual_quality_v08",
+        "windows.tests.test_cross_directory_release_version_v28",
+        "windows.tests.test_ct2_config_collision_v07"
+      ],
+      "tests": 9,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 1.45
+    },
+    {
+      "batch": 7,
+      "modules": [
+        "windows.tests.test_ct2_thread_budget_v21",
+        "windows.tests.test_delivery_ack_v09",
+        "windows.tests.test_diagnostic_java_wire_v15"
+      ],
+      "tests": 13,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 4.43
+    },
+    {
+      "batch": 8,
+      "modules": [
+        "windows.tests.test_diagnostics_v07",
+        "windows.tests.test_dialogue_lan_v03",
+        "windows.tests.test_directshow_frame_freshness_v28"
+      ],
+      "tests": 11,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 4.37
+    },
+    {
+      "batch": 9,
+      "modules": [
+        "windows.tests.test_directshow_recovery_v27",
+        "windows.tests.test_dpi_v07",
+        "windows.tests.test_duplicate_hotpath_v04"
+      ],
+      "tests": 13,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 3.63
+    },
+    {
+      "batch": 10,
+      "modules": [
+        "windows.tests.test_engine",
+        "windows.tests.test_eventbus_burst_v08",
+        "windows.tests.test_expired_tv_receipts_v25"
+      ],
+      "tests": 14,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 0.91
+    },
+    {
+      "batch": 11,
+      "modules": [
+        "windows.tests.test_fast_capture_controls_v09",
+        "windows.tests.test_ffmpeg_exact_crop_v19",
+        "windows.tests.test_frame_readiness_v10"
+      ],
+      "tests": 9,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 0.94
+    },
+    {
+      "batch": 12,
+      "modules": [
+        "windows.tests.test_frozen_model_resolution_v24",
+        "windows.tests.test_frozen_video_acceptance_v19",
+        "windows.tests.test_game_packs_v04"
+      ],
+      "tests": 16,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 1.26
+    },
+    {
+      "batch": 13,
+      "modules": [
+        "windows.tests.test_game_profiles_v08",
+        "windows.tests.test_hdmi_probe_contract_v15",
+        "windows.tests.test_hdmi_retest_provenance_v40"
+      ],
+      "tests": 9,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 0.61
+    },
+    {
+      "batch": 14,
+      "modules": [
+        "windows.tests.test_history_api_v08",
+        "windows.tests.test_hot_priority_v13",
+        "windows.tests.test_inference_freshness_v30"
+      ],
+      "tests": 13,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 4.19
+    },
+    {
+      "batch": 15,
+      "modules": [
+        "windows.tests.test_integration",
+        "windows.tests.test_lan",
+        "windows.tests.test_lan_latest_ack_http_v32"
+      ],
+      "tests": 11,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 6.3
+    },
+    {
+      "batch": 16,
+      "modules": [
+        "windows.tests.test_lan_poll_limit_v16",
+        "windows.tests.test_lan_superseded_receipts_v32",
+        "windows.tests.test_lan_truncated_post_v21"
+      ],
+      "tests": 9,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 4.32
+    },
+    {
+      "batch": 17,
+      "modules": [
+        "windows.tests.test_latest_frame_ocr_v06",
+        "windows.tests.test_live_dialogue_v02",
+        "windows.tests.test_live_ffmpeg_ocr_v07"
+      ],
+      "tests": 22,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 5.67
+    },
+    {
+      "batch": 18,
+      "modules": [
+        "windows.tests.test_live_lan_probe_v15",
+        "windows.tests.test_live_model_install_gui_v21",
+        "windows.tests.test_local_ollama_http_v05"
+      ],
+      "tests": 12,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 1.88
+    },
+    {
+      "batch": 19,
+      "modules": [
+        "windows.tests.test_lookup_cache_v08",
+        "windows.tests.test_machine_cache_v08",
+        "windows.tests.test_memory"
+      ],
+      "tests": 16,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 2.13
+    },
+    {
+      "batch": 20,
+      "modules": [
+        "windows.tests.test_metrics",
+        "windows.tests.test_model_benchmark_v12",
+        "windows.tests.test_model_install_v03"
+      ],
+      "tests": 12,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 0.75
+    },
+    {
+      "batch": 21,
+      "modules": [
+        "windows.tests.test_model_official_cache_v37",
+        "windows.tests.test_model_recovery_v36",
+        "windows.tests.test_model_reuse_v27"
+      ],
+      "tests": 22,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 0.75
+    },
+    {
+      "batch": 22,
+      "modules": [
+        "windows.tests.test_native_apk_verifier_v38",
+        "windows.tests.test_native_build_fixes_v39",
+        "windows.tests.test_native_inference_timing_v36"
+      ],
+      "tests": 9,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 0.68
+    },
+    {
+      "batch": 23,
+      "modules": [
+        "windows.tests.test_native_model_smoke_v20",
+        "windows.tests.test_native_pipeline_selftest_v32",
+        "windows.tests.test_native_warmup_v41"
+      ],
+      "tests": 17,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 1.83
+    },
+    {
+      "batch": 24,
+      "modules": [
+        "windows.tests.test_neural_recovery_v21",
+        "windows.tests.test_nonblocking_hot_lookup_v11",
+        "windows.tests.test_occlusion_recovery_v31"
+      ],
+      "tests": 14,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 4.85
+    },
+    {
+      "batch": 25,
+      "modules": [
+        "windows.tests.test_ocr_input_limit_v13",
+        "windows.tests.test_ocr_jitter_v07",
+        "windows.tests.test_ocr_layout_v12"
+      ],
+      "tests": 18,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 0.95
+    },
+    {
+      "batch": 26,
+      "modules": [
+        "windows.tests.test_ocr_timeout_v07",
+        "windows.tests.test_official_pytorch_weights_v11",
+        "windows.tests.test_offline_ollama_v08"
+      ],
+      "tests": 8,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 3.32
+    },
+    {
+      "batch": 27,
+      "modules": [
+        "windows.tests.test_ollama_request_v03",
+        "windows.tests.test_pairing_lifecycle_v16",
+        "windows.tests.test_parallel_rapid_dialogue_v03"
+      ],
+      "tests": 9,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 1.25
+    },
+    {
+      "batch": 28,
+      "modules": [
+        "windows.tests.test_pinned_safetensors_v20",
+        "windows.tests.test_portable_launcher_v08",
+        "windows.tests.test_portable_marian_bundle_v22"
+      ],
+      "tests": 18,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 2.12
+    },
+    {
+      "batch": 29,
+      "modules": [
+        "windows.tests.test_portable_missing_bundle_v25",
+        "windows.tests.test_prioritized_freshness_v30",
+        "windows.tests.test_private_lan_firewall_v23"
+      ],
+      "tests": 17,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 1.61
+    },
+    {
+      "batch": 30,
+      "modules": [
+        "windows.tests.test_ps5_discovery_v04",
+        "windows.tests.test_python_java_wire_v13",
+        "windows.tests.test_quiet_hybrid_v05"
+      ],
+      "tests": 12,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 2.78
+    },
+    {
+      "batch": 31,
+      "modules": [
+        "windows.tests.test_rapid_recall_reporting_v16",
+        "windows.tests.test_rapid_scene_audit_v08",
+        "windows.tests.test_rapid_video_pipeline_v07"
+      ],
+      "tests": 7,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 17.85
+    },
+    {
+      "batch": 32,
+      "modules": [
+        "windows.tests.test_real_apksigner_gate_v21",
+        "windows.tests.test_real_model_adapter_v03",
+        "windows.tests.test_real_ocr_reuse_v06"
+      ],
+      "tests": 7,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 1.32
+    },
+    {
+      "batch": 33,
+      "modules": [
+        "windows.tests.test_real_time_native_gate_v41",
+        "windows.tests.test_real_translation_probe_v07",
+        "windows.tests.test_real_video_neural_path_v19"
+      ],
+      "tests": 15,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 9.84
+    },
+    {
+      "batch": 34,
+      "modules": [
+        "windows.tests.test_realtime_resilience_v10",
+        "windows.tests.test_release_closeout_v26",
+        "windows.tests.test_release_integrity_v21"
+      ],
+      "tests": 24,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 3.6
+    },
+    {
+      "batch": 35,
+      "modules": [
+        "windows.tests.test_release_model_validation_v23",
+        "windows.tests.test_release_source_provenance_v38",
+        "windows.tests.test_reliability_summary_v16"
+      ],
+      "tests": 14,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 0.79
+    },
+    {
+      "batch": 36,
+      "modules": [
+        "windows.tests.test_remote_play_window_v09",
+        "windows.tests.test_safetensors_model_v09",
+        "windows.tests.test_semantic_model_smoke_v07"
+      ],
+      "tests": 11,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 0.64
+    },
+    {
+      "batch": 37,
+      "modules": [
+        "windows.tests.test_short_dialogue_v08",
+        "windows.tests.test_stop_cleanup_v08",
+        "windows.tests.test_stress_dialogue_v07"
+      ],
+      "tests": 6,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 0.92
+    },
+    {
+      "batch": 38,
+      "modules": [
+        "windows.tests.test_translation",
+        "windows.tests.test_tv_deploy_contract_v16",
+        "windows.tests.test_tv_discovery_python_java_v33"
+      ],
+      "tests": 6,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 1.64
+    },
+    {
+      "batch": 39,
+      "modules": [
+        "windows.tests.test_tv_discovery_v33",
+        "windows.tests.test_tv_hdmi_connection_lifecycle_v37",
+        "windows.tests.test_tv_hdmi_evidence_contract_v16"
+      ],
+      "tests": 11,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 3.24
+    },
+    {
+      "batch": 40,
+      "modules": [
+        "windows.tests.test_tv_hdmi_service_ack_v36",
+        "windows.tests.test_tv_repair_switch_v34",
+        "windows.tests.test_tv_setup_request_v35"
+      ],
+      "tests": 8,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 0.68
+    },
+    {
+      "batch": 41,
+      "modules": [
+        "windows.tests.test_tv_source_contract_v08",
+        "windows.tests.test_verified_runner_v21",
+        "windows.tests.test_video_benchmark"
+      ],
+      "tests": 10,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 3.76
+    },
+    {
+      "batch": 42,
+      "modules": [
+        "windows.tests.test_video_devices_v07",
+        "windows.tests.test_video_replay_v04",
+        "windows.tests.test_video_to_java_lan_v14"
+      ],
+      "tests": 10,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 12.28
+    },
+    {
+      "batch": 43,
+      "modules": [
+        "windows.tests.test_visible_calibration_v31",
+        "windows.tests.test_win32_capture_v08",
+        "windows.tests.test_window_identity_v17"
+      ],
+      "tests": 16,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 0.9
+    },
+    {
+      "batch": 44,
+      "modules": [
+        "windows.tests.test_window_occlusion_v31",
+        "windows.tests.test_window_readiness_v09",
+        "windows.tests.test_window_region_scaling_v10"
+      ],
+      "tests": 18,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 0.73
+    },
+    {
+      "batch": 45,
+      "modules": [
+        "windows.tests.test_windows_full_build_path_v17",
+        "windows.tests.test_windows_jdk_bootstrap_v40",
+        "windows.tests.test_windows_model_source_v08"
+      ],
+      "tests": 8,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 0.73
+    },
+    {
+      "batch": 46,
+      "modules": [
+        "windows.tests.test_windows_python_bootstrap_v40",
+        "windows.tests.test_windows_python_version_v14",
+        "windows.tests.test_windows_real_video_launcher_v19"
+      ],
+      "tests": 7,
+      "skips": 0,
+      "exit_code": 0,
+      "seconds": 0.84
+    }
+  ],
+  "total_tests": 575,
+  "suite_complete": true,
+  "real_ps5_tested": false,
+  "real_neural_inference_tested": false,
+  "physical_android_tested": false
+}

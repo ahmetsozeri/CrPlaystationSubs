@@ -1,0 +1,19 @@
+CrPlaystationSubs 0.28.0-dev — 16 November 2026
+Source baseline: v0.27.0-dev full ZIP (646 members), all preserved.
+
+PYTHON: 471/471 Python tests, 112 modules, 38 batches, 0 skipped. See docs/test-output/summary.json and batch logs.
+JAVA HOST JVM: 104/104 PASS. No actual Android runtime.
+ANDROID JAVA: 48 Java sources compiled with temporary Android test API stubs.
+PORTABLE .PYZ: selfcheck version 0.28.0-dev and Xvfb GUI-smoke passed.
+REAL FFMPEG: YUV420p odd-origin 101x55 crop exact=1 returned expected RGB.
+REAL PYTHON PIPE: one old completed frame discarded as stale; new frame accepted;
+  bounded frame timeout/reconnect retained. 5 new host tests passed.
+REAL PYTHON FROM ANDROID CWD: source package version imported using explicit
+  Windows source path; 2 new source/host tests passed.
+
+REAL MARIANMT MODEL WEIGHTS: NOT AVAILABLE.
+REAL CTRANSLATE2 EN-TR INFERENCE: NOT DONE.
+WINDOWS NATIVE PYINSTALLER EXE: NOT BUILT.
+ANDROID SDK GRADLE APK: NOT BUILT.
+REAL PS5 / ONVO HDMI PHYSICAL ACCEPTANCE: NOT DONE.
+Do not conflate successful host stubs with final product acceptance.

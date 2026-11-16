@@ -1,0 +1,6 @@
+CrPlaystationSubs v0.10.0-dev — 15 Kasım 2026
+Python: 225/225 başarılı, 62 modül, 21 batch, 0 skipped. Log: docs/test-output/summary.json.
+Java host: 47/47 başarılı. Log: docs/JAVA_HOST_TESTS_V10.log.
+Sanal Windows GUI: Xvfb altında açıldı, yeni pencere doğrulama düğmesi görüldü.
+Real PS5: NOT TESTED. Real EN->TR neural inference: NOT TESTED.
+Windows EXE: NOT BUILT. Android APK/ONVO: NOT BUILT OR TESTED.

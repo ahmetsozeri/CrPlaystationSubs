@@ -1,0 +1,61 @@
+{
+  "scenario": "synthetic_250ms_ffmpeg_tesseract_cached_turkish",
+  "runs": 3,
+  "complete_runs": 3,
+  "total_expected": 30,
+  "total_shown": 30,
+  "captured_fraction": 1.0,
+  "p95_host_ms_median": 514,
+  "p95_host_ms_max": 521,
+  "status": "all_runs_complete",
+  "real_neural_inference": false,
+  "real_ps5_stream": false,
+  "physical_android_hdmi": false,
+  "samples": [
+    {
+      "scenario": "synthetic_mp4_real_ffmpeg_tesseract_cached_turkish",
+      "expected": 10,
+      "dialogue_duration_ms": 250,
+      "short_utterances": false,
+      "cycles": 1,
+      "shown": 10,
+      "in_order": true,
+      "observed_frames": 17,
+      "accepted_lines": 10,
+      "skipped_stale_frames": 3,
+      "reused_frames": 0,
+      "p95_ms": 470,
+      "avg_ms": 407
+    },
+    {
+      "scenario": "synthetic_mp4_real_ffmpeg_tesseract_cached_turkish",
+      "expected": 10,
+      "dialogue_duration_ms": 250,
+      "short_utterances": false,
+      "cycles": 1,
+      "shown": 10,
+      "in_order": true,
+      "observed_frames": 16,
+      "accepted_lines": 10,
+      "skipped_stale_frames": 4,
+      "reused_frames": 0,
+      "p95_ms": 514,
+      "avg_ms": 422
+    },
+    {
+      "scenario": "synthetic_mp4_real_ffmpeg_tesseract_cached_turkish",
+      "expected": 10,
+      "dialogue_duration_ms": 250,
+      "short_utterances": false,
+      "cycles": 1,
+      "shown": 10,
+      "in_order": true,
+      "observed_frames": 17,
+      "accepted_lines": 10,
+      "skipped_stale_frames": 3,
+      "reused_frames": 0,
+      "p95_ms": 521,
+      "avg_ms": 413
+    }
+  ]
+}

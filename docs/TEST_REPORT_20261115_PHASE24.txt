@@ -1,0 +1,12 @@
+CrPlaystationSubs v0.24.0-dev (15 Kasım 2026)
+Source baseline: v0.23.0-dev 617-file ZIP
+Python: 427/427 tests passed, 105 modules, 35 batches, 0 skips, completion True.
+Java host: 104/104 JVM assertions passed.
+Android Java: 48 Java sources compile against test-only API stubs (NOT real Android SDK).
+Portable Python launcher: version 0.24.0-dev selfcheck, Tk GUI open/close under Xvfb.
+New model precedence tests: 5/5; two previously failed on v0.23.0.
+Existing model packaging/integrity tests: 18/18 passed.
+Real PS5 Remote Play session: NOT TESTED.
+Real neural EN->TR (MarianMT/Qwen): NOT TESTED; no real weights installed.
+Windows EXE: NOT BUILT. Android APK / ONVO HDMI: NOT BUILT OR TESTED.
+Test evidence: docs/test-output/summary.json, batch-01.log through batch-35.log, docs/JAVA_HOST_TESTS_V24.log.

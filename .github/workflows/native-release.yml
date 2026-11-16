@@ -1,0 +1,150 @@
+name: CrPlaystationSubs native EXE + Android APK
+
+# Explicit launch only. An ordinary source push must not repeatedly download a
+# 470 MB model or publish a development-only artifact by accident.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crps-native-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  android-apk:
+    name: Android 9 compatible signed debug APK
+    runs-on: windows-2022
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      # Initial SDK downloads and license acceptance occur on the build host,
+      # not on the user's ONVO. Only build time uses these public endpoints.
+      - uses: android-actions/setup-android@v4
+      - name: Install platform 35 and build tools 35
+        shell: pwsh
+        run: |
+          sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools'
+          if ($LASTEXITCODE -ne 0) { throw 'Android SDK installation failed' }
+      - name: Build and verify actual APK
+        shell: pwsh
+        run: |
+          & ./scripts/build_tv_windows.ps1
+          if (-not (Test-Path ./release/CrPlaystationSubs_TV_debug.apk)) {
+            throw 'Real APK was not produced'
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crps-native-android-apk
+          path: release/CrPlaystationSubs_TV_debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
+  windows-exe:
+    name: Windows EXE + real pretrained MarianMT / OCR / LAN selftests
+    runs-on: windows-2022
+    timeout-minutes: 150
+    env:
+      HF_HOME: ${{ github.workspace }}\\.build-tools\\hf-cache
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_XET: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      # Cache immutable official model files only; hashes are checked again by
+      # prepare_offline_model.py. Do not cache arbitrary user-supplied weights.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .build-tools/hf-cache
+            ~\AppData\Local\CrPlaystationSubs\models\.crps-official-source-cache
+          key: crps-hf-cba33a6f3befae9c71e6fd87528c0eb3c8a464e6-v1
+      - name: Install OCR runtime with English traineddata
+        shell: pwsh
+        run: |
+          choco install tesseract --yes --no-progress
+          if ($LASTEXITCODE -ne 0) { throw 'Windows Tesseract installation failed' }
+          $exe = 'C:\Program Files\Tesseract-OCR\tesseract.exe'
+          $data = 'C:\Program Files\Tesseract-OCR\tessdata\eng.traineddata'
+          if (-not (Test-Path $exe) -or -not (Test-Path $data)) {
+            throw 'Tesseract or real English OCR data not installed'
+          }
+          & $exe --version
+      - name: Install pinned weights, actually translate, build EXE and run frozen acceptance
+        shell: pwsh
+        run: |
+          & ./windows/setup_model_windows.ps1
+          if (-not $?) { throw 'Pinned neural inference model not verified' }
+          & ./scripts/build_release_windows.ps1
+          if (-not $?) { throw 'Native EXE and frozen acceptance failed' }
+          foreach ($name in @('BINARY_SELFTEST.json','NEURAL_BINARY_SELFTEST.json','PIPELINE_BINARY_SELFTEST.json')) {
+            $report = Join-Path 'release/CrPlaystationSubs' $name
+            if (-not (Test-Path $report)) { throw "Missing real binary report: $name" }
+            $doc = Get-Content -LiteralPath $report -Raw | ConvertFrom-Json
+            if ($doc.status -ne 'passed') { throw "Native acceptance blocked: $name" }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crps-native-windows-exe
+          path: release/CrPlaystationSubs/
+          if-no-files-found: error
+          retention-days: 7
+
+  assemble:
+    name: SHA-verified native delivery (not physical HDMI acceptance)
+    needs: [android-apk, windows-exe]
+    runs-on: windows-2022
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - name: Install SDK signature verifier
+        shell: pwsh
+        run: |
+          sdkmanager 'build-tools;35.0.0' 'platforms;android-35'
+          if ($LASTEXITCODE -ne 0) { throw 'Android build-tools download failed' }
+      - uses: actions/download-artifact@v4
+        with:
+          name: crps-native-windows-exe
+          path: release/CrPlaystationSubs
+      - uses: actions/download-artifact@v4
+        with:
+          name: crps-native-android-apk
+          path: release
+      - name: Revalidate both binaries and create one delivery ZIP
+        shell: pwsh
+        run: |
+          $signer = Join-Path $env:ANDROID_HOME 'build-tools\35.0.0\apksigner.bat'
+          if (-not (Test-Path $signer)) { throw 'apksigner.bat absent' }
+          & python ./windows/verify_release.py --release ./release --write --apksigner $signer --aapt2 (Join-Path $env:ANDROID_HOME 'build-tools\35.0.0\aapt2.exe')
+          if ($LASTEXITCODE -ne 0) { throw 'Model/OCR/LAN/APK release integrity failed' }
+          & python ./scripts/package_verified_native.py --release ./release --output ./CrPlaystationSubs_NATIVE_RELEASE.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Verified native ZIP packaging failed' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CrPlaystationSubs-verified-EXE-APK-release
+          path: |
+            CrPlaystationSubs_NATIVE_RELEASE.zip
+            CrPlaystationSubs_NATIVE_RELEASE.zip.sha256
+          if-no-files-found: error
+          retention-days: 14

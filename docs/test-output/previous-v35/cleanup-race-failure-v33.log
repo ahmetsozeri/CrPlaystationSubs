@@ -1,0 +1,31 @@
+======================================================================
+ERROR: test_adapter_find_cached_does_not_run_on_ocr_thread (windows.tests.test_cold_ocr_cache_boundary_v29.RawModelWithoutCacheTests.test_adapter_find_cached_does_not_run_on_ocr_thread)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/crps_v33_work/CrPlaystationSubs/windows/tests/test_cold_ocr_cache_boundary_v29.py", line 103, in test_adapter_find_cached_does_not_run_on_ocr_thread
+    with tempfile.TemporaryDirectory() as td:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/tempfile.py", line 1141, in __exit__
+    self.cleanup()
+    ~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/tempfile.py", line 1145, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/tempfile.py", line 1125, in _rmtree
+    _rmtree(name, onexc=onexc)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/shutil.py", line 763, in rmtree
+    _rmtree_safe_fd(stack, onexc)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/shutil.py", line 707, in _rmtree_safe_fd
+    onexc(func, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/shutil.py", line 658, in _rmtree_safe_fd
+    os.rmdir(name, dir_fd=dirfd)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 39] Directory not empty: '/tmp/tmpv5tt68tf'
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.949s
+
+FAILED (errors=1)

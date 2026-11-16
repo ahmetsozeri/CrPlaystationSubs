@@ -1,0 +1,57 @@
+{
+  "app": "CrPlaystationSubs",
+  "version": "0.38.0-dev",
+  "date": "2026-11-16",
+  "host": {
+    "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "jdk": "/usr/bin/java",
+    "javac": "/usr/bin/javac",
+    "tesseract": "/usr/bin/tesseract",
+    "ffmpeg": "/usr/bin/ffmpeg"
+  },
+  "python_host": {
+    "passed": 555,
+    "modules": 132,
+    "batches": 44,
+    "skipped": 0,
+    "suite_complete": true,
+    "log": "docs/FULL_PYTHON_TESTS_V38.log"
+  },
+  "java_host": {
+    "passed_assertions": 166,
+    "log": "docs/JAVA_HOST_TESTS_V38.log"
+  },
+  "android_java_stub_compile": {
+    "java_files": 52,
+    "real_android_sdk": false,
+    "log": "docs/ANDROID_STUB_COMPILE_V38.log"
+  },
+  "real_tesseract_synthetic_sample": {
+    "status": "confirmed",
+    "measured_ms": 166,
+    "ps5_gameplay_frame": false
+  },
+  "pretrained_marianmt_inference": {
+    "status": "not_performed",
+    "model_weights_present": false,
+    "ctranslate2_present": false
+  },
+  "native_windows_exe": {
+    "status": "not_built",
+    "windows_host": false
+  },
+  "native_android_apk": {
+    "status": "not_built",
+    "sdk_present": false,
+    "gradle_present": false
+  },
+  "physical_onvo_hdmi_overlay": {
+    "status": "not_tested"
+  },
+  "physical_ps5_remoteplay_hdmi": {
+    "status": "not_tested"
+  },
+  "product_ready": false,
+  "test_limitations": "Host tests and real OCR of a generated sample cannot establish neural EN->TR, Windows EXE, Android APK or physical ONVO/PS5 acceptance."
+}

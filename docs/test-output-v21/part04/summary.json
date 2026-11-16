@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "app": "CrPlaystationSubs",
+  "module_count": 11,
+  "tests_passed": 50,
+  "skipped": 0,
+  "timed_out": 0,
+  "failed": 0,
+  "complete": true,
+  "individual_modules": [
+    {
+      "module": "test_native_model_smoke_v20",
+      "tests": 7,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.35,
+      "passed": true
+    },
+    {
+      "module": "test_neural_recovery_v21",
+      "tests": 7,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.66,
+      "passed": true
+    },
+    {
+      "module": "test_nonblocking_hot_lookup_v11",
+      "tests": 4,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.42,
+      "passed": true
+    },
+    {
+      "module": "test_ocr_input_limit_v13",
+      "tests": 4,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.22,
+      "passed": true
+    },
+    {
+      "module": "test_ocr_jitter_v07",
+      "tests": 5,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.15,
+      "passed": true
+    },
+    {
+      "module": "test_ocr_layout_v12",
+      "tests": 9,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.36,
+      "passed": true
+    },
+    {
+      "module": "test_ocr_timeout_v07",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.14,
+      "passed": true
+    },
+    {
+      "module": "test_official_pytorch_weights_v11",
+      "tests": 4,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 2.81,
+      "passed": true
+    },
+    {
+      "module": "test_offline_ollama_v08",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 2.15,
+      "passed": true
+    },
+    {
+      "module": "test_ollama_request_v03",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.19,
+      "passed": true
+    },
+    {
+      "module": "test_pairing_lifecycle_v16",
+      "tests": 5,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.52,
+      "passed": true
+    }
+  ],
+  "real_ps5_tested": false,
+  "real_neural_inference_tested": false,
+  "physical_android_tested": false
+}

@@ -1,0 +1,31 @@
+{
+  "version": "0.43.0-dev",
+  "host_platform": "linux",
+  "host_python": "3.13.5",
+  "runtime_modules": {
+    "ctranslate2": false,
+    "transformers": false,
+    "torch": true,
+    "huggingface_hub": true,
+    "sentencepiece": true,
+    "pytesseract": true,
+    "PyInstaller": false
+  },
+  "java_host_assertions": 184,
+  "android_java_stub_sources_compiled": 53,
+  "selected_python_tests_passed": 45,
+  "native_zip_packager_tests_passed": 13,
+  "independent_lan_integration_tests_passed": 11,
+  "full_python_regression_complete": false,
+  "full_suite_blocker": "Repeated batch 15 LAN-group hang; previous v0.42 full test report archived separately.",
+  "real_tesseract_synthetic_sample_ms": 174,
+  "real_pretrained_marianmt_inference": false,
+  "real_windows_exe_compiled": false,
+  "real_android_apk_compiled": false,
+  "workflow_file_written": true,
+  "workflow_executed_on_github": false,
+  "ps5_onvo_physical_hdmi_accepted": false,
+  "huggingface_dns": "gaierror: [Errno -3] Temporary failure in name resolution",
+  "android_sdk_available": false,
+  "explanation": "No frozen EXE/APK, no real CT2 model inference, no physical ONVO HDMI in this environment. CI is source, not execution proof."
+}

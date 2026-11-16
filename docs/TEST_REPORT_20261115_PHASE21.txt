@@ -1,0 +1,10 @@
+CrPlaystationSubs 0.21.0-dev — 15 Nov 2026
+Python independent modules: 100 / 100 passed; 397/397 tests passed, 0 skipped, 0 failures, 0 timeouts.
+Java host checks: 104/104 assertions passed on JVM (NOT Android runtime).
+Android source compile: 48 Java source files with test API stubs (NOT SDK or APK).
+Portable Python source launcher selfcheck: passed (NOT Windows EXE).
+Neural model official weights: ABSENT. Real EN->TR inference: NOT VERIFIED.
+PS5 Remote Play: NOT VERIFIED. ONVO HDMI overlay: NOT VERIFIED.
+Native Windows EXE build: NOT DONE. Android APK build: NOT DONE.
+Sources: docs/test-output-v21/summary.json, 100 individual logs,
+         docs/JAVA_HOST_TESTS_V21.log, docs/ANDROID_STUB_COMPILE_V21.log.

@@ -1,0 +1,6 @@
+{
+  "name": "real_ocr",
+  "status": "confirmed",
+  "detail": "Real Tesseract read original synthetic subtitle",
+  "observed_ms": 131
+}

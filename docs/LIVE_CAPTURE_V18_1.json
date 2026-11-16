@@ -1,0 +1,32 @@
+{
+  "scenario": "original_ffmpeg_video_timed_capture_real_tesseract_sqlite_memory",
+  "dialogue_ms": 250,
+  "capture_fps": 20,
+  "expected": 10,
+  "recognized": 10,
+  "coverage": 1.0,
+  "correct_order": true,
+  "shown_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "ocr_stats": {
+    "captured": 62,
+    "recognized": 17,
+    "reused": 37,
+    "overwritten": 8,
+    "stale": 0,
+    "accepted": 10
+  },
+  "neural_translation": false,
+  "real_ps5": false,
+  "real_tv": false
+}

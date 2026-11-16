@@ -1,0 +1,13 @@
+======================================================================
+FAIL: test_old_complete_frame_is_rejected_after_capture_stall (windows.tests.test_directshow_frame_freshness_v28.DirectShowFrameFreshnessTests.test_old_complete_frame_is_rejected_after_capture_stall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/crps_v33_work/CrPlaystationSubs/windows/tests/test_directshow_frame_freshness_v28.py", line 45, in test_old_complete_frame_is_rejected_after_capture_stall
+    self.assertEqual(stream._frames.qsize(),1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 11 tests in 4.218s
+
+FAILED (failures=1)

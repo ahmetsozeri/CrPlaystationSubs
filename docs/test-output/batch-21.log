@@ -1,0 +1,16 @@
+Downloading pinned official SafeTensors checkpoint (one-time; ~470 MB)...
+Reusing SHA-256 verified pinned MarianMT source cache.
+Recovered previous smoke-tested MarianMT model without re-downloading.
+Recovered previous smoke-tested MarianMT model without re-downloading.
+Recovered previous smoke-tested MarianMT model without re-downloading.
+Verified and restored previous real offline model: Türkçe
+Existing model failed real smoke check; preparing fresh installation: model broken
+Existing model failed real smoke check; preparing fresh installation: Installed neural model returned no Turkish output
+Verified existing real local model; download and conversion skipped.
+MODEL SETUP FAILED: No complete installed local model to verify
+MODEL SETUP FAILED: bad Turkish model
+----------------------------------------------------------------------
+Ran 22 tests in 0.109s
+
+OK
+Existing real offline model verified and activated: Nereye gidiyorsun?

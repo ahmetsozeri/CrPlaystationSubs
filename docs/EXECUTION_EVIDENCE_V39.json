@@ -1,0 +1,26 @@
+{
+  "version": "0.39.0-dev",
+  "host": "Linux",
+  "source_only": true,
+  "pretrained_marian_present": false,
+  "real_marian_cpu_en_tr": false,
+  "windows_exe_produced": false,
+  "signed_android_apk_produced": false,
+  "onvo_hdmi_physical": false,
+  "python_tests_passed": 560,
+  "python_modules": 133,
+  "python_batches": 45,
+  "python_skips": 0,
+  "java_host_assertions_passed": 166,
+  "android_java_files_test_stub_compiled": 52,
+  "real_tesseract_synthetic_ocr_ms": 198,
+  "pipeline_host_mock_recipients": 2,
+  "native_ocr_to_pretrained_marian_to_lan_test": false,
+  "actual_tools_required": [
+    "Windows 11",
+    "MarianMT weights",
+    "CTranslate2",
+    "Android SDK/Gradle",
+    "ONVO hardware"
+  ]
+}

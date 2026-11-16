@@ -1,0 +1,38 @@
+CrPlaystationSubs 0.15.0-dev — VERIFIED HOST TEST REPORT
+Date: 2026-11-15
+
+Python full regression (all current test modules):
+  278 / 278 passed, 76 modules, 26 batches, 0 skipped.
+  Complete summary: docs/test-output/summary.json.
+  Group logs: docs/test-output/batch-01.log ... batch-26.log.
+
+Java host algorithms and network contract:
+  CaptionOrderGuard           16
+  ConnectionRetryPolicy        9
+  CaptionStyle               11
+  ApiClient localhost TCP    11 (org.json is a *test substitute*)
+  LatestCaptionUiBuffer        8
+  CaptionPresentationClock     9
+  HdmiOverlayProbe            14
+  TOTAL                      78 / 78 passed
+  Log: docs/JAVA_HOST_TESTS_V15.log.
+
+All Android TV app Java sources:
+  46 Java source files compiled against temporary *host test API stubs*.
+  Log: docs/ANDROID_SOURCE_HOST_COMPILE_V15.log.
+  This is NOT the Android SDK and did not produce an APK.
+
+Windows portable Python launcher:
+  --selfcheck reports 0.15.0-dev and explicitly false for native EXE,
+  bundled neural weights and native PS5 receiver.
+  --gui-smoke opened and closed on Linux/Xvfb; NOT physical Windows 11.
+
+End-to-end diagnostic (real sockets and Java production ApiClient):
+  PIN -> localhost Python LanServer -> original Turkish UTF-8 test text ->
+  Java client receipt -> ACK -> source-scoped receipt -> duplicate rejection.
+  No translation database writes, no PS5 or neural model is involved.
+
+Hardware/critical items NOT demonstrated:
+  Real console PS5 streaming; actual Windows Remote Play pixels;
+  neural MarianMT/Qwen EN->TR inference; EXE packaging on Windows;
+  Android SDK Gradle APK; HDMI compositor on physical ONVO.

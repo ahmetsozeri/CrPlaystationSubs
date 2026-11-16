@@ -1,0 +1,56 @@
+{
+  "app": "CrPlaystationSubs",
+  "version": "0.37.0-dev",
+  "date": "2026-11-16",
+  "build_host": {
+    "os": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "java": "/usr/bin/java",
+    "javac": "/usr/bin/javac",
+    "tesseract": "/usr/bin/tesseract",
+    "ffmpeg": "/usr/bin/ffmpeg"
+  },
+  "python_host": {
+    "passed": 546,
+    "modules": 130,
+    "batches": 44,
+    "skipped": 0,
+    "log": "docs/FULL_PYTHON_TESTS_V37.log"
+  },
+  "java_jvm": {
+    "passed_assertions": 166,
+    "log": "docs/JAVA_HOST_TESTS_V37.log"
+  },
+  "android_source_stub_compilation": {
+    "java_sources": 52,
+    "log": "docs/ANDROID_STUB_COMPILE_V37.log"
+  },
+  "synthetic_real_tesseract_ocr": {
+    "name": "real_ocr",
+    "status": "confirmed",
+    "detail": "Real Tesseract read original synthetic subtitle",
+    "observed_ms": 131
+  },
+  "marianmt_pretrained_real_inference": {
+    "status": "not_verified",
+    "blocker": "Hugging Face source unavailable via DNS, ctranslate2 + transformers not installed"
+  },
+  "native_windows_exe": {
+    "status": "not_built",
+    "reason": "Linux host, no Windows native runtime"
+  },
+  "native_android_apk": {
+    "status": "not_built",
+    "reason": "Android SDK and Gradle unavailable (DNS blocked)"
+  },
+  "physical_ps5_remote_play": {
+    "status": "not_tested",
+    "reason": "No PS5 access"
+  },
+  "physical_onvo_hdmi_overlay": {
+    "status": "not_tested",
+    "reason": "No ONVO TV access"
+  },
+  "product_ready": false,
+  "notes": "Tests are source/JVM/stub and actual Tesseract synthetic OCR only; they are not real neural/Windows/Android/HDMI acceptance."
+}

@@ -1,0 +1,14 @@
+Running offline translation smoke-test (actual model required for production)...
+Running offline translation smoke-test (actual model required for production)...
+EN: Where are you going?
+TR: Nereye gidiyorsun?
+Existing model failed real smoke check; preparing fresh installation: model broken
+Existing model failed real smoke check; preparing fresh installation: Installed neural model returned no Turkish output
+Verified existing real local model; download and conversion skipped.
+MODEL SETUP FAILED: No complete installed local model to verify
+MODEL SETUP FAILED: bad Turkish model
+----------------------------------------------------------------------
+Ran 22 tests in 0.041s
+
+OK
+Existing real offline model verified and activated: Nereye gidiyorsun?

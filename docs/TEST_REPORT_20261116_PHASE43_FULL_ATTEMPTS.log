@@ -1,0 +1,5 @@
+Attempt 1 (v0.43): original full Python runner progressed through batch 14; batch 15 LAN hung; external timeout stopped it.
+Attempt 2 (v0.43): original runner again stopped in batch 15, no suite_complete evidence.
+Attempt 3 (v0.43): changed bounded runner also stopped in batch 15 under external timeout.
+LAN batch run independently completed 11/11 PASS. Selected build/model/package checks 45/45 PASS.
+NO completed full 0.43 regression result is asserted.

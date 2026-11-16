@@ -1,0 +1,39 @@
+CrPlaystationSubs v0.7.0-dev test report — 2026-11-15
+=========================================================
+
+Host environment: Linux/Python, not Windows 11/ONVO Android TV.
+Python run: cd windows && PYTHONPATH=. python -m unittest discover -s tests -q
+Result: 139 tests passed (unittest, wall-clock ~27 s).
+
+Cross-cutting real host I/O:
+  - Local FFmpeg RGB decode stream -> actual Tesseract OCR, synthetic video.
+  - Test video with 3 sequential short English sentences -> real OCR.
+  - Actual SQLite file and loopback HTTP → stored/cached Turkish captions.
+  - Tk app and OCR calibration popup launched under virtual X server.
+  - Android independent core Java classes compiled using javac:
+      CaptionOrderGuard: 16 assertions passed.
+      ConnectionRetryPolicy: 9 assertions passed.
+
+Mock / non-acceptance tests:
+  - Model conversion test uses fake ct2 converter and dummy weights.
+  - MarianMT, Qwen / Ollama outputs simulated in targeted tests.
+  - PS5 DDP discovered only using UDP test responder; no real PS5 session.
+  - Android full APK and Windows frozen EXE builds not executed.
+
+Known blockers:
+  - No licensed actual EN-TR model weights in environment; external DNS
+    model download failed; real inference not demonstrated.
+  - No independent PS5 Remote Play receiver implemented/tested.
+  - No Android SDK/NDK/Gradle Windows build environment; no physical ONVO.
+  - Windows EXE and Android APK not produced.
+
+Critical production fix under test:
+  - Conversion must never copy HF config.json over CT2 native config.json.
+  - HF source_config.json is preserved separately.
+  - MarianTokenizer loaded explicitly offline.
+  - Model setup requires two semantically Turkish sample translations
+    before model activation, and keeps the previous model on failure.
+  These were host-tested with fake converter/model; actual CT2 conversion
+  acceptance is pending real model bytes and Windows build environment.
+
+No assertion here means the user's TV is ready for use.

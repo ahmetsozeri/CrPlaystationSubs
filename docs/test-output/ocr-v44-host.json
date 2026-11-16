@@ -1,0 +1,9 @@
+{
+  "source": "synthetic_local_image",
+  "engine": "system-tesseract",
+  "text": "We must leave now!",
+  "confidence": 0.9525,
+  "elapsed_ms": 219,
+  "ps5_tested": false,
+  "onvo_tested": false
+}

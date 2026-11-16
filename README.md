@@ -1,7 +1,7 @@
 # CrPlaystationSubs
 
-Bağımsız Windows 11 + ONVO Android TV (Android 9) için PS5 İngilizce altyazılarını yerel ağ üzerinden çevrimdışı Türkçeye aktarma projesi.
+PS5 English-to-Turkish subtitles: independent Windows 11 and Android TV clients.
 
-**Durum:** Geliştirme sürümü. Gerçek pretrained MarianMT çıkarımı, Windows EXE / Android APK ve fiziksel PS5/HDMI kabulü henüz doğrulanmamıştır.
+Source baseline: v0.44.0-dev. Native builds and physical ONVO/HDMI acceptance are not yet verified.
 
-Kaynak aktarımı tamamlandığında `README_TR.md`, `WORK_ICIN_ANA_PROMPT.md` ve `.github/workflows/native-release.yml` dosyalarını okuyun.
+See [README_TR.md](README_TR.md), [WORK_ICIN_ANA_PROMPT.md](WORK_ICIN_ANA_PROMPT.md), and GitHub Actions for native build checks.

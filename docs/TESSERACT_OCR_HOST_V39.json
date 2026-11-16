@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "host": "Linux",
+  "engine": "Tesseract 5.5.0",
+  "sample": "We must leave now!",
+  "result": "We must leave now!",
+  "elapsed_ms": 198,
+  "observed_turkish_translation": false,
+  "actual_ps5_capture": false,
+  "frozen_windows_exe": false,
+  "source_only": true
+}

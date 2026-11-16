@@ -1,0 +1,1 @@
+PASS: Tk application opened and exited under virtual X. NOT physical Windows.

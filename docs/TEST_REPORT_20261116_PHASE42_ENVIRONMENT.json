@@ -1,0 +1,31 @@
+{
+  "version": "0.42.0-dev",
+  "host_platform": "linux",
+  "python": "3.13.5",
+  "java_available": true,
+  "javac_available": true,
+  "java_host_logic_assertions": 184,
+  "android_test_stub_java_sources_compiled": 53,
+  "android_sdk_android_jar_found": false,
+  "real_android_apk_compiled": false,
+  "real_windows_exe_compiled": false,
+  "pretrained_marianmt_weights_present": false,
+  "real_ct2_en_to_tr_tested": false,
+  "ps5_onvo_hdmi_tested": false,
+  "python_full_regression": {
+    "tests": 575,
+    "groups": 46,
+    "modules": 138,
+    "skipped": 0
+  },
+  "python_modules_installed": {
+    "ctranslate2": false,
+    "torch": true,
+    "transformers": false,
+    "huggingface_hub": true,
+    "sentencepiece": true,
+    "pytesseract": true
+  },
+  "huggingface_dns": "gaierror: [Errno -3] Temporary failure in name resolution",
+  "note": "Sources compiled only with test Android API stubs. No Windows EXE, APK, PS5 frames or TV HDMI visibility was verified."
+}

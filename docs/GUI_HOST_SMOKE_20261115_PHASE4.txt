@@ -1,0 +1,10 @@
+Host smoke run: 2026-11-15
+- Python 3.13, tk.Tk() started under Linux Xvfb (virtual screen)
+- CrPlaystationSubs Application created; window updated, then closed
+- Result: PASS
+- Limit: This is NOT a real Windows 11 EXE installation or physical ONVO test
+
+Java host run:
+- javac + java compiled CaptionOrderGuard.java and CaptionOrderGuardTest.java
+- Result: 16/16 assertions passed
+- Limit: Android SDK/Gradle/physical Android TV NOT tested

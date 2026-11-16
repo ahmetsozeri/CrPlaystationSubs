@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "app": "CrPlaystationSubs",
+  "source_revision": "0.26.0-dev",
+  "host_os": "linux",
+  "windows_native_compiler_available": false,
+  "android_sdk_android_jar_present": false,
+  "native_android_apk_produced": false,
+  "native_windows_exe_produced": false,
+  "host_ctranslate2_installed": false,
+  "host_transformers_installed": false,
+  "official_marianmt_weights_found": false,
+  "real_neural_translation_tested": false,
+  "physical_ps5_tested": false,
+  "physical_onvo_hdmi_tested": false,
+  "product_complete": false,
+  "reasons": [
+    "No local pretrained official MarianMT weights or CTranslate2 runtime",
+    "Current host is not Windows and has no Windows PyInstaller EXE validation",
+    "Android SDK/Gradle/physical ONVO unavailable",
+    "No physical PS5/HDMI compositor accessible"
+  ]
+}

@@ -1,0 +1,7 @@
+usage: python -m unittest [-h] --release RELEASE [--write]
+                          [--apksigner APKSIGNER] [--development-only]
+python -m unittest: error: unrecognized arguments: --apk-signed
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+OK

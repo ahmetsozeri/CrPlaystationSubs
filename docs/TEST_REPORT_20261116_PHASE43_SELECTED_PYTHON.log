@@ -1,0 +1,12 @@
+[1/1] test_this_module_does_not_exist: 1 tests, 0.8s, FAIL
+[1/1] test_ct2_thread_budget_v21: 7 tests, 0.6s, PASS
+PORTABLE MODEL BUNDLE BLOCKED: Official model SHA-256 provenance missing or unverified; reinstall the pinned model before packaging
+Converting to CTranslate2 INT8...
+NATIVE DELIVERY BLOCKED: Invalid distribution manifest metadata
+Downloading pinned official SafeTensors checkpoint (one-time; ~470 MB)...
+Downloading pinned official SafeTensors checkpoint (one-time; ~470 MB)...
+Reusing SHA-256 verified pinned MarianMT source cache.
+----------------------------------------------------------------------
+Ran 45 tests in 2.560s
+
+OK

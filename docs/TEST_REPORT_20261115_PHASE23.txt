@@ -1,0 +1,14 @@
+CrPlaystationSubs v0.23.0-dev — 15 November 2026
+Python source regression: 422 / 422 tests PASS; 104 modules in 35 bounded batches; skipped 0.
+JVM host suite: 104 / 104 PASS; Android-independent Java logic.
+Android Java source: 48 Java files compiled against host Android test stubs; not an Android SDK build.
+Portable PYZ --selfcheck: version 0.23.0-dev; --gui-smoke passed under Xvfb Linux.
+Bundled model check: correctness of release selftest and manifest verified with synthetic fixture model; no real neural inference.
+Live OCR calibration: new runtime source-selection tests (no real PS Remote Play window).
+Firewall: explicit opt-in, Private LAN only, executable-bound PowerShell code source tests; no real Windows firewall change.
+Real MarianMT EN->TR model inference: NOT PERFORMED (weights/CT2 unavailable).
+Real independent PS5 stream / Remote Play capture: NOT PERFORMED (no console/live Windows).
+Real Windows native EXE: NOT BUILT.
+Real Android TV APK: NOT BUILT.
+Physical ONVO HDMI overlay: NOT VERIFIED.
+All 606 original v0.22 source entries preserved in the new v0.23 source ZIP.

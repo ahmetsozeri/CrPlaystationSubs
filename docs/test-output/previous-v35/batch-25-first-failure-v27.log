@@ -1,0 +1,28 @@
+======================================================================
+ERROR: test_bounded_queue_discards_older_pending_quality_jobs (windows.tests.test_quiet_hybrid_v05.HybridTests.test_bounded_queue_discards_older_pending_quality_jobs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/crps_v27_work/CrPlaystationSubs/windows/tests/test_quiet_hybrid_v05.py", line 62, in tearDown
+    self.temp.cleanup()
+    ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/tempfile.py", line 1145, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/tempfile.py", line 1125, in _rmtree
+    _rmtree(name, onexc=onexc)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/shutil.py", line 763, in rmtree
+    _rmtree_safe_fd(stack, onexc)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/shutil.py", line 707, in _rmtree_safe_fd
+    onexc(func, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/shutil.py", line 658, in _rmtree_safe_fd
+    os.rmdir(name, dir_fd=dirfd)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 39] Directory not empty: '/tmp/tmppepv3n6g'
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.058s
+
+FAILED (errors=1)

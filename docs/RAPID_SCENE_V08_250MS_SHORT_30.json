@@ -1,0 +1,15 @@
+{
+  "scenario": "synthetic_mp4_real_ffmpeg_tesseract_cached_turkish",
+  "expected": 30,
+  "dialogue_duration_ms": 250,
+  "short_utterances": true,
+  "cycles": 3,
+  "shown": 30,
+  "in_order": true,
+  "observed_frames": 60,
+  "accepted_lines": 30,
+  "skipped_stale_frames": 0,
+  "reused_frames": 4,
+  "p95_ms": 220,
+  "avg_ms": 117
+}

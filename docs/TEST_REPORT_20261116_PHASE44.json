@@ -1,0 +1,28 @@
+{
+  "version": "0.44.0-dev",
+  "python_tests": 598,
+  "python_modules": 140,
+  "python_groups": 47,
+  "python_all_completed": true,
+  "python_skipped": 0,
+  "java_host_assertions": 184,
+  "java_host_completed": true,
+  "android_java_stub_files": 53,
+  "android_source_stub_compile_completed": true,
+  "tesseract_host_ocr": {
+    "source": "synthetic_local_image",
+    "engine": "system-tesseract",
+    "text": "We must leave now!",
+    "confidence": 0.9525,
+    "elapsed_ms": 219,
+    "ps5_tested": false,
+    "onvo_tested": false
+  },
+  "real_pretrained_marian_mt": false,
+  "native_windows_exe": false,
+  "signed_real_android_apk": false,
+  "onvo_hdmi_overlaid": false,
+  "test_kind": "Linux host tests / Java JVM / synthetic-image real Tesseract only",
+  "model_dns_status": "huggingface.co unresolved from this environment",
+  "genuine_native_build_run": false
+}

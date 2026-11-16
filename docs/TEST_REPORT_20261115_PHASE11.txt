@@ -1,0 +1,9 @@
+CrPlaystationSubs v0.11.0-dev — 2026-11-15
+PYTHON: 233 / 233 passed, 64 modules in 22 bounded batches; skipped=0.
+JAVA: 55 / 55 host checks passed (16 order, 9 retry, 11 style, 11 real-localhost HTTP with JSON stub, 8 coalescer).
+PYTHON PYZ: --selfcheck worked; Xvfb GUI --gui-smoke opened and closed.
+MODEL: tensor-only PyTorch -> SafeTensors conversion tested on synthetic >10 MB weights. No official EN/TR weights; neural inference UNTESTED.
+PS5: NO verified PS5 Remote Play session or live video.
+ANDROID: no Android SDK APK compilation / no physical ONVO test.
+Native Windows EXE: NOT built on Windows.
+Evidence: docs/test-output/summary.json, docs/test-output/batch-01..22.log, docs/JAVA_HOST_TESTS_V11.log

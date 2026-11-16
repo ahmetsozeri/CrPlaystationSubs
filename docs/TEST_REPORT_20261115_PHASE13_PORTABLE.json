@@ -1,0 +1,16 @@
+{
+  "app": "CrPlaystationSubs",
+  "version": "0.13.0-dev",
+  "windows_host": false,
+  "python_version": [
+    3,
+    13,
+    5
+  ],
+  "pillow_installed": true,
+  "pytesseract_installed": true,
+  "tesseract_on_path": true,
+  "real_ps5_receiver_bundled": false,
+  "neural_model_bundled": false,
+  "native_exe": false
+}

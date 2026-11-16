@@ -1,0 +1,7 @@
+Note: /mnt/data/crps_v11/CrPlaystationSubs/android-tv/app/src/main/java/com/crplaystationsubs/tv/ApiClient.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+CaptionOrderGuard: 16 assertions passed (host Java, NOT Android runtime)
+Retry policy: 9/9 passed
+TV subtitle style: 11/11 host JVM checks passed
+TV API local network contract: 11/11 host JVM checks passed (JSON stub)
+LatestCaptionUiBuffer: 8/8 host JVM checks passed

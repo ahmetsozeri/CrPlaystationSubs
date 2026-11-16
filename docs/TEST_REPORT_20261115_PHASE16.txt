@@ -1,0 +1,37 @@
+CrPlaystationSubs v0.16.0-dev — 15 Kasım 2026
+
+PYTHON: 297/297 tests passed, 83 modules / 28 batches / 0 skipped.
+Evidence: docs/test-output/summary.json and batch-01..27.log.
+
+JAVA HOST JVM: 104/104 assertions passed:
+  CaptionOrderGuard 16
+  ConnectionRetryPolicy 9
+  CaptionStyle 11
+  ApiClientLocalNetwork 11
+  LatestCaptionUiBuffer 8
+  CaptionPresentationClock 9
+  HdmiOverlayProbe 14
+  NetworkListenerSupervisor 15
+  HdmiEvidence 11
+Evidence: docs/JAVA_HOST_TESTS_V16.log.
+
+ANDROID SOURCE: host Java type/syntax compilation of 48 Java files,
+including temporary fake Android API classes. NOT Gradle or APK.
+Evidence: docs/ANDROID_SOURCE_HOST_COMPILE_V16.log.
+
+REAL LOOPBACK HTTP: PIN token expiration, max-4 tokens, bounded attempts,
+8 concurrent long-polls and 9th 503 confirmed; not a physical Wi-Fi or HDMI test.
+
+PYTHON ZIPAPP: --selfcheck and --gui-smoke on Linux Xvfb passed; not Windows EXE.
+Windows ADB/Gradle scripts were only source-validated, NOT executed on Windows.
+
+NOT TESTED: Genuine PS5 video stream, genuine MarianMT/Qwen EN->TR inference,
+Windows native executable, Android SDK APK build, physical ONVO HDMI overlay.
+
+RAPID OCR PERFORMANCE DISCLOSURE:
+  One 250ms real Tesseract synthetic-video regression failed under test load.
+  Independent rechecks: 10/10 and 10/10.
+  Dedicated 3-run reliability probe: 30/30 visible; p95 median 514ms,
+  maximum p95 521ms. Some short subtitle bursts may be missed under load.
+  See docs/RAPID_DIALOGUE_RELIABILITY_V16.json for exact host measurements.
+  This is not a neural translation or real game benchmark.

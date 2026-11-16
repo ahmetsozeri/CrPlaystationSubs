@@ -1,0 +1,10 @@
+CrPlaystationSubs v0.20.0-dev / 15 November 2026
+Python: 349/349 passed (93 modules, 31 bounded batches, skipped 0)
+Java host: 104/104 real JVM controls passed.
+Android Java source: 48 Java files compiled with host API test stubs.
+Default official model: immutable revision / published 470 MB SHA pin tested.
+Real neural model weights: NOT AVAILABLE; actual EN->TR inference NOT TESTED.
+Native Windows EXE + model in EXE: NOT BUILT, NOT TESTED.
+Native Android APK, physical ONVO HDMI and live PS5 video: NOT TESTED.
+New EXE model acceptance negative case: blocked, exit code 2, JSON report.
+All tests are host/source/fixture tests except stated Tesseract/video synthetic tests.

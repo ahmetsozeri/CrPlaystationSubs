@@ -1,0 +1,41 @@
+{
+  "version": "0.41.0-dev",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python_version": "3.13.5",
+  "native_windows_binary": false,
+  "real_model_inference_confirmed": false,
+  "windows_exe_built": false,
+  "android_apk_built": false,
+  "real_ps5_session_tested": false,
+  "onvo_hdmi_tested": false,
+  "dependencies": {
+    "ctranslate2": false,
+    "transformers": false,
+    "torch": true,
+    "sentencepiece": true,
+    "safetensors": true,
+    "PIL": true,
+    "pytesseract": true
+  },
+  "executables": {
+    "tesseract": "/usr/bin/tesseract",
+    "ffmpeg": "/usr/bin/ffmpeg",
+    "javac": "/usr/bin/javac",
+    "adb": null,
+    "gradle": null,
+    "pwsh": null,
+    "wine": null
+  },
+  "native_pipeline_attempt": {
+    "status": "blocked",
+    "reason": "RuntimeError: Pipeline release proof must run in native Windows EXE",
+    "model_injected": false,
+    "product_ready": false
+  },
+  "real_host_tesseract": {
+    "text": "We must leave now!",
+    "elapsed_ms": 185,
+    "image_source": "synthetic local PIL image, not PS5"
+  },
+  "source_limitations": "Host tests and synthetic OCR are not genuine MarianMT/EXE/APK/PS5/ONVO HDMI evidence"
+}

@@ -1,0 +1,40 @@
+CrPlaystationSubs 0.8.0-dev HOST TEST REPORT
+2026-11-15 / Linux host; not physical Windows or ONVO Android.
+
+PYTHON REGRESSIONS (split into independent module groups to avoid harness time limit):
+  Group 1: 118 passed / 118 run (complete output: PYTHON_TESTS_V08_PART1.log)
+  Group 2: 72 passed / 72 run (complete output: PYTHON_TESTS_V08_PART2.log)
+  Total final: 190 passed / 190 run. No skipped module.
+  The combined one-call runner exceeded the tool execution window;
+  the two groups completed separately and produced independent OK results.
+
+REAL HOST TEST PROPERTIES:
+  - Actual loopback HTTP server, pairing PIN/token, SQLite DB read/write.
+  - 1,000 concurrent out-of-order original engine events and retired-session
+    callbacks tested with production EventBus code.
+  - FFmpeg + Tesseract ran on 10-original-line synthetic video:
+    * 500ms each: 10/10 ordered, host sample p95 ~288ms.
+    * 250ms each: 10/10 ordered, host sample p95 ~315ms.
+    * 250ms short one-word exclamations: 10/10 ordered, host sample p95 ~269ms.
+    * 250ms x 30 lines in three repeated scenes: 30/30 ordered, sample p95 440ms.
+    * 250ms x 30 one-word lines: 30/30 ordered, sample p95 220ms.
+      See docs/RAPID_SCENE_V08_250MS*.json (synthetic, cached translations).
+  - No PlayStation streaming or real neural Turkish model in these tests.
+  - 64-bit Win32 API mocked on Linux, NOT tested on real Windows.
+  - Tk GUI launched on virtual X display; NOT real Windows.
+
+JAVA / JDK HOST TESTS:
+  CaptionOrderGuard: 16/16 assertions
+  ConnectionRetryPolicy: 9/9 assertions
+  CaptionStyle: 11/11 assertions
+  ApiClientLocalNetwork: 7/7 assertions with real localhost HTTP
+  Android org.json is a COMPILE STUB solely inside tests/jvm/stubs.
+  No Android SDK, APK build, physical overlay or PS5 evidence.
+
+PORTABLE SOURCE LAUNCHER:
+  windows/portable/CrPlaystationSubs.pyz --selfcheck reports version,
+  dependencies and explicitly false for native EXE, neural model, PS5 receiver.
+  Host Xvfb GUI smoke: python CrPlaystationSubs.pyz --gui-smoke succeeded.
+  It is not an executable bundle with Python preinstalled.
+
+PRODUCTION ACCEPTANCE: NOT PASSED.

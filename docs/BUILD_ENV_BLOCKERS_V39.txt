@@ -1,0 +1,11 @@
+2026-11-16 local tools inspection (Linux host, NOT Windows 11):
+python: 3.13.5; java: 21; ffmpeg: available; tesseract: available
+ctranslate2: not installed; transformers: not installed
+Android SDK / sdkmanager / gradle / apksigner: not installed
+Windows PowerShell / Windows native PyInstaller runtime: not available
+PS5 and ONVO physical hardware: not attached
+curl https://huggingface.co : curl (6) Could not resolve host
+curl https://dl.google.com : curl (6) Could not resolve host
+
+Result: no real neural English->Turkish smoke, no native EXE/APK, no HDMI
+hardware acceptance. No synthetic weights or fake binaries were supplied.

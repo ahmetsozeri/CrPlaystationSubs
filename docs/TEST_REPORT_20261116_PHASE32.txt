@@ -1,0 +1,11 @@
+CrPlaystationSubs v0.32.0-dev, 16 November 2026
+Python: 517/517 PASS, 121 test modules, 41 groups, zero skipped (docs/test-output/summary.json).
+Java host: 104/104 PASS (docs/JAVA_HOST_TESTS_V32.log).
+Android source compile: 48 Java files with TEST Android API stubs (docs/ANDROID_HOST_SOURCE_V32.log).
+Python portable PYZ: --selfcheck v0.32.0-dev, Tk --gui-smoke on Xvfb PASS.
+Real localhost test: CaptionEngine -> LAN authenticated PIN -> GET/POST ACK for two captions PASS, TEST TRANSLATOR ONLY.
+New host fixture cannot pass the real Windows release report (host_fixture_only).
+Missing actual MarianMT: model weights/runtime not installed; no real neural inference tested.
+Native Windows EXE: NOT BUILT. Android APK: NOT BUILT. Physical PS5: NOT TESTED.
+ONVO HDMI overlay: NOT TESTED. Independent PS5 native protocol: NOT IMPLEMENTED.
+This is a complete-source ZIP, NOT a compiled application.

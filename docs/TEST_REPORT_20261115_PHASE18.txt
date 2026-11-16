@@ -1,0 +1,17 @@
+CrPlaystationSubs v0.18.0-dev / 15 Nov 2026
+
+PYTHON REGRESSION: 324/324 host tests, 87 modules, 29 batches, 0 skipped.
+JAVA: 104/104 host JVM assertions.
+ANDROID JAVA SOURCES: 48 Java source files compiled with *test Android API stubs* (NOT an Android SDK APK).
+GUI: portable Python zipapp smoke under virtual Linux display (NOT native Windows GUI).
+LIVE OCR REAL TESSERACT + FFMPEG: 3x 250ms x 10 original English captions, 30/30,
+  previous version: 30/30. Capture overwritten frames previous 35/37/37; current 8/2/0.
+  Translation uses original/pre-filled SQLITE Turkish fixtures, NOT neural inference.
+  Reports: docs/BASELINE_LIVE_CAPTURE_V17_{1,2,3}.json & docs/LIVE_CAPTURE_V18_{1,2,3}.json.
+SOURCE CLI: headless OCR self-check ran; expected BLOCKED because the host
+  lacks ctranslate2, sacremoses and transformers. No fraudulent success.
+NATIVE WINDOWS EXE: NOT BUILT.
+ANDROID APK: NOT BUILT.
+PS5 STREAM: NOT TESTED.
+REAL MARIAN/QWEN EN-TR: NOT TESTED.
+PHYSICAL ONVO HDMI: NOT TESTED.

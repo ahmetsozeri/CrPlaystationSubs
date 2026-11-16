@@ -1,0 +1,815 @@
+{
+  "schema": 1,
+  "app": "CrPlaystationSubs",
+  "module_count": 100,
+  "tests_passed": 397,
+  "skipped": 0,
+  "timed_out": 0,
+  "failed": 0,
+  "complete": true,
+  "individual_modules": [
+    {
+      "module": "test_acceptance_v14",
+      "tests": 7,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.58,
+      "passed": true
+    },
+    {
+      "module": "test_ack_correlation_v15",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 0.98,
+      "passed": true
+    },
+    {
+      "module": "test_android_build_bootstrap_v16",
+      "tests": 2,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.24,
+      "passed": true
+    },
+    {
+      "module": "test_android_jvm_order_guard_v03",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.89,
+      "passed": true
+    },
+    {
+      "module": "test_android_structure",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.19,
+      "passed": true
+    },
+    {
+      "module": "test_async_history_v07",
+      "tests": 4,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.31,
+      "passed": true
+    },
+    {
+      "module": "test_async_startup_v08",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.12,
+      "passed": true
+    },
+    {
+      "module": "test_atomic_activation_v09",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.18,
+      "passed": true
+    },
+    {
+      "module": "test_binary_postbuild_v18",
+      "tests": 8,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.1,
+      "passed": true
+    },
+    {
+      "module": "test_burst_ocr_v18",
+      "tests": 7,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 2.98,
+      "passed": true
+    },
+    {
+      "module": "test_calibration_v07",
+      "tests": 8,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 2.06,
+      "passed": true
+    },
+    {
+      "module": "test_caption_event_order_v04",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 0.99,
+      "passed": true
+    },
+    {
+      "module": "test_capture",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.18,
+      "passed": true
+    },
+    {
+      "module": "test_contextual_quality_v08",
+      "tests": 5,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.12,
+      "passed": true
+    },
+    {
+      "module": "test_ct2_config_collision_v07",
+      "tests": 2,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 0.91,
+      "passed": true
+    },
+    {
+      "module": "test_ct2_thread_budget_v21",
+      "tests": 7,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 0.95,
+      "passed": true
+    },
+    {
+      "module": "test_delivery_ack_v09",
+      "tests": 5,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 3.4,
+      "passed": true
+    },
+    {
+      "module": "test_diagnostic_java_wire_v15",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 2.53,
+      "passed": true
+    },
+    {
+      "module": "test_diagnostics_v07",
+      "tests": 5,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.1,
+      "passed": true
+    },
+    {
+      "module": "test_dialogue_lan_v03",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.65,
+      "passed": true
+    },
+    {
+      "module": "test_dpi_v07",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 0.88,
+      "passed": true
+    },
+    {
+      "module": "test_duplicate_hotpath_v04",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 0.86,
+      "passed": true
+    },
+    {
+      "module": "test_engine",
+      "tests": 9,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.43,
+      "passed": true
+    },
+    {
+      "module": "test_eventbus_burst_v08",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.19,
+      "passed": true
+    },
+    {
+      "module": "test_fast_capture_controls_v09",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 0.9,
+      "passed": true
+    },
+    {
+      "module": "test_ffmpeg_exact_crop_v19",
+      "tests": 2,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.35,
+      "passed": true
+    },
+    {
+      "module": "test_frame_readiness_v10",
+      "tests": 4,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 0.97,
+      "passed": true
+    },
+    {
+      "module": "test_frozen_video_acceptance_v19",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.12,
+      "passed": true
+    },
+    {
+      "module": "test_game_packs_v04",
+      "tests": 8,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.71,
+      "passed": true
+    },
+    {
+      "module": "test_game_profiles_v08",
+      "tests": 5,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 0.96,
+      "passed": true
+    },
+    {
+      "module": "test_hdmi_probe_contract_v15",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 0.99,
+      "passed": true
+    },
+    {
+      "module": "test_history_api_v08",
+      "tests": 5,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 3.52,
+      "passed": true
+    },
+    {
+      "module": "test_hot_priority_v13",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.07,
+      "passed": true
+    },
+    {
+      "module": "test_integration",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.55,
+      "passed": true
+    },
+    {
+      "module": "test_lan",
+      "tests": 7,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 4.66,
+      "passed": true
+    },
+    {
+      "module": "test_lan_poll_limit_v16",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.6,
+      "passed": true
+    },
+    {
+      "module": "test_lan_truncated_post_v21",
+      "tests": 4,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 3.25,
+      "passed": true
+    },
+    {
+      "module": "test_latest_frame_ocr_v06",
+      "tests": 6,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 3.2,
+      "passed": true
+    },
+    {
+      "module": "test_live_dialogue_v02",
+      "tests": 15,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 2.21,
+      "passed": true
+    },
+    {
+      "module": "test_live_ffmpeg_ocr_v07",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 3.63,
+      "passed": true
+    },
+    {
+      "module": "test_live_lan_probe_v15",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.63,
+      "passed": true
+    },
+    {
+      "module": "test_live_model_install_gui_v21",
+      "tests": 7,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.15,
+      "passed": true
+    },
+    {
+      "module": "test_local_ollama_http_v05",
+      "tests": 2,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.93,
+      "passed": true
+    },
+    {
+      "module": "test_lookup_cache_v08",
+      "tests": 5,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 2.68,
+      "passed": true
+    },
+    {
+      "module": "test_machine_cache_v08",
+      "tests": 5,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.26,
+      "passed": true
+    },
+    {
+      "module": "test_memory",
+      "tests": 6,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.13,
+      "passed": true
+    },
+    {
+      "module": "test_metrics",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.1,
+      "passed": true
+    },
+    {
+      "module": "test_model_benchmark_v12",
+      "tests": 7,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.08,
+      "passed": true
+    },
+    {
+      "module": "test_model_install_v03",
+      "tests": 4,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 0.99,
+      "passed": true
+    },
+    {
+      "module": "test_native_model_smoke_v20",
+      "tests": 7,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.05,
+      "passed": true
+    },
+    {
+      "module": "test_neural_recovery_v21",
+      "tests": 7,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 0.94,
+      "passed": true
+    },
+    {
+      "module": "test_nonblocking_hot_lookup_v11",
+      "tests": 4,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.06,
+      "passed": true
+    },
+    {
+      "module": "test_ocr_input_limit_v13",
+      "tests": 4,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 0.95,
+      "passed": true
+    },
+    {
+      "module": "test_ocr_jitter_v07",
+      "tests": 5,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 0.99,
+      "passed": true
+    },
+    {
+      "module": "test_ocr_layout_v12",
+      "tests": 9,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.2,
+      "passed": true
+    },
+    {
+      "module": "test_ocr_timeout_v07",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.02,
+      "passed": true
+    },
+    {
+      "module": "test_official_pytorch_weights_v11",
+      "tests": 4,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 2.68,
+      "passed": true
+    },
+    {
+      "module": "test_offline_ollama_v08",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 2.32,
+      "passed": true
+    },
+    {
+      "module": "test_ollama_request_v03",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.21,
+      "passed": true
+    },
+    {
+      "module": "test_pairing_lifecycle_v16",
+      "tests": 5,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.72,
+      "passed": true
+    },
+    {
+      "module": "test_parallel_rapid_dialogue_v03",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.23,
+      "passed": true
+    },
+    {
+      "module": "test_pinned_safetensors_v20",
+      "tests": 5,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.95,
+      "passed": true
+    },
+    {
+      "module": "test_portable_launcher_v08",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 3.34,
+      "passed": true
+    },
+    {
+      "module": "test_ps5_discovery_v04",
+      "tests": 4,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.41,
+      "passed": true
+    },
+    {
+      "module": "test_python_java_wire_v13",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 3.0,
+      "passed": true
+    },
+    {
+      "module": "test_quiet_hybrid_v05",
+      "tests": 7,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.8,
+      "passed": true
+    },
+    {
+      "module": "test_rapid_recall_reporting_v16",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.17,
+      "passed": true
+    },
+    {
+      "module": "test_rapid_scene_audit_v08",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 18.37,
+      "passed": true
+    },
+    {
+      "module": "test_rapid_video_pipeline_v07",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 5.68,
+      "passed": true
+    },
+    {
+      "module": "test_real_apksigner_gate_v21",
+      "tests": 4,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.06,
+      "passed": true
+    },
+    {
+      "module": "test_real_model_adapter_v03",
+      "tests": 2,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.05,
+      "passed": true
+    },
+    {
+      "module": "test_real_ocr_reuse_v06",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 2.01,
+      "passed": true
+    },
+    {
+      "module": "test_real_translation_probe_v07",
+      "tests": 5,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.41,
+      "passed": true
+    },
+    {
+      "module": "test_real_video_neural_path_v19",
+      "tests": 6,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 10.5,
+      "passed": true
+    },
+    {
+      "module": "test_realtime_resilience_v10",
+      "tests": 5,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 3.83,
+      "passed": true
+    },
+    {
+      "module": "test_release_integrity_v21",
+      "tests": 14,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.47,
+      "passed": true
+    },
+    {
+      "module": "test_reliability_summary_v16",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.25,
+      "passed": true
+    },
+    {
+      "module": "test_remote_play_window_v09",
+      "tests": 4,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.52,
+      "passed": true
+    },
+    {
+      "module": "test_safetensors_model_v09",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.21,
+      "passed": true
+    },
+    {
+      "module": "test_semantic_model_smoke_v07",
+      "tests": 4,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.04,
+      "passed": true
+    },
+    {
+      "module": "test_short_dialogue_v08",
+      "tests": 2,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 0.98,
+      "passed": true
+    },
+    {
+      "module": "test_stop_cleanup_v08",
+      "tests": 2,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.09,
+      "passed": true
+    },
+    {
+      "module": "test_stress_dialogue_v07",
+      "tests": 2,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.64,
+      "passed": true
+    },
+    {
+      "module": "test_translation",
+      "tests": 2,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.22,
+      "passed": true
+    },
+    {
+      "module": "test_tv_deploy_contract_v16",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.16,
+      "passed": true
+    },
+    {
+      "module": "test_tv_hdmi_evidence_contract_v16",
+      "tests": 2,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.14,
+      "passed": true
+    },
+    {
+      "module": "test_tv_source_contract_v08",
+      "tests": 4,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.22,
+      "passed": true
+    },
+    {
+      "module": "test_verified_runner_v21",
+      "tests": 5,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 3.3,
+      "passed": true
+    },
+    {
+      "module": "test_video_benchmark",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 3.86,
+      "passed": true
+    },
+    {
+      "module": "test_video_devices_v07",
+      "tests": 7,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 3.56,
+      "passed": true
+    },
+    {
+      "module": "test_video_replay_v04",
+      "tests": 2,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 5.97,
+      "passed": true
+    },
+    {
+      "module": "test_video_to_java_lan_v14",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 7.48,
+      "passed": true
+    },
+    {
+      "module": "test_win32_capture_v08",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 0.92,
+      "passed": true
+    },
+    {
+      "module": "test_window_identity_v17",
+      "tests": 7,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 0.88,
+      "passed": true
+    },
+    {
+      "module": "test_window_readiness_v09",
+      "tests": 2,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 0.9,
+      "passed": true
+    },
+    {
+      "module": "test_window_region_scaling_v10",
+      "tests": 6,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.02,
+      "passed": true
+    },
+    {
+      "module": "test_windows_full_build_path_v17",
+      "tests": 5,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.07,
+      "passed": true
+    },
+    {
+      "module": "test_windows_model_source_v08",
+      "tests": 1,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 0.98,
+      "passed": true
+    },
+    {
+      "module": "test_windows_python_version_v14",
+      "tests": 3,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.17,
+      "passed": true
+    },
+    {
+      "module": "test_windows_real_video_launcher_v19",
+      "tests": 2,
+      "skips": 0,
+      "exit_code": 0,
+      "duration_s": 1.04,
+      "passed": true
+    }
+  ],
+  "real_ps5_tested": false,
+  "real_neural_inference_tested": false,
+  "physical_android_tested": false
+}

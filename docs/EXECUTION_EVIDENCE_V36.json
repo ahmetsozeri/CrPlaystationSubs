@@ -1,0 +1,44 @@
+{
+  "source_version": "0.36.0-dev",
+  "execution_platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "physical_ps5_attached": false,
+  "physical_onvo_tv_attached": false,
+  "windows_exe_built": false,
+  "android_apk_built": false,
+  "real_pretrained_neural_inference_confirmed": false,
+  "python_packages": {
+    "ctranslate2": false,
+    "transformers": false,
+    "torch": true,
+    "sentencepiece": true,
+    "safetensors": true,
+    "PyInstaller": false
+  },
+  "ocr_test": {
+    "status": "confirmed",
+    "detail": "Real Tesseract read original synthetic subtitle",
+    "observed_ms": 152,
+    "nature": "synthetic_image_real_local_tesseract"
+  },
+  "neural_test": {
+    "schema": 1,
+    "app": "CrPlaystationSubs",
+    "status": "blocked",
+    "backend": "memory",
+    "packaged_model_verified": false,
+    "native_windows_binary": false,
+    "test_injected": false,
+    "model_smoke_confirmed": false,
+    "product_ready": false,
+    "real_ps5_video_tested": false,
+    "onvo_hdmi_overlay_tested": false,
+    "reason": "CT2 model is not configured; source installer must pass before EXE packaging"
+  },
+  "network_model_download": {
+    "status": "blocked",
+    "observed_error": "curl: (6) Could not resolve host: huggingface.co"
+  },
+  "hardware_result": "not_tested",
+  "product_ready": false
+}
