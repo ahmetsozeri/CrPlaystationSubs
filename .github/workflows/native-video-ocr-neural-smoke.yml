@@ -1,4 +1,5 @@
 name: CrPlaystationSubs frozen Windows video OCR + real MarianMT acceptance
+# Retry native synthetic-video smoke after Windows PowerShell quoting repair.
 # An exact successful real EXE is reused. Not an external PS5/ONVO hardware test.
 on:
   push:
