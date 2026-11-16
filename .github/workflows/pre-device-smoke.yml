@@ -1,4 +1,5 @@
 name: CrPlaystationSubs pre-device Windows UI + Android 9 emulator acceptance
+# Retry: actual API28 uses symbolic ty=APPLICATION_OVERLAY, not numeric 2038.
 
 # These jobs exercise the EXACT successful native EXE and debug APK from the
 # build. This is explicitly not PlayStation/HDMI vendor hardware acceptance.
@@ -60,6 +61,10 @@ jobs:
           github-token: ${{ github.token }}
           name: crps-native-android-apk
           path: release
+      - name: Verify Android 9 WindowManager evidence parser never invents overlays
+        shell: bash
+        run: |
+          python3 -m unittest discover -s scripts -p 'test_android_emulator_smoke.py' -v
       - name: Boot actual Android 9 emulator and exercise TV setup + overlay
         uses: reactivecircus/android-emulator-runner@v2
         with:
