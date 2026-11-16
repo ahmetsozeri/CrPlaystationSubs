@@ -1,4 +1,5 @@
 name: CrPlaystationSubs exact-source snapshot for acceptance repair
+# v0.46 source archive after native, real video, GUI, and Android9 test updates.
 on:
   push:
     paths:
