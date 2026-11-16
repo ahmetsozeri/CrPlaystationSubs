@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""REAL Android 9 emulator smoke for the compiled TV APK, not HDMI proof.
+
+Runs the APK's actual MainActivity and its user-facing HDMI probe on an
+Android API 28 emulator. Confirms foreground service + overlay WINDOW state;
+does not simulate HDMI hardware, a PlayStation, or a live Windows connection.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import re
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+
+PKG = "com.crplaystationsubs.tv"
+ACTIVITY = f"{PKG}/.MainActivity"
+LABEL = "HDMI katman testi"
+OVERLAY_TYPE = "2038"  # TYPE_APPLICATION_OVERLAY, API 26+
+
+def adb(*args, check=True, timeout=50):
+    result = subprocess.run(["adb", *args], capture_output=True, text=True,
+                            encoding="utf-8", errors="replace", timeout=timeout)
+    if check and result.returncode:
+        raise RuntimeError("adb " + " ".join(args) + ": " +
+                           (result.stderr or result.stdout)[-500:])
+    return result.stdout
+
+def get_ui():
+    adb("shell", "uiautomator", "dump", "/sdcard/crps_screen.xml", timeout=35)
+    xml = adb("shell", "cat", "/sdcard/crps_screen.xml", timeout=15)
+    at = xml.find("<?xml")
+    if at < 0:
+        raise RuntimeError("UiAutomator returned no Android XML hierarchy")
+    return ET.fromstring(xml[at:])
+
+def find_control(root, label):
+    for node in root.iter("node"):
+        title = node.attrib.get("text", "") or node.attrib.get("content-desc", "")
+        if label in title:
+            bounds = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]",
+                                  node.attrib.get("bounds", ""))
+            if bounds:
+                x1, y1, x2, y2 = map(int, bounds.groups())
+                if x2 > x1 and y2 > y1:
+                    return (x1+x2)//2, (y1+y2)//2
+    return None
+
+def tap_control(title):
+    # Actual TV setup lives in a ScrollView. Accessibility XML only contains
+    # visible nodes on some Android versions, so scroll to find the button.
+    for retry in range(8):
+        root = get_ui()
+        target = find_control(root, title)
+        if target is not None:
+            adb("shell", "input", "tap", str(target[0]), str(target[1]))
+            return True
+        adb("shell", "input", "swipe", "480", "1400", "480", "360", "360")
+        time.sleep(0.8)
+    return False
+
+def overlay_attached(windows):
+    # WindowManager may report "ty=2038" or "type=2038" depending on image.
+    # Never accept merely a running service or a permission grant as proof.
+    entries = re.split(r"(?=Window #\d+ Window|Window\{)", windows)
+    return any(PKG in piece and re.search(r"(?:ty|type)=2038\b", piece)
+               for piece in entries)
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--apk", type=Path, required=True)
+    ap.add_argument("--output", type=Path, default=Path("android-emulator-evidence"))
+    args = ap.parse_args()
+    args.output.mkdir(parents=True, exist_ok=True)
+    evidence = {"schema": 1, "android_api": 28, "compiled_apk": str(args.apk),
+                "apk_installed": False, "activity_launched": False,
+                "ui_control_found": False, "overlay_permission_granted": False,
+                "foreground_service_running": False, "overlay_window_type_2038": False,
+                "actual_hdmi_tested": False, "real_ps5_tested": False,
+                "status": "blocked"}
+    try:
+        if not args.apk.is_file():
+            raise RuntimeError("Compiled Android APK is absent")
+        sdk = adb("shell", "getprop", "ro.build.version.sdk").strip()
+        if sdk != "28":
+            raise RuntimeError("Expected Android 9 (API 28), emulator reports " + sdk)
+        adb("install", "-r", str(args.apk), timeout=120)
+        evidence["apk_installed"] = True
+        adb("shell", "am", "start", "-W", "-n", ACTIVITY)
+        time.sleep(3)
+        activity = adb("shell", "dumpsys", "activity", "activities", timeout=25)
+        process = adb("shell", "pidof", PKG, check=False).strip()
+        if not process or PKG not in activity:
+            raise RuntimeError("MainActivity did not start and remain running")
+        evidence["activity_launched"] = True
+        evidence["initial_activity_pid"] = process
+        evidence["initial_screen_title"] = bool(find_control(get_ui(), "CrPlaystationSubs TV"))
+        if not evidence["initial_screen_title"]:
+            raise RuntimeError("MainActivity visible screen heading missing")
+        adb("shell", "appops", "set", PKG, "SYSTEM_ALERT_WINDOW", "allow")
+        ops = adb("shell", "appops", "get", PKG, "SYSTEM_ALERT_WINDOW")
+        evidence["overlay_permission_granted"] = "allow" in ops.lower()
+        if not evidence["overlay_permission_granted"]:
+            raise RuntimeError("Android 9 overlay permission was not granted")
+        # Exercise the actual USER BUTTON, not a shell-only private service intent.
+        if not tap_control(LABEL):
+            raise RuntimeError("HDMI test button not found via actual Android UI")
+        evidence["ui_control_found"] = True
+        # User-facing 60-second timer; inspect before it naturally expires.
+        for _ in range(12):
+            services = adb("shell", "dumpsys", "activity", "services", PKG, timeout=25)
+            windows = adb("shell", "dumpsys", "window", "windows", timeout=25)
+            evidence["foreground_service_running"] = "OverlayService" in services
+            evidence["overlay_window_type_2038"] = overlay_attached(windows)
+            if evidence["foreground_service_running"] and evidence["overlay_window_type_2038"]:
+                break
+            time.sleep(1)
+        (args.output / "windows.txt").write_text(windows[-60000:], encoding="utf-8")
+        (args.output / "services.txt").write_text(services[-30000:], encoding="utf-8")
+        if not evidence["foreground_service_running"]:
+            raise RuntimeError("Actual overlay foreground service did not run")
+        if not evidence["overlay_window_type_2038"]:
+            raise RuntimeError("No TYPE_APPLICATION_OVERLAY window attached to Android WindowManager")
+        # Save a real Android screenshot as inspection evidence, NOT as HDMI proof.
+        with (args.output / "android_emulator.png").open("wb") as fp:
+            subprocess.run(["adb", "exec-out", "screencap", "-p"],
+                           stdout=fp, check=True, timeout=20)
+        evidence["status"] = "passed_android_9_emulator_only"
+    except Exception as exc:
+        evidence["error"] = type(exc).__name__ + ": " + str(exc)[:600]
+    finally:
+        (args.output / "evidence.json").write_text(
+            json.dumps(evidence, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(json.dumps(evidence, ensure_ascii=False, indent=2))
+    return 0 if evidence["status"] == "passed_android_9_emulator_only" else 2
+
+if __name__ == "__main__":
+    raise SystemExit(main())
