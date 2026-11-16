@@ -1,0 +1,33 @@
+"""Static TV remote UX contract, not physical hardware acceptance."""
+from pathlib import Path
+import unittest
+ROOT=Path(__file__).resolve().parents[1]
+MAIN=(ROOT/'android-tv/app/src/main/java/com/crplaystationsubs/tv/MainActivity.java').read_text()
+SERVICE=(ROOT/'android-tv/app/src/main/java/com/crplaystationsubs/tv/OverlayService.java').read_text()
+EMULATOR=(ROOT/'scripts/android_emulator_smoke.py').read_text()
+class RemoteUiTests(unittest.TestCase):
+    def test_action_banner_pinned_above_scroll(self):
+        self.assertLess(MAIN.index('outer.addView(state);'), MAIN.index('outer.addView(scroll,'))
+        self.assertNotIn('root.addView(state);',MAIN)
+    def test_permission_feedback_pinned(self):
+        self.assertIn('outer.addView(permissionState);',MAIN)
+        self.assertIn('KATMAN İZNİ VERİLMEDİ',MAIN)
+        self.assertIn('Settings.canDrawOverlays(this)',MAIN)
+    def test_remote_ok_visible_feedback(self):
+        self.assertIn('KUMANDA TESTİ',MAIN)
+        self.assertIn('OK algılandı:',MAIN)
+        self.assertIn('remoteTest.requestFocus()',MAIN)
+        self.assertIn('BASILDI:',MAIN)
+    def test_vendor_permission_settings_fallback(self):
+        self.assertIn('Settings.ACTION_APPLICATION_DETAILS_SETTINGS',MAIN)
+        self.assertIn('HDMI testi izin olmadan çalışmaz',MAIN)
+    def test_overlay_service_reports_failure(self):
+        self.assertIn('diag_overlay_error',SERVICE)
+        self.assertIn('Pencere hatası:',SERVICE)
+        self.assertIn('hdmi_probe_started_epoch',MAIN)
+    def test_dpad_center_required_by_android_emulator(self):
+        self.assertIn('"keyevent", "23"',EMULATOR)
+        self.assertIn('remote_dpad_ok_visible',EMULATOR)
+        self.assertIn('pinned_permission_visible',EMULATOR)
+        self.assertIn('"actual_hdmi_tested": False',EMULATOR)
+if __name__=='__main__':unittest.main()
