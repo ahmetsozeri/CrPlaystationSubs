@@ -12,8 +12,8 @@ from crps.release_bundle import create_bundle_report, save_bundle_report, verify
 from verify_release import verify_apk_identity, main
 from windows.tests import test_release_integrity_v21 as _release_fixture
 
-BADGING = ("package: name='com.crplaystationsubs.tv' versionCode='47' "
-           "versionName='0.47.0-dev' platformBuildVersionName='15'\n"
+BADGING = ("package: name='com.crplaystationsubs.tv' versionCode='48' "
+           "versionName='0.48.0-dev' platformBuildVersionName='15'\n"
            "sdkVersion:'26'\ntargetSdkVersion:'32'\n")
 
 
@@ -31,15 +31,15 @@ class ArtifactIdentityTests(unittest.TestCase):
             applicationId 'com.crplaystationsubs.tv'
             minSdk 26
             targetSdk 32
-            versionCode 47
-            versionName '0.47.0-dev'
+            versionCode 48
+            versionName '0.48.0-dev'
         }""")
 
     @patch('verify_release.subprocess.run')
     def test_matching_sdk_tool_result(self, runner):
         runner.return_value = Mock(returncode=0, stdout=BADGING)
         from crps import __version__
-        self.assertEqual(__version__, '0.47.0-dev')
+        self.assertEqual(__version__, '0.48.0-dev')
         result = verify_apk_identity(self.apk, self.aapt2, self.gradle)
         self.assertEqual(result['min_sdk'], 26)
         self.assertTrue(result['sdk_aapt2_verified'])
@@ -50,12 +50,12 @@ class ArtifactIdentityTests(unittest.TestCase):
         # The SDK's package line may interleave unrelated build metadata.
         # Blank/indented SDK lines must still be parsed and VERIFIED.
         shuffled = ("package: platformBuildVersionCode='35' "
-                    "versionName='0.47.0-dev' name='com.crplaystationsubs.tv' "
-                    "compileSdkVersion='35' versionCode='47'\n"
+                    "versionName='0.48.0-dev' name='com.crplaystationsubs.tv' "
+                    "compileSdkVersion='35' versionCode='48'\n"
                     "   sdkVersion:'26'\n   targetSdkVersion:'32'\n")
         runner.return_value = Mock(returncode=0, stdout=shuffled)
         result = verify_apk_identity(self.apk, self.aapt2, self.gradle)
-        self.assertEqual(result['version_code'], 47)
+        self.assertEqual(result['version_code'], 48)
         self.assertTrue(result['sdk_aapt2_verified'])
 
     @patch('verify_release.subprocess.run')
@@ -84,10 +84,10 @@ class ArtifactIdentityTests(unittest.TestCase):
     @patch('verify_release.subprocess.run')
     def test_old_wrong_or_unreadable_apk_rejected(self, runner):
         for text in (
-            BADGING.replace('versionCode=\'47\'', 'versionCode=\'43\''),
+            BADGING.replace('versionCode=\'48\'', 'versionCode=\'43\''),
             BADGING.replace('sdkVersion:\'26\'', 'sdkVersion:\'28\''),
             BADGING.replace('name=\'com.crplaystationsubs.tv\'', 'name=\'other.tv\''),
-            BADGING.replace('versionName=\'0.47.0-dev\'', 'versionName=\'0.43.0-dev\''),
+            BADGING.replace('versionName=\'0.48.0-dev\'', 'versionName=\'0.43.0-dev\''),
             'not apk badging',
         ):
             runner.return_value = Mock(returncode=0, stdout=text)
@@ -100,7 +100,7 @@ class ArtifactIdentityTests(unittest.TestCase):
     @patch('verify_release.subprocess.run')
     def test_source_version_is_not_silently_ignored(self, runner):
         runner.return_value = Mock(returncode=0, stdout=BADGING)
-        self.gradle.write_text(self.gradle.read_text().replace('0.47.0-dev', '0.44.0-dev'))
+        self.gradle.write_text(self.gradle.read_text().replace('0.48.0-dev', '0.44.0-dev'))
         with self.assertRaisesRegex(ValueError, 'Windows source version'):
             verify_apk_identity(self.apk, self.aapt2, self.gradle)
 
