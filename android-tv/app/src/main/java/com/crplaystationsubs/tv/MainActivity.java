@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.provider.Settings;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.view.ViewGroup;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -27,6 +28,8 @@ import org.json.JSONObject;
 public final class MainActivity extends Activity {
     private EditText hostBox, portBox, pinBox;
     private TextView state, styleState, hdmiEvidenceState, runtimeDiagnosticsState;
+    private TextView permissionState;
+    private int remoteTestCount;
     private final SetupRequestGuard requests = new SetupRequestGuard();
 
     @Override public void onCreate(Bundle stateBundle) {
@@ -37,10 +40,29 @@ public final class MainActivity extends Activity {
         root.setPadding(pad, pad, pad, pad);
         root.setBackgroundColor(Color.rgb(16, 25, 40));
 
-        TextView heading = text("CrPlaystationSubs TV", 27, 0xFF53DDBD);
+        // Vendor Android TVs may show only the top of a long form. Keep
+        // permission and action feedback pinned OUTSIDE the scroll surface.
+        LinearLayout outer = new LinearLayout(this);
+        outer.setOrientation(LinearLayout.VERTICAL);
+        outer.setBackgroundColor(0xFF101928);
+        TextView heading = text("CrPlaystationSubs TV", 24, 0xFF53DDBD);
         heading.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        root.addView(heading);
-        root.addView(text("Bilgisayarın yerel IP adresini ve eşleştirme kodunu gir.", 16, Color.WHITE));
+        outer.addView(heading);
+        state = text("KUMANDA: Oklarla seç, OK tuşuyla çalıştır.", 17, Color.WHITE);
+        state.setBackgroundColor(0xFF275264);
+        state.setPadding(dp(18), dp(8), dp(18), dp(8));
+        outer.addView(state);
+        permissionState = text("", 15, Color.WHITE);
+        permissionState.setPadding(dp(18), dp(4), dp(18), dp(4));
+        outer.addView(permissionState);
+        refreshPermissionBanner();
+        Button remoteTest = button("KUMANDA TESTİ — OK'e bas", () -> {
+            remoteTestCount++;
+            showNotice("OK algılandı: " + remoteTestCount + " (kumanda çalışıyor)");
+        });
+        root.addView(remoteTest);
+        root.addView(text("Bu test tepki verirse katman iznine ve HDMI testine geç.",
+                14, Color.WHITE));
 
         hostBox = field("192.168.1.100", getSharedPreferences("crps_tv", MODE_PRIVATE).getString("host", ""));
         root.addView(hostBox);
@@ -101,23 +123,21 @@ public final class MainActivity extends Activity {
         root.addView(text("Görünüm değişiklikleri gösterim yeniden başlatıldığında uygulanır.",
                 12, 0xFFA7B9D0));
         showStyle();
-        boolean requiresNewPin = getSharedPreferences("crps_tv", MODE_PRIVATE)
-                .getBoolean("pairing_expired", false);
-        state = text(requiresNewPin
-                ? "Eşleştirme süresi doldu veya iptal edildi. Windows'tan yeni PIN oluştur."
-                : "Durum: eşleştirme bekleniyor", 16, 0xFFA7B9D0);
-        root.addView(state);
         root.addView(text("Yalnız yerel ağda kullan. HTTP aktarımı şifreli değildir.", 13, 0xFFA7B9D0));
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
         scroll.addView(root);
-        setContentView(scroll);
+        outer.addView(scroll, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        setContentView(outer);
+        remoteTest.post(() -> remoteTest.requestFocus());
     }
 
     @Override protected void onResume() {
         super.onResume();
         if (hdmiEvidenceState != null) refreshHdmiEvidence();
         if (runtimeDiagnosticsState != null) refreshRuntimeDiagnostics();
+        refreshPermissionBanner();
     }
 
     @Override public void onDestroy() {
@@ -133,6 +153,21 @@ public final class MainActivity extends Activity {
             }
             @Override public void afterTextChanged(Editable s) {}
         };
+    }
+
+    private void refreshPermissionBanner() {
+        if (permissionState == null) return;
+        boolean allowed = Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(this);
+        permissionState.setText(allowed
+                ? "KATMAN İZNİ VERİLDİ — HDMI testi denenebilir"
+                : "KATMAN İZNİ VERİLMEDİ — HDMI testi BAŞLAYAMAZ");
+        permissionState.setBackgroundColor(allowed ? 0xFF205F43 : 0xFF8A4020);
+    }
+
+    private void showNotice(String message) {
+        state.setText(message);
+        Toast.makeText(this, message.length() > 110 ? message.substring(0, 110) : message,
+                Toast.LENGTH_LONG).show();
     }
 
     private int dp(int n) { return (int) (getResources().getDisplayMetrics().density * n); }
@@ -158,7 +193,15 @@ public final class MainActivity extends Activity {
         b.setText(name);
         b.setAllCaps(false);
         b.setFocusable(true);
-        b.setOnClickListener(v -> action.run());
+        b.setMinHeight(dp(56));
+        b.setTextSize(17f);
+        b.setOnFocusChangeListener((v, focused) -> {
+            if (focused) state.setText("SEÇİLİ: " + name + " — OK'e bas");
+        });
+        b.setOnClickListener(v -> {
+            showNotice("BASILDI: " + name);
+            action.run();
+        });
         return b;
     }
 
@@ -312,15 +355,23 @@ public final class MainActivity extends Activity {
     }
 
     private void requestOverlay() {
+        refreshPermissionBanner();
         if (Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(this)) {
-            Toast.makeText(this, "Katman izni zaten mevcut", Toast.LENGTH_SHORT).show();
+            showNotice("Katman izni zaten verilmiş. HDMI testini başlatabilirsin.");
             return;
         }
+        showNotice("Katman izni ayarları açılıyor.");
         try {
             startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
                     Uri.parse("package:" + getPackageName())));
-        } catch (Exception error) {
-            state.setText("Bu Android TV izin ekranını sunmuyor. ADB doğrulaması gerekebilir.");
+        } catch (Exception primary) {
+            try {
+                startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.parse("package:" + getPackageName())));
+                showNotice("TV özel izin sayfasını sunmuyor; uygulama ayarları açıldı.");
+            } catch (Exception secondary) {
+                showNotice("Bu TV katman izni sayfasını açmıyor. HDMI testi izin olmadan çalışmaz.");
+            }
         }
     }
 
@@ -389,7 +440,19 @@ public final class MainActivity extends Activity {
             // WindowManager accepted our TYPE_APPLICATION_OVERLAY window.
             // Only OverlayService may record hdmi_probe_started_epoch, after
             // making the real view visible. An earlier run's proof expires now.
-            state.setText("HDMI katman testi istendi. Yazının görünmesini HDMI girişinde kontrol et.");
+            showNotice("HDMI testi BAŞLATMA isteği gönderildi. Pencere kontrol ediliyor...");
+            new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+                android.content.SharedPreferences prefs = getSharedPreferences("crps_tv", MODE_PRIVATE);
+                long started = prefs.getLong("hdmi_probe_started_epoch", 0L);
+                if (started > 0 && prefs.getBoolean("diag_window_attached", false)) {
+                    showNotice("Android katmanı AÇILDI — HDMI girişinde TEST yazısını ara.");
+                } else {
+                    String error = prefs.getString("diag_overlay_error", "");
+                    showNotice("HDMI testi BAŞLATILAMADI. " + (error.isEmpty()
+                            ? "Katman penceresi oluşturulmadı." : error));
+                }
+                refreshPermissionBanner();
+            }, 1800);
         } catch (Exception exc) {
             getSharedPreferences("crps_tv", MODE_PRIVATE).edit()
                     .remove("hdmi_probe_requested_epoch").apply();
