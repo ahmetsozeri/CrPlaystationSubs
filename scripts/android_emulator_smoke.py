@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+from android_visible_overlay_evidence import capture_visible_text, foreground_changed_from_tv
 import re
 import subprocess
 import time
@@ -128,6 +129,7 @@ def main():
                 "external_private_service_denied": False,
                 "hdmi_probe_auto_expired": False,
                 "foreground_service_running": False, "overlay_window_type_2038": False,
+                "background_app_visible_overlay_pixels": False,
                 "actual_hdmi_tested": False, "real_ps5_tested": False,
                 "status": "blocked"}
     try:
@@ -178,10 +180,25 @@ def main():
             raise RuntimeError("Actual overlay foreground service did not run")
         if not evidence["overlay_window_type_2038"]:
             raise RuntimeError("No TYPE_APPLICATION_OVERLAY window attached to Android WindowManager")
-        # Save a real Android screenshot as inspection evidence, NOT as HDMI proof.
-        with (args.output / "android_emulator.png").open("wb") as fp:
-            subprocess.run(["adb", "exec-out", "screencap", "-p"],
-                           stdout=fp, check=True, timeout=20)
+        # A drawn WindowManager surface is weaker than a screenshot.
+        # Prove that the overlay remains composited over another Android app
+        # while HOME, not MainActivity, owns the foreground.
+        adb("shell", "input", "keyevent", "3")
+        time.sleep(1.5)
+        foreground = adb("shell", "dumpsys", "activity", "activities", timeout=25)
+        evidence["other_app_foreground"] = foreground_changed_from_tv(foreground, PKG)
+        if not evidence["other_app_foreground"]:
+            raise RuntimeError("Foreground Android application did not change to launcher")
+        background_windows = adb("shell", "dumpsys", "window", "windows", timeout=25)
+        evidence["overlay_window_survives_home"] = overlay_attached(background_windows)
+        if not evidence["overlay_window_survives_home"]:
+            raise RuntimeError("Overlay window disappeared when another Android app took focus")
+        pixels = capture_visible_text(args.output, "hdmi_probe_over_launcher",
+                                      expected=("HDMI", "KATMAN", "TESTI"), minimum=2)
+        evidence["background_app_visible_overlay_pixels"] = pixels["visible_text_confirmed"]
+        evidence["screenshot_ocr"] = pixels
+        if not evidence["background_app_visible_overlay_pixels"]:
+            raise RuntimeError("HDMI probe text absent from actual Android emulator screenshot")
         # A foreground service must NOT leave a permanent overlay after the
         # promised 60-second HDMI diagnostic ends. No PIN means no active
         # listener in this first phase. The owner starts and stops the probe.
