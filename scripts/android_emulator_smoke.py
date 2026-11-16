@@ -62,6 +62,21 @@ def tap_control(title):
         time.sleep(0.8)
     return False
 
+def overlay_window_registered(windows: str) -> bool:
+    """The overlay window may exist but be deliberately invisible before SHOW.
+
+    Registering an invisible TextView is correct; the real screenshot after
+    receiving a caption proves whether a SHOW is actually visible.
+    """
+    entries = re.split(r"(?=^\s*Window #\d+ Window\{)", windows,
+                       flags=re.MULTILINE)
+    for piece in entries:
+        if (re.search(r"\bpackage=com\.crplaystationsubs\.tv\b", piece) and
+                re.search(r"\bty=(?:APPLICATION_OVERLAY|2038)\b", piece)):
+            return True
+    return False
+
+
 def overlay_attached(windows):
     """Recognize the actual Android WindowManager overlay, not a service.
 
