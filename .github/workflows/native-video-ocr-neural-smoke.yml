@@ -1,0 +1,60 @@
+name: CrPlaystationSubs frozen Windows video OCR + real MarianMT acceptance
+# An exact successful real EXE is reused. Not an external PS5/ONVO hardware test.
+on:
+  push:
+    paths:
+      - '.github/workflows/native-video-ocr-neural-smoke.yml'
+  workflow_run:
+    workflows: ['CrPlaystationSubs native EXE + Android APK']
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  native-video:
+    if: >-
+      ${{ github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.head_repository.full_name == github.repository) }}
+    runs-on: windows-2022
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - uses: actions/download-artifact@v4
+        with:
+          repository: ahmetsozeri/CrPlaystationSubs
+          run-id: ${{ github.event.workflow_run.id || 43922139147 }}
+          github-token: ${{ github.token }}
+          name: crps-native-windows-exe
+          path: release/CrPlaystationSubs
+      - name: Install only test-host FFmpeg and Pillow (real offline processing)
+        shell: pwsh
+        run: |
+          if (-not (Get-Command ffmpeg.exe -ErrorAction SilentlyContinue)) {
+            choco install ffmpeg --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Real FFmpeg installation failed' }
+          }
+          & python -m pip install 'Pillow==11.3.0'
+          if ($LASTEXITCODE -ne 0) { throw 'Local original video frame generation dependency unavailable' }
+          & ffmpeg -version
+          if ($LASTEXITCODE -ne 0) { throw 'FFmpeg did not start' }
+      - name: Verify native EXE decodes actual MP4, performs OCR and real neural output
+        shell: pwsh
+        run: |
+          & ./scripts/windows_video_neural_smoke.ps1 -ExePath ./release/CrPlaystationSubs/CrPlaystationSubs.exe -OutputDirectory ./video-neural-smoke
+          if (-not $?) { throw 'Actual Windows EXE video+OCR+MarianMT acceptance failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crps-frozen-windows-video-ocr-marianmt-evidence
+          path: |
+            video-neural-smoke/VIDEO_NEURAL_ACCEPTANCE.json
+            video-neural-smoke/VIDEO_ACCEPTANCE_CI_SUMMARY.json
+          if-no-files-found: warn
+          retention-days: 7
