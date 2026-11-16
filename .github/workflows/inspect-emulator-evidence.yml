@@ -1,0 +1,31 @@
+name: Inspect Android 9 emulator overlay evidence
+# Temporary internal diagnostics; no end-user device action required.
+on:
+  push:
+    paths:
+      - '.github/workflows/inspect-emulator-evidence.yml'
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          repository: ahmetsozeri/CrPlaystationSubs
+          run-id: 43912813375
+          github-token: ${{ github.token }}
+          name: crps-android9-emulator-evidence
+          path: emulator-evidence
+      - name: Inspect WindowManager and ServiceManager proof, not a physical TV
+        shell: bash
+        run: |
+          cat emulator-evidence/evidence.json
+          echo 'WINDOWS ==='
+          grep -E -i -C 6 'crplaystationsubs|ty=2038|type=2038|APPLICATION_OVERLAY|Window #|Window\{' emulator-evidence/windows.txt | tail -n 260 || true
+          echo 'SERVICES ==='
+          grep -E -i -C 5 'OverlayService|crplaystationsubs|foreground|ServiceRecord' emulator-evidence/services.txt | tail -n 110 || true
