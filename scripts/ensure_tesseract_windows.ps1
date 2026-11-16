@@ -2,23 +2,23 @@
 # Never accepts third-party terms or elevates privileges silently.
 $ErrorActionPreference = 'Stop'
 function Find-TesseractHome {
-    $homes = @()
-    if ($env:ProgramFiles) { $homes += (Join-Path $env:ProgramFiles 'Tesseract-OCR') }
-    if (${env:ProgramFiles(x86)}) { $homes += (Join-Path ${env:ProgramFiles(x86)} 'Tesseract-OCR') }
-    if ($env:LOCALAPPDATA) { $homes += (Join-Path $env:LOCALAPPDATA 'Programs\Tesseract-OCR') }
+    $tesseractDirs = @()
+    if ($env:ProgramFiles) { $tesseractDirs += (Join-Path $env:ProgramFiles 'Tesseract-OCR') }
+    if (${env:ProgramFiles(x86)}) { $tesseractDirs += (Join-Path ${env:ProgramFiles(x86)} 'Tesseract-OCR') }
+    if ($env:LOCALAPPDATA) { $tesseractDirs += (Join-Path $env:LOCALAPPDATA 'Programs\Tesseract-OCR') }
     $available = Get-Command 'tesseract.exe' -ErrorAction SilentlyContinue
-    if ($available) { $homes += (Split-Path -Parent $available.Source) }
-    foreach ($home in ($homes | Select-Object -Unique)) {
-        $exe = Join-Path $home 'tesseract.exe'
-        $language = Join-Path $home 'tessdata\eng.traineddata'
+    if ($available) { $tesseractDirs += (Split-Path -Parent $available.Source) }
+    foreach ($tesseractDir in ($tesseractDirs | Select-Object -Unique)) {
+        $exe = Join-Path $tesseractDir 'tesseract.exe'
+        $language = Join-Path $tesseractDir 'tessdata\eng.traineddata'
         if ((Test-Path -LiteralPath $exe -PathType Leaf) -and
-            (Test-Path -LiteralPath $language -PathType Leaf)) { return $home }
+            (Test-Path -LiteralPath $language -PathType Leaf)) { return $tesseractDir }
     }
     return $null
 }
 
-$home = Find-TesseractHome
-if ($home) { Write-Host 'Tesseract ve İngilizce OCR modeli bulundu:' $home; exit 0 }
+$tesseractDir = Find-TesseractHome
+if ($tesseractDir) { Write-Host 'Tesseract ve İngilizce OCR modeli bulundu:' $tesseractDir; exit 0 }
 $winget = Get-Command 'winget.exe' -ErrorAction SilentlyContinue
 if (-not $winget) {
     throw 'Tesseract-OCR eksik. WinGet de bulunamadı: UB-Mannheim.TesseractOCR paketini kullanıcı onayıyla kurun.'
@@ -35,8 +35,8 @@ if ($reply -notmatch '^(?i:e|evet|y|yes)$') {
 & $winget.Source 'install' '--id' 'UB-Mannheim.TesseractOCR' '--exact' '--source' 'winget'
 if ($LASTEXITCODE -ne 0) { throw 'WinGet Tesseract kurulumu başarısız veya iptal edildi.' }
 $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
-$home = Find-TesseractHome
-if (-not $home) {
+$tesseractDir = Find-TesseractHome
+if (-not $tesseractDir) {
     throw 'Tesseract kuruldu bildirildi ancak tesseract.exe veya eng.traineddata bulunamadı.'
 }
-Write-Host 'Tesseract ve gerçek İngilizce OCR modeli hazır:' $home
+Write-Host 'Tesseract ve gerçek İngilizce OCR modeli hazır:' $tesseractDir
