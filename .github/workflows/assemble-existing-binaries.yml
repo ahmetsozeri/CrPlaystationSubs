@@ -32,6 +32,12 @@ jobs:
         run: |
           sdkmanager 'build-tools;35.0.0' 'platforms;android-35'
           if ($LASTEXITCODE -ne 0) { throw 'Android SDK tools not available' }
+      - name: Validate exact APK SDK parser on host fixtures
+        shell: pwsh
+        run: |
+          $env:PYTHONPATH = "$env:GITHUB_WORKSPACE\windows;$env:GITHUB_WORKSPACE"
+          & python -m unittest windows.tests.test_native_artifact_qa_v44.ArtifactIdentityTests
+          if ($LASTEXITCODE -ne 0) { throw 'APK identity regression failed; refusing native delivery' }
       - uses: actions/download-artifact@v4
         with:
           repository: ahmetsozeri/CrPlaystationSubs
