@@ -1,5 +1,5 @@
 name: CrPlaystationSubs pre-device Windows UI + Android 9 emulator acceptance
-# Retry: actual API28 uses symbolic ty=APPLICATION_OVERLAY, not numeric 2038.
+# v0.45: assert private foreground-service denial, GUI-controlled overlay and 60s cleanup.
 
 # These jobs exercise the EXACT successful native EXE and debug APK from the
 # build. This is explicitly not PlayStation/HDMI vendor hardware acceptance.
@@ -20,10 +20,12 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 460e03cced32078e93b1e86ef7370f0b91c9ff6e
       - uses: actions/download-artifact@v4
         with:
           repository: ahmetsozeri/CrPlaystationSubs
-          run-id: 43895675299
+          run-id: 43922139147
           github-token: ${{ github.token }}
           name: crps-native-windows-exe
           path: release/CrPlaystationSubs
@@ -46,6 +48,8 @@ jobs:
     timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: 460e03cced32078e93b1e86ef7370f0b91c9ff6e
       - name: Enable emulator hardware acceleration on GitHub runner
         shell: bash
         run: |
@@ -57,7 +61,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           repository: ahmetsozeri/CrPlaystationSubs
-          run-id: 43895675299
+          run-id: 43922139147
           github-token: ${{ github.token }}
           name: crps-native-android-apk
           path: release
