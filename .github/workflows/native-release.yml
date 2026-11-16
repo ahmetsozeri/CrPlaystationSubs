@@ -1,5 +1,6 @@
 name: CrPlaystationSubs native EXE + Android APK
 # 0.47: actual Win32 HWND live pixels + OCR + CT2 + occlusion required before release.
+# v0.47 CI retry: fixed the legacy APK version fixture's negative case.
 # 0.46: prewarmed CT2 video acceptance; real frozen MP4 smoke runs after native build.
 # 0.45: real source/video deadline and Android SDK35 minSdkVersion support.
 
