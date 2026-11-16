@@ -4,6 +4,9 @@ name: CrPlaystationSubs native EXE + Android APK
 # 470 MB model or publish a development-only artifact by accident.
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/native-release.yml'
 
 permissions:
   contents: read
