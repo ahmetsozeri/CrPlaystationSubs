@@ -62,7 +62,9 @@ def verify_apk_identity(apk: Path, aapt2: Path, source_gradle: Path) -> dict:
     line = next((row.strip() for row in result.stdout.splitlines()
                  if row.strip().startswith('package:')), '')
     attributes = dict(re.findall(r"([A-Za-z][A-Za-z0-9_]*)='([^']*)'", line))
-    sdk = re.search(r"\bsdkVersion\s*:\s*'(\d+)'", result.stdout)
+    # Android SDK 35 aapt2 uses minSdkVersion, while older aapt variants
+    # report sdkVersion. Both are first-party SDK output and must be checked.
+    sdk = re.search(r"\b(?:minSdkVersion|sdkVersion)\s*:\s*'(\d+)'", result.stdout)
     target = re.search(r"\btargetSdkVersion\s*:\s*'(\d+)'", result.stdout)
     actual = {'package': attributes.get('name'),
               'version_code': attributes.get('versionCode'),
