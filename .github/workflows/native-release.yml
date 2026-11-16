@@ -38,7 +38,9 @@ jobs:
       - name: Build and verify actual APK
         shell: pwsh
         run: |
-          & ./scripts/build_tv_windows.ps1
+          & (Join-Path $env:GITHUB_WORKSPACE 'scripts/build_tv_windows.ps1')
+          if (-not $?) { throw 'Native Android APK build script failed' }
+          Set-Location $env:GITHUB_WORKSPACE
           if (-not (Test-Path ./release/CrPlaystationSubs_TV_debug.apk)) {
             throw 'Real APK was not produced'
           }
@@ -89,10 +91,12 @@ jobs:
       - name: Install pinned weights, actually translate, build EXE and run frozen acceptance
         shell: pwsh
         run: |
-          & ./windows/setup_model_windows.ps1
+          & (Join-Path $env:GITHUB_WORKSPACE 'windows/setup_model_windows.ps1')
           if (-not $?) { throw 'Pinned neural inference model not verified' }
-          & ./scripts/build_release_windows.ps1
+          Set-Location $env:GITHUB_WORKSPACE
+          & (Join-Path $env:GITHUB_WORKSPACE 'scripts/build_release_windows.ps1')
           if (-not $?) { throw 'Native EXE and frozen acceptance failed' }
+          Set-Location $env:GITHUB_WORKSPACE
           foreach ($name in @('BINARY_SELFTEST.json','NEURAL_BINARY_SELFTEST.json','PIPELINE_BINARY_SELFTEST.json')) {
             $report = Join-Path 'release/CrPlaystationSubs' $name
             if (-not (Test-Path $report)) { throw "Missing real binary report: $name" }
