@@ -74,7 +74,7 @@ jobs:
           profile: pixel_2
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           disable-animations: true
-          script: python3 scripts/android_emulator_smoke.py --apk release/CrPlaystationSubs_TV_debug.apk --output android-emulator-evidence
+          script: python3 scripts/android_emulator_smoke.py --apk release/CrPlaystationSubs_TV_debug.apk --output android-emulator-evidence && python3 scripts/android_emulator_lan_smoke.py --output android-emulator-evidence
       - uses: actions/upload-artifact@v4
         if: always()
         with:
