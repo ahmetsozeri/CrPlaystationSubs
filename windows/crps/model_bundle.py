@@ -20,6 +20,15 @@ REQUIRED = ('model.bin', 'config.json', 'source_config.json',
             'tokenizer_config.json', 'vocab.json', 'source.spm',
             'target.spm', 'CRPS_MODEL_SOURCE.json')
 OPTIONAL = ('special_tokens_map.json', 'generation_config.json', 'README.md')
+# CTranslate2 uses its OWN native token vocabulary, not Hugging Face's
+# vocab.json. Converter outputs are architecture/version dependent. Previous
+# portable releases omitted them, causing frozen EXE neural load failure:
+# "Cannot load the target vocabulary from the model directory".
+# Bundled native vocabularies are included in MODEL_SHA256.json.
+NATIVE_VOCABULARY = (
+    'shared_vocabulary.json', 'source_vocabulary.json', 'target_vocabulary.json',
+    'shared_vocabulary.txt', 'source_vocabulary.txt', 'target_vocabulary.txt',
+)
 MIN_MODEL_BYTES = 1_000_000
 
 NOTICE = '''CrPlaystationSubs — bundled offline translation model
@@ -149,7 +158,7 @@ def bundle_model(source: str | Path, destination: str | Path) -> dict:
     backup = destination.with_name(destination.name + '.previous')
     if backup.exists():
         raise ValueError('Unresolved previous model backup; manual recovery required')
-    files = [name for name in REQUIRED + OPTIONAL if (source / name).is_file()]
+    files = [name for name in REQUIRED + OPTIONAL + NATIVE_VOCABULARY if (source / name).is_file()]
     for name in files:
         if (source / name).is_symlink():
             raise ValueError('Model snapshot contains an unsafe symlink')
