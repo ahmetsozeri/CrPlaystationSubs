@@ -1,0 +1,31 @@
+name: CrPlaystationSubs exact-source snapshot for acceptance repair
+on:
+  push:
+    paths:
+      - '.github/workflows/source-snapshot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Archive exact repository HEAD with complete hidden source paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          git archive --format=zip --output=CrPlaystationSubs_Current_Source.zip HEAD
+          sha256sum CrPlaystationSubs_Current_Source.zip > CrPlaystationSubs_Current_Source.zip.sha256
+          unzip -t CrPlaystationSubs_Current_Source.zip | tail -1
+          git rev-parse HEAD | tee SOURCE_COMMIT.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crps-complete-source-snapshot
+          path: |
+            CrPlaystationSubs_Current_Source.zip
+            CrPlaystationSubs_Current_Source.zip.sha256
+            SOURCE_COMMIT.txt
+          if-no-files-found: error
+          retention-days: 7
