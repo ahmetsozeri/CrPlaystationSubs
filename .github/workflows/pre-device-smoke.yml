@@ -21,11 +21,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 460e03cced32078e93b1e86ef7370f0b91c9ff6e
+          ref: 90027dccbe7183f4067b72f7ba22c95dba01e0eb
       - uses: actions/download-artifact@v4
         with:
           repository: ahmetsozeri/CrPlaystationSubs
-          run-id: 43922139147
+          run-id: 43945725935
           github-token: ${{ github.token }}
           name: crps-native-windows-exe
           path: release/CrPlaystationSubs
@@ -49,7 +49,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 460e03cced32078e93b1e86ef7370f0b91c9ff6e
+          ref: 90027dccbe7183f4067b72f7ba22c95dba01e0eb
       - name: Enable emulator hardware acceleration on GitHub runner
         shell: bash
         run: |
@@ -61,7 +61,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           repository: ahmetsozeri/CrPlaystationSubs
-          run-id: 43922139147
+          run-id: 43945725935
           github-token: ${{ github.token }}
           name: crps-native-android-apk
           path: release
