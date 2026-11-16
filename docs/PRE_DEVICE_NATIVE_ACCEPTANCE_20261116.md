@@ -42,6 +42,16 @@ garanti edilmez.
 
 İş kaydı: https://github.com/ahmetsozeri/CrPlaystationSubs/actions/runs/43915222964
 
+**Gerçek Android ↔ Python LAN entegrasyonu:** Aynı Android 9 emülatöründe
+gerçek `MainActivity` üzerinden özel IP, port ve altı haneli PIN girildi.
+Üretim `LanServer` sınıfı gerçekten eşleştirme anahtarı verdi, Android
+`OverlayService` foreground dinleyicisi çalıştı ve HTTP ile gönderilen
+sentetik Türkçe test altyazısı için gerçek **ACK** alındı. Bu kontrol,
+Android Java istemcisiyle Python LAN protokolünün birlikte işlediğini gösterir.
+Bu adımda nöral çeviri yapılmadı; nöral modelin gerçek testi yukarıdadır.
+
+İş kaydı: https://github.com/ahmetsozeri/CrPlaystationSubs/actions/runs/43914977235
+
 ## Fiziksel olmadan kesinleştirilemeyenler
 
 1. PS5'in HDMI oynanışını sürdürürken Windows Remote Play görüntüsünü ve
