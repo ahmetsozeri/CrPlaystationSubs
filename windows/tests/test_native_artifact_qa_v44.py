@@ -84,7 +84,7 @@ class ArtifactIdentityTests(unittest.TestCase):
     @patch('verify_release.subprocess.run')
     def test_old_wrong_or_unreadable_apk_rejected(self, runner):
         for text in (
-            BADGING.replace('versionCode=\'44\'', 'versionCode=\'43\''),
+            BADGING.replace('versionCode=\'47\'', 'versionCode=\'43\''),
             BADGING.replace('sdkVersion:\'26\'', 'sdkVersion:\'28\''),
             BADGING.replace('name=\'com.crplaystationsubs.tv\'', 'name=\'other.tv\''),
             BADGING.replace('versionName=\'0.47.0-dev\'', 'versionName=\'0.43.0-dev\''),
