@@ -1,5 +1,6 @@
 name: CrPlaystationSubs pre-device Windows UI + Android 9 emulator acceptance
 # v0.45: assert private foreground-service denial, GUI-controlled overlay and 60s cleanup.
+# Re-run after reopening the public TV setup Activity following HOME framebuffer proof.
 
 # These jobs exercise the EXACT successful native EXE and debug APK from the
 # build. This is explicitly not PlayStation/HDMI vendor hardware acceptance.
