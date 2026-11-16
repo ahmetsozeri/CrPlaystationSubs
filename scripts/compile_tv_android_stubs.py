@@ -91,7 +91,7 @@ STUBS = {
    }''',
  'android/os/SystemClock.java':'package android.os; public final class SystemClock {public static long elapsedRealtime(){return 0;}}',
  'android/provider/Settings.java':'''package android.provider;
-   public class Settings {public static final String ACTION_MANAGE_OVERLAY_PERMISSION="";
+   public class Settings {public static final String ACTION_MANAGE_OVERLAY_PERMISSION="", ACTION_APPLICATION_DETAILS_SETTINGS="";
        public static boolean canDrawOverlays(android.content.Context c){return false;}}''',
  'android/text/Editable.java':'''package android.text; public interface Editable extends CharSequence {}''',
  'android/text/TextWatcher.java':'''package android.text; public interface TextWatcher {
@@ -112,13 +112,19 @@ STUBS = {
    public class View {public View(android.content.Context c){}
        public static final int INVISIBLE=4,VISIBLE=0;
        public interface OnClickListener {void onClick(View v);}
+       public interface OnFocusChangeListener {void onFocusChange(View v, boolean focused);}
        public void setOnClickListener(OnClickListener listener){}
+       public void setOnFocusChangeListener(OnFocusChangeListener listener){}
+       public void setMinHeight(int height){} public void post(Runnable runnable){}
+       public boolean requestFocus(){return true;}
        public void setVisibility(int state){}public void setBackgroundColor(int color){}
        public void setPadding(int l,int t,int r,int b){} }
    ''',
  'android/view/ViewGroup.java':'''package android.view;
    public class ViewGroup extends View {public ViewGroup(android.content.Context c){super(c);}
-       public void addView(View v){} }''',
+       public void addView(View v){}public void addView(View v,LayoutParams p){}
+       public static class LayoutParams {public static final int MATCH_PARENT=-1,WRAP_CONTENT=-2;
+           public LayoutParams(int width,int height){}} }''',
  'android/view/WindowManager.java':'''package android.view;
    public interface WindowManager {void addView(View v,LayoutParams l);void removeView(View v);
        class LayoutParams {public static final int MATCH_PARENT=-1,WRAP_CONTENT=-2;
@@ -150,13 +156,15 @@ STUBS = {
        public static final int VERTICAL=1,HORIZONTAL=0;
        public LinearLayout(android.content.Context c){super(c);}
        public void setOrientation(int direction){}
+       public static class LayoutParams extends android.view.ViewGroup.LayoutParams {
+           public LayoutParams(int w,int h,float weight){super(w,h);}}
    }''',
  'android/widget/ScrollView.java':'''package android.widget;
    public class ScrollView extends android.view.ViewGroup {public ScrollView(android.content.Context c){super(c);}
        public void setFillViewport(boolean b){}
    }''',
  'android/widget/Toast.java':'''package android.widget;
-   public class Toast {public static final int LENGTH_SHORT=0;
+   public class Toast {public static final int LENGTH_SHORT=0,LENGTH_LONG=1;
        public static Toast makeText(android.content.Context c,String msg,int howlong){return null;}
        public void show(){}
    }''',
