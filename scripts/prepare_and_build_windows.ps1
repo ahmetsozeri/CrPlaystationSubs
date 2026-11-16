@@ -65,7 +65,7 @@ if ($LASTEXITCODE -ne 0) { throw 'APK signature validation failed (apksigner)' }
 $apkBadging = (& $aapt2 'dump' 'badging' $apk | Out-String)
 if ($LASTEXITCODE -ne 0 -or
     $apkBadging -notmatch "package: name='com[.]crplaystationsubs[.]tv'" -or
-    $apkBadging -notmatch "sdkVersion:'26'" -or
+    $apkBadging -notmatch "(?:sdkVersion|minSdkVersion)\s*:\s*'26'" -or
     $apkBadging -notmatch "targetSdkVersion:'32'") {
     throw 'APK Android 9 minSdk/targetSdk/package identity validation failed'
 }

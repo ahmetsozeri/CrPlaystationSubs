@@ -1,3 +1,11 @@
+## 0.45.0-dev — 16 Kasım 2026 — Cihazsız son kabul zinciri
+
+- Gerçek video/FFmpeg/OCR/MarianMT prova yolu, canlı altyazının **1600 ms** geçerlilik süresini kullanır; önceki 1900 ms toleransı gerçek oynatımda geç kalan altyazıyı yanlışlıkla yeterli gösterebiliyordu. JSON kanıtına `live_caption_deadline_ms` eklendi.
+- Android 9 emülatöründe gerçek APK ile önce özel `OverlayService`'in dışarıdan başlatılmasının reddedildiği doğrulanır; uygulamanın kendi HDMI test düğmesi üzerinden açılan overlay'in 60 saniye sonunda kapanması zorunludur. Bu ONVO HDMI kanıtı değildir.
+- Windows native APK betikleri Android Build Tools 35'in `minSdkVersion:'26'` alanını da tanır; paket kimliği, targetSdk 32, sürüm, imza ve SHA kontrolleri gevşetilmez.
+- Yeni `.github/workflows/native-release-device-smoke.yml` başarılı native EXE/APK derlemesinin **aynı run/commit** artifact'larını Windows masaüstü ve Android 9 emülatöründe test eder. Başarısızlık ürün kabulü değildir.
+- Kaynak sürümü 0.45.0-dev olarak birlikte artırıldı. Fiziksel PS5+ONVO HDMI kabulü ayrı ve henüz yapılmamıştır.
+
 ## v0.44.0-dev — Native APK kimliği, sınırlandırılmış EXE kabulü
 
 Windows/native teslim zincirine SDK `aapt2` ile ikinci kez APK paket/sürüm/Android 9

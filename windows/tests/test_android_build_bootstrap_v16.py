@@ -10,7 +10,8 @@ class AndroidBuildBootstrapTests(unittest.TestCase):
         self.assertIn('services.gradle.org/distributions/gradle-',source)
         self.assertIn('Get-FileHash -Algorithm SHA256',source)
         self.assertLess(source.index("if ($actual -ne $expected)"),source.index('Expand-Archive'))
-        self.assertIn('Geçerli resmi Gradle SHA-256',source)
+        self.assertIn("$expected = '544c35d6bd849ae8a5ed0bcea39ba677dc40f49df7d1835561582da2009b961d'",source)
+        self.assertIn('minSdkVersion',source)
 
     def test_android_platform_and_jdk_checks_precede_download(self):
         source=(ROOT/'scripts/build_tv_windows.ps1').read_text('utf-8')

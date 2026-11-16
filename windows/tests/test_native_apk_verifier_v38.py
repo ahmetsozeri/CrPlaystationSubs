@@ -9,7 +9,7 @@ class NativeApkVerifierTests(unittest.TestCase):
     def test_native_validation_before_copy_to_release(self):
         source = (ROOT / 'scripts/build_tv_windows.ps1').read_text('utf-8')
         for requirement in ('javacVersion', 'apksigner.bat', 'aapt2.exe',
-                            'versionCode', 'versionName', 'sdkVersion:\'26\'',
+                            'versionCode', 'versionName', 'minSdkVersion',
                             'targetSdkVersion:\'32\'', 'com[.]crplaystationsubs[.]tv'):
             self.assertIn(requirement, source)
         self.assertLess(source.index("& $gradle ':app:assembleDebug'"),

@@ -1,3 +1,20 @@
+# GÜNCEL DEVİR — v0.45.0-dev, 16 Kasım 2026
+
+Önceki tüm kullanıcı kararları aynen geçerlidir. 0.45 sürümünde, özel Android
+OverlayService dışarıya açılmadan GUI ile 60 saniyelik emülatör katman testi ve
+otomatik kapanma doğrulanır; Windows native EXE / Android APK aynı build
+commit'inden alınarak desktop UI ve Android 9 PIN/ACK sınamasına girer.
+Gerçek video prova yolu 1600ms canlı süre sınırını kullanır; Windows Gradle
+SDK 35 minSdkVersion biçimi desteklenir. Güncel belge:
+`docs/PRE_DEVICE_ACCEPTANCE_PHASE45.md`.
+
+**Fiziksel ONVO HDMI üst katmanı ve PS5 Remote Play / HDMI eşzamanlılığı
+HENÜZ cihazda doğrulanmadı.** v0.44 gerçek model/EXE/APK raporları
+`docs/PRE_DEVICE_NATIVE_ACCEPTANCE_20261116.md` içindedir. Sık USB
+kurulumu ve tekrarlı kullanıcı denemesi isteme.
+
+---
+
 ## EN YENİ DEVİR — v0.44.0-dev (16 Kasım 2026)
 
 v0.43 kaynaklarının tümü korunarak Windows native EXE çalışma kontrolleri süreyle sınırlandırıldı; ayrı CI artefaktlarının birleştirilmesi sırasında SDK ile APK gerçek sürüm/kimliği tekrar denetleniyor; raporda gerçek zamanlı 3x1600ms kabul metrikleri zorunlu; frozen Marian tokenizer isteğe bağlı Torch/TF/Flax'a dayanmayacak şekilde ayarlandı. v0.43'te tamamlanamayan tam Python regresyonu **v0.43 kaynakları ile yeniden çalıştırıldığında 588/588 başarılı oldu**; v0.44 kaynaklarının son test sayısı `docs/test-output/summary.json` dosyasından alınmalı. Native EXE/APK, gerçek pretrained MarianMT ve ONVO HDMI kabulü **hala yapılmadı**. Güncel durum: `docs/STATUS_20261116_PHASE44.md`.

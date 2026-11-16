@@ -11,6 +11,9 @@ from .contracts import SourceLine, TvEvent, normalized, key_for, new_session, no
 from .translation import Translator, TranslationUnavailable
 from .memory import TranslationMemory
 
+# Normal live OCR-to-TV acceptance budget; diagnostic paths must not relax it.
+DEFAULT_MAX_AGE_MS = 1600
+
 @dataclass(frozen=True)
 class EngineStats:
     source_count: int = 0
@@ -27,7 +30,7 @@ class EngineStats:
 class CaptionEngine:
     def __init__(self, translator: Translator, memory: TranslationMemory,
                  publish: Callable[[TvEvent], None],
-                 max_age_ms: int = 1600, hold_ms: int = 2300, game: str = "default",
+                 max_age_ms: int = DEFAULT_MAX_AGE_MS, hold_ms: int = 2300, game: str = "default",
                  clock: Callable[[], float] = time.monotonic,
                  on_status: Callable[[str], None] = lambda _: None,
                  worker_count: int = 2, history=None):

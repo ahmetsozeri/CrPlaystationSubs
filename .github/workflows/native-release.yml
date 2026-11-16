@@ -1,4 +1,5 @@
 name: CrPlaystationSubs native EXE + Android APK
+# 0.45: real source/video deadline and Android SDK35 minSdkVersion support.
 
 # Native CI retry 6: restore CT2 native vocabularies to packaged MarianMT.
 # Native CI retry 2: avoid PowerShell automatic $HOME variable collision.

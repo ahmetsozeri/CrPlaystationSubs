@@ -1,3 +1,10 @@
+**GÜNCEL v0.45.0-dev:** Gerçek kaynak/güvenlik/cihazsız kabul ilerlemesi
+`docs/PRE_DEVICE_ACCEPTANCE_PHASE45.md` dosyasında. Önceki v0.44
+native EXE/APK başarısı geçerli; bu kaynak sürümünün yeni native iş akışı
+ayrıca kanıtlanmalıdır. Android 9 gerçek özel servisi dışardan açmaya
+çalışmak güvenlik gereği başarısızdır, owner UI yoluyla açılması gerekir.
+Fiziksel ONVO HDMI testi hâlâ yapılmadı.
+
 > **EN GÜNCEL: v0.44.0-dev — gerçek EXE/APK/MarianMT yok.** Önce `docs/STATUS_20261116_PHASE44.md` ve `docs/NATIVE_ACCEPTANCE_V44.md` oku. Önceki belgeler tarihsel kayıt olarak korunuyor.
 
 > EN GÜNCEL TESLİM: **0.43.0-dev**. Önce `docs/STATUS_20261116_PHASE43.md`

@@ -14,7 +14,7 @@ import time
 from threading import Lock
 
 from .capture import CaptureRegion
-from .engine import CaptionEngine
+from .engine import CaptionEngine, DEFAULT_MAX_AGE_MS
 from .contracts import normalized
 from .lan import EventBus, LanServer, PairingGate
 from .translation import CTranslate2Translator, LocalOllamaTranslator
@@ -70,6 +70,7 @@ class VideoNeuralEvidence:
     tv_acks: int
     history_statuses: dict[str, int]
     warnings: tuple[str, ...]
+    live_caption_deadline_ms: int = DEFAULT_MAX_AGE_MS
 
     def as_dict(self):
         return asdict(self)
@@ -118,7 +119,7 @@ def rehearse(video: Path, region: CaptureRegion, settings, *, fps: float = 8,
     server = None
     engine = CaptionEngine(engine_adapter, _NoCachedTranslations(), bus.send,
                            history=history, game=settings.game,
-                           max_age_ms=1900, on_status=progress)
+                           max_age_ms=DEFAULT_MAX_AGE_MS, on_status=progress)
     bus.reset_session(engine.session)
     monitor = monitor_factory(video, region, engine.on_text, engine.on_blank,
                               on_status=progress, fps=fps)

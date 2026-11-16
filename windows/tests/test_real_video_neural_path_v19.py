@@ -13,6 +13,7 @@ from unittest.mock import patch
 
 from crps.capture import CaptureRegion
 from crps.real_video_acceptance import rehearse
+from crps.engine import CaptionEngine, DEFAULT_MAX_AGE_MS
 from crps.settings import AppSettings
 
 
@@ -44,6 +45,23 @@ class RealVideoPathTests(unittest.TestCase):
                         '-framerate','6','-i',str(folder/'%03d.png'),'-c:v','mpeg4',
                         '-pix_fmt','yuv420p',str(video)],timeout=15,check=True)
         return video
+
+    def test_video_replay_uses_same_1600ms_deadline_as_live_playback(self):
+        # A slow model could pass a looser rehearsal while real PS5 dialogue
+        # expires sooner. Keep the actual production engine budget identical.
+        self.assertEqual(DEFAULT_MAX_AGE_MS, 1600)
+        chosen=[]
+        def intercept_engine(*args, **kwargs):
+            chosen.append(kwargs['max_age_ms'])
+            return CaptionEngine(*args, **kwargs)
+        with tempfile.TemporaryDirectory() as td:
+            source = self.make_original_video(Path(td))
+            with patch('crps.real_video_acceptance.CaptionEngine', side_effect=intercept_engine):
+                proof = rehearse(source, CaptureRegion(0,0,850,125), AppSettings(),
+                                 fps=6, max_seconds=12, translator=_TestOnlyTranslator())
+        self.assertEqual(chosen, [DEFAULT_MAX_AGE_MS])
+        self.assertEqual(proof.live_caption_deadline_ms, DEFAULT_MAX_AGE_MS)
+        self.assertEqual(proof.status, 'test_adapter_only')
 
     def test_real_ffmpeg_and_tesseract_are_not_misreported_as_neural(self):
         with tempfile.TemporaryDirectory() as td:

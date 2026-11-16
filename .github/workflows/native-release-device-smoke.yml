@@ -1,0 +1,84 @@
+name: CrPlaystationSubs native EXE + Android 9 lifecycle acceptance
+
+# Real EXE/APK artifacts are tied to the SAME successful native release run,
+# rather than a historical hard-coded run ID. This never claims ONVO HDMI.
+on:
+  workflow_run:
+    workflows: ["CrPlaystationSubs native EXE + Android APK"]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  desktop:
+    if: >-
+      ${{ github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.head_repository.full_name == github.repository }}
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          repository: ${{ github.repository }}
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          name: crps-native-windows-exe
+          path: release/CrPlaystationSubs
+      - name: Actual Windows UI open/close smoke for same release
+        shell: pwsh
+        run: |
+          & ./scripts/windows_gui_smoke.ps1 -ExePath ./release/CrPlaystationSubs/CrPlaystationSubs.exe -OutputPath ./windows-ui-evidence.json
+          if ($LASTEXITCODE -ne 0) { throw 'Real Windows desktop GUI smoke failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crps-v45-desktop-smoke
+          path: windows-ui-evidence.json
+          if-no-files-found: warn
+          retention-days: 7
+
+  android-lifecycle:
+    if: >-
+      ${{ github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.head_repository.full_name == github.repository }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          repository: ${{ github.repository }}
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          name: crps-native-android-apk
+          path: release
+      - name: Pure security/lifecycle parser test
+        shell: bash
+        run: |
+          python3 -m unittest discover -s scripts -p 'test_android_emulator_smoke.py' -v
+      - name: Start actual Android 9 APK through its owner UI, verify expiry + real LAN ACK
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 28
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-animations: true
+          script: |
+            python3 scripts/android_emulator_smoke.py --apk release/CrPlaystationSubs_TV_debug.apk --output android-device-smoke \
+            && python3 scripts/android_emulator_lan_smoke.py --output android-device-smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crps-v45-android9-lifecycle-lan-evidence
+          path: android-device-smoke/
+          if-no-files-found: warn
+          retention-days: 7

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "version": "0.45.0-dev",
+  "date": "2026-11-16",
+  "full_python": {
+    "tests": 610,
+    "groups": 48,
+    "complete": true
+  },
+  "java_host_assertions": 184,
+  "android_java_stub_sources": 53,
+  "v45_native_ci_at_source_commit": "pending",
+  "physical_onvo_hdmi": false,
+  "ps5_remote_play_hdmi_simultaneous": false,
+  "note": "Host tests not physical device proof"
+}

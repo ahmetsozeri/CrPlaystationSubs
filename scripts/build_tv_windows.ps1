@@ -82,7 +82,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Unsigned or invalid APK: apksigner verificatio
 $badging = (& $aapt2 'dump' 'badging' $apk | Out-String)
 if ($LASTEXITCODE -ne 0 -or
     $badging -notmatch "package: name='com[.]crplaystationsubs[.]tv'" -or
-    $badging -notmatch "sdkVersion:'26'" -or
+    $badging -notmatch "(?:sdkVersion|minSdkVersion)\s*:\s*'26'" -or
     $badging -notmatch "targetSdkVersion:'32'") {
     throw 'APK package identity or Android 9 SDK compatibility check failed'
 }

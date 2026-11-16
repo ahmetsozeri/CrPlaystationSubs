@@ -1,3 +1,18 @@
+## Güncel kaynak v0.45.0-dev — gerçek cihazsız kabul testleri
+
+Video prova yolu üretimdeki CaptionEngine ile **aynı 1600 ms** zaman sınırını
+kullanır. Android 9 emülatör kabulü, özel servisin dışarıdan başlatılmasını
+reddeder, katmanı uygulamanın kendi düğmesiyle başlatır ve 60 saniye sonunda
+otomatik kaldırılmasını sınar. GitHub kabul iş akışı başarılı native EXE/APK
+derlemesinin **aynı commit'e** ait dosyalarını kullanır. Android SDK 35'in
+minSdkVersion biçimi artık Windows derleyicilerde desteklenir.
+
+**Henüz fiziksel kanıt yok:** ONVO Android 9'un harici HDMI görüntüsü üzerine
+overlay çizmesi ve PS5 HDMI oyunu ile Windows Remote Play'in eşzamanlılığı.
+Bkz. [v0.45 kabul notları](docs/PRE_DEVICE_ACCEPTANCE_PHASE45.md).
+
+---
+
 ## Güncel gerçek kabul — 16 Kasım 2026
 
 v0.44.0-dev kaynaklarından **gerçek Windows EXE + Android APK** artık GitHub

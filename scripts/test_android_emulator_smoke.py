@@ -1,6 +1,6 @@
 """Pure parser regressions for real Android 9 WindowManager output."""
 import unittest
-from android_emulator_smoke import overlay_attached
+from android_emulator_smoke import overlay_attached, private_service_denied
 
 HEADER = """WINDOW MANAGER WINDOWS (dumpsys window windows)
   Window #0 Window{123 u0 com.android.systemui}:
@@ -23,6 +23,14 @@ HEADER = """WINDOW MANAGER WINDOWS (dumpsys window windows)
 """
 
 class OverlayWindowParserTests(unittest.TestCase):
+    def test_external_service_start_is_rejected_by_os(self):
+        self.assertTrue(private_service_denied(
+            "Error: Requires permission not exported from uid 10067"))
+        self.assertTrue(private_service_denied(
+            "java.lang.SecurityException: Permission Denial: not exported"))
+        self.assertFalse(private_service_denied("Starting service: Intent { cmp=app/Service }"))
+        self.assertFalse(private_service_denied("Success"))
+
     def test_android9_symbolic_overlay_with_visible_surface(self):
         self.assertTrue(overlay_attached(HEADER))
 

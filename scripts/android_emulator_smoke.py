@@ -81,6 +81,41 @@ def overlay_attached(windows):
     return False
 
 
+def private_service_denied(output: str) -> bool:
+    """Android shell must NOT start our non-exported foreground service.
+
+    The actual app UI remains the only supported route. An earlier CI job
+    tried direct 'adb am start-foreground-service' and failed; that is the
+    correct security boundary, not a production Android crash.
+    """
+    lowered = output.lower()
+    return ("not exported" in lowered or
+            "permission denial" in lowered or
+            "permission not exported" in lowered or
+            "not allowed to start service" in lowered)
+
+
+def require_private_service() -> bool:
+    attempt = subprocess.run(["adb", "shell", "am", "start-foreground-service",
+                              "-n", f"{PKG}/.OverlayService"],
+                             capture_output=True, text=True, timeout=15)
+    message = attempt.stdout + "\n" + attempt.stderr
+    # A status code by itself is not evidence: Android may print an error and
+    # return zero. Explicit permission denial is mandatory.
+    return private_service_denied(message)
+
+
+def wait_for_probe_cleanup(*, max_seconds: int = 77) -> bool:
+    """The owner-created visible test layer must disappear after 60 seconds."""
+    until = time.monotonic() + max_seconds
+    while time.monotonic() < until:
+        windows = adb("shell", "dumpsys", "window", "windows", timeout=25)
+        if not overlay_attached(windows):
+            return True
+        time.sleep(2)
+    return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apk", type=Path, required=True)
@@ -90,6 +125,8 @@ def main():
     evidence = {"schema": 1, "android_api": 28, "compiled_apk": str(args.apk),
                 "apk_installed": False, "activity_launched": False,
                 "ui_control_found": False, "overlay_permission_granted": False,
+                "external_private_service_denied": False,
+                "hdmi_probe_auto_expired": False,
                 "foreground_service_running": False, "overlay_window_type_2038": False,
                 "actual_hdmi_tested": False, "real_ps5_tested": False,
                 "status": "blocked"}
@@ -117,6 +154,11 @@ def main():
         evidence["overlay_permission_granted"] = "allow" in ops.lower()
         if not evidence["overlay_permission_granted"]:
             raise RuntimeError("Android 9 overlay permission was not granted")
+        # A shell process cannot own our private foreground service. This
+        # regression protects the non-exported Android manifest contract.
+        evidence["external_private_service_denied"] = require_private_service()
+        if not evidence["external_private_service_denied"]:
+            raise RuntimeError("Android external app was not explicitly denied private OverlayService start")
         # Exercise the actual USER BUTTON, not a shell-only private service intent.
         if not tap_control(LABEL):
             raise RuntimeError("HDMI test button not found via actual Android UI")
@@ -140,6 +182,12 @@ def main():
         with (args.output / "android_emulator.png").open("wb") as fp:
             subprocess.run(["adb", "exec-out", "screencap", "-p"],
                            stdout=fp, check=True, timeout=20)
+        # A foreground service must NOT leave a permanent overlay after the
+        # promised 60-second HDMI diagnostic ends. No PIN means no active
+        # listener in this first phase. The owner starts and stops the probe.
+        evidence["hdmi_probe_auto_expired"] = wait_for_probe_cleanup()
+        if not evidence["hdmi_probe_auto_expired"]:
+            raise RuntimeError("HDMI diagnostic overlay remained visible after 60-second expiry")
         evidence["status"] = "passed_android_9_emulator_only"
     except Exception as exc:
         evidence["error"] = type(exc).__name__ + ": " + str(exc)[:600]
