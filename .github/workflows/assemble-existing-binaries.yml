@@ -1,4 +1,5 @@
 name: CrPlaystationSubs verified native delivery from successful binary jobs
+# SDK 35 minSdkVersion compatibility: exact Android 9 minimum is still enforced.
 # Pinned to the first fully successful real Windows and Android binary build.
 # Only assembly validation is retried; the 470 MB source model and PyInstaller
 # build are NOT repeated. This is NOT physical PS5/ONVO HDMI acceptance.
