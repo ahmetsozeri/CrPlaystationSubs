@@ -1,3 +1,17 @@
+
+## SON DURUM: Android 9 HOME üstü gerçek altyazı görünürlük kabulü
+
+16 Kasım 2026 run **43956782456 BAŞARILI**: Gerçek v0.46 APK,
+Android API 28 emülatörü, kullanıcı arayüzü ile HDMI deneme yazısı,
+60 sn kapanma, Android HOME üzerinde framebuffer screenshot OCR 3/3.
+İkinci aşama: Üretim Python LAN sunucusu + PIN + gerçek Android ACK,
+Android HOME üstündeki altyazının screenshot OCR 3/3 doğrulaması.
+Windows paketli EXE GUI smoke aynı koşumda başarılı.
+Host Python 620/620, JVM 184/184, Android Java stub 53/53,
+ekran/ayrıştırıcı 15/15. Bunlar **ONVO'nun haricî HDMI portundaki
+görünürlüğünü veya PS5 Remote Play eşzamanlılığını kanıtlamaz**.
+Yeni kaynak testleri sürüm 0.46 gerçek native EXE/APK'yi değiştirmedi.
+
 # EN GÜNCEL DEVİR — CrPlaystationSubs 0.46.0-dev
 
 Kaynak + resmî MarianMT + gerçek EXE/APK CI doğrulandı. 43944949539
