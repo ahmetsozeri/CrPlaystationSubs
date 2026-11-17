@@ -115,13 +115,19 @@ public final class MainActivity extends Activity {
                 14, Color.WHITE));
 
         hostBox = field("192.168.1.100", getSharedPreferences("crps_tv", MODE_PRIVATE).getString("host", ""));
+        // Stable accessibility labels allow TV remote users and real Android
+        // UI automation to identify inputs after keyboard-induced reflow.
+        // Never put the PIN itself into the content description.
+        hostBox.setContentDescription("CRPS Windows IP address");
         root.addView(hostBox);
         portBox = field("Windows port (varsayılan 8787)", String.valueOf(
                 getSharedPreferences("crps_tv", MODE_PRIVATE).getInt("port", 8787)));
         portBox.setInputType(InputType.TYPE_CLASS_NUMBER);
+        portBox.setContentDescription("CRPS Windows port");
         root.addView(portBox);
         pinBox = field("6 haneli eşleştirme kodu", "");
         pinBox.setInputType(InputType.TYPE_CLASS_NUMBER);
+        pinBox.setContentDescription("CRPS pairing PIN");
         root.addView(pinBox);
         // Any intentional edit retires in-flight network responses. Discovery
         // results may arrive seconds after the user has manually chosen a PC.
