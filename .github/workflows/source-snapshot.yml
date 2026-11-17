@@ -1,4 +1,5 @@
 name: CrPlaystationSubs exact-source snapshot for acceptance repair
+# v0.48.4 source after HDMI focus handoff and Android permission settings return.
 # v0.48.3 source including persistent action banner, LAN keyboard reflow, expired PIN warning.
 # v0.48.2 exact source: pinned ONVO permission/HDMI controls and D-pad remote proof.
 # v0.48: exact source after ONVO remote feedback + HDMI permission diagnostic repair.
