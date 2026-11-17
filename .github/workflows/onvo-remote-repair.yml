@@ -25,6 +25,8 @@ jobs:
           python -m unittest discover -s scripts -p 'test_tv_remote_ui_v48.py' -v
           if ($LASTEXITCODE -ne 0) { throw 'Remote UI contract failed' }
           python -m unittest discover -s scripts -p 'test_tv_remote_dpad_v481.py' -v
+          python -m unittest discover -s scripts -p 'test_android_semantic_fields_v485.py' -v
+          if ($LASTEXITCODE -ne 0) { throw 'Android semantic form contract failed' }
           if ($LASTEXITCODE -ne 0) { throw 'Remote D-pad traversal contract failed' }
       - uses: actions/setup-java@v4
         with:
@@ -36,7 +38,7 @@ jobs:
         run: |
           sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools'
           if ($LASTEXITCODE -ne 0) { throw 'SDK installation failed' }
-      - name: Compile signed v0.48.4 APK and verify Android 9 compatibility
+      - name: Compile signed v0.48.5 APK and verify Android 9 compatibility
         shell: pwsh
         run: |
           & (Join-Path $env:GITHUB_WORKSPACE 'scripts/build_tv_windows.ps1')
@@ -46,15 +48,15 @@ jobs:
           $aapt2 = Join-Path $env:ANDROID_HOME 'build-tools\35.0.0\aapt2.exe'
           if (-not (Test-Path $apk)) { throw 'APK not produced' }
           $info = (& $aapt2 dump badging $apk | Out-String)
-          if ($LASTEXITCODE -ne 0 -or $info -notmatch "versionCode='52'" -or
-              $info -notmatch "versionName='0[.]48[.]4-dev'" -or
+          if ($LASTEXITCODE -ne 0 -or $info -notmatch "versionCode='53'" -or
+              $info -notmatch "versionName='0[.]48[.]5-dev'" -or
               $info -notmatch "(?:minSdkVersion|sdkVersion)\s*:\s*'26'" -or
               $info -notmatch "targetSdkVersion:'32'") {
             throw 'Signed native APK has wrong version or Android 9 compatibility'
           }
       - uses: actions/upload-artifact@v4
         with:
-          name: CrPlaystationSubs-ONVO-v0484-remote-debug-APK
+          name: CrPlaystationSubs-ONVO-v0485-remote-debug-APK
           path: release/CrPlaystationSubs_TV_debug.apk
           if-no-files-found: error
           retention-days: 14
@@ -75,13 +77,14 @@ jobs:
           sudo chmod 666 /dev/kvm
       - uses: actions/download-artifact@v4
         with:
-          name: CrPlaystationSubs-ONVO-v0484-remote-debug-APK
+          name: CrPlaystationSubs-ONVO-v0485-remote-debug-APK
           path: release
       - name: Verify TV remote and Android overlay test contracts
         shell: bash
         run: |
           python3 -m unittest discover -s scripts -p 'test_tv_remote_ui_v48.py' -v
           python3 -m unittest discover -s scripts -p 'test_tv_remote_dpad_v481.py' -v
+          python3 -m unittest discover -s scripts -p 'test_android_semantic_fields_v485.py' -v
           python3 -m unittest discover -s scripts -p 'test_android_emulator_smoke.py' -v
           python3 -m unittest discover -s scripts -p 'test_android_visible_overlay_evidence.py' -v
       - name: Install genuine screenshot OCR
@@ -102,7 +105,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: CrPlaystationSubs-ONVO-v0484-hdmi-remote-evidence
+          name: CrPlaystationSubs-ONVO-v0485-hdmi-remote-evidence
           path: android-emulator-evidence/
           retention-days: 14
           if-no-files-found: warn
@@ -123,13 +126,14 @@ jobs:
           sudo chmod 666 /dev/kvm
       - uses: actions/download-artifact@v4
         with:
-          name: CrPlaystationSubs-ONVO-v0484-remote-debug-APK
+          name: CrPlaystationSubs-ONVO-v0485-remote-debug-APK
           path: release
       - name: Verify TV remote and Android overlay test contracts
         shell: bash
         run: |
           python3 -m unittest discover -s scripts -p 'test_tv_remote_ui_v48.py' -v
           python3 -m unittest discover -s scripts -p 'test_tv_remote_dpad_v481.py' -v
+          python3 -m unittest discover -s scripts -p 'test_android_semantic_fields_v485.py' -v
           python3 -m unittest discover -s scripts -p 'test_android_emulator_smoke.py' -v
           python3 -m unittest discover -s scripts -p 'test_android_visible_overlay_evidence.py' -v
       - name: Install genuine screenshot OCR
@@ -150,7 +154,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: CrPlaystationSubs-ONVO-v0484-lan-evidence
+          name: CrPlaystationSubs-ONVO-v0485-lan-evidence
           path: android-emulator-evidence/
           retention-days: 14
           if-no-files-found: warn
