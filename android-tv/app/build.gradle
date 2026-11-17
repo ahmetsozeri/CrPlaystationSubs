@@ -8,8 +8,8 @@ android {
         applicationId 'com.crplaystationsubs.tv'
         minSdk 26
         targetSdk 32
-        versionCode 49
-        versionName '0.48.1-dev'
+        versionCode 50
+        versionName '0.48.2-dev'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
