@@ -22,22 +22,74 @@ from android_visible_overlay_evidence import capture_visible_text, foreground_ch
 
 PKG = "com.crplaystationsubs.tv"
 
-def visible_fields():
-    nodes = []
-    for node in get_ui().iter("node"):
-        if node.attrib.get("class") == "android.widget.EditText":
-            b = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]",
-                             node.attrib.get("bounds", ""))
-            if b:
-                x1, y1, x2, y2 = map(int, b.groups())
-                if x2>x1 and y2>y1:
-                    nodes.append(((x1+x2)//2, (y1+y2)//2))
-    return nodes
+FIELD_NAMES = {
+    "host": "CRPS Windows IP address",
+    "port": "CRPS Windows port",
+    "pin": "CRPS pairing PIN",
+}
 
-def type_field(xy, value):
-    adb("shell", "input", "tap", str(xy[0]), str(xy[1]))
-    adb("shell", "input", "text", value)
-    adb("shell", "input", "keyevent", "4")  # hide input keyboard
+def find_labeled_field(root, label):
+    """Select by accessible semantic identity, never by changing input order."""
+    return next((node for node in root.iter("node")
+                 if node.attrib.get("class") == "android.widget.EditText"
+                 and node.attrib.get("content-desc") == label), None)
+
+def field_summary(root):
+    """Safe CI diagnostics: no IP/host value, PIN, or pairing token logged."""
+    result = {}
+    for key, label in FIELD_NAMES.items():
+        node = find_labeled_field(root, label)
+        result[key] = {
+            "found": node is not None,
+            "bounds": node.attrib.get("bounds", "") if node is not None else "",
+            "focused": node.attrib.get("focused") == "true" if node is not None else False,
+            "length": len(node.attrib.get("text", "")) if node is not None else 0,
+        }
+    return result
+
+def enter_labeled_field(label, value, *, secret=False, max_tries=3):
+    """Type into the same actual Android EditText after every keyboard reflow.
+
+    Verify the widget text after entry, not merely 'adb input text' exit status.
+    Never print or persist the PIN or an unredacted UI hierarchy.
+    """
+    for attempt in range(max_tries):
+        root = get_ui()
+        node = find_labeled_field(root, label)
+        if node is None:
+            raise RuntimeError("Android EditText not exposed: " + label)
+        m = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]",
+                         node.attrib.get("bounds", ""))
+        if not m:
+            raise RuntimeError("Android EditText bounds invalid: " + label)
+        x1, y1, x2, y2 = map(int, m.groups())
+        if x2 <= x1 or y2 <= y1:
+            raise RuntimeError("Android EditText bounds empty: " + label)
+        adb("shell", "input", "tap", str((x1+x2)//2), str((y1+y2)//2))
+        # Android edit focus must belong to the intended target even if the
+        # soft keyboard unexpectedly shifts ScrollView and the tap is wrong.
+        time.sleep(0.25)
+        focused = find_labeled_field(get_ui(), label)
+        if focused is None or focused.attrib.get("focused") != "true":
+            adb("shell", "input", "keyevent", "4")
+            time.sleep(0.2)
+            continue
+        # Fresh fields are empty (host/PIN), but retries may have typed a
+        # partial value. Clear only the focused EditText, not a different one.
+        existing_length = len(focused.attrib.get("text", ""))
+        adb("shell", "input", "keyevent", "123")  # MOVE_END
+        for _ in range(min(64, existing_length + 2)):
+            adb("shell", "input", "keyevent", "67")  # DEL
+        adb("shell", "input", "text", value)
+        adb("shell", "input", "keyevent", "4")  # hide soft keyboard
+        time.sleep(0.35)
+        result = find_labeled_field(get_ui(), label)
+        if result is None:
+            continue
+        actual = result.attrib.get("text", "")
+        if (len(actual) == len(value) if secret else actual == value):
+            return True
+    return False
 
 def prefs():
     out = adb("shell", "run-as", PKG, "cat", "shared_prefs/crps_tv.xml",
@@ -73,32 +125,24 @@ def run(output):
         # Do NOT start the non-exported service directly through ADB.
         adb("shell", "am", "start", "-W", "-n", f"{PKG}/.MainActivity")
         time.sleep(1.0)
-        # Get to the top of the setup screen even if prior HDMI probe scrolled.
-        for _ in range(5):
+        # Re-enter the setup surface before targeting actual semantic fields.
+        for _ in range(4):
             adb("shell", "input", "swipe", "500", "350", "500", "1480", "250")
-        fields = visible_fields()
-        if len(fields) < 3:
-            raise RuntimeError("Could not locate actual Android host/port/PIN fields")
-        type_field(fields[0], "10.0.2.2")
-        # A vendor ScrollView reflows as Android's soft keyboard opens/closes.
-        # Old cached screen coordinates may then tap a DIFFERENT EditText,
-        # leaving PIN empty and making a correct LAN endpoint look broken.
-        time.sleep(0.6)
-        fields = visible_fields()
-        if len(fields) < 3:
-            raise RuntimeError("PIN field not visible after keyboard reflow")
-        # Port is already 8787 on a fresh app; do not risk appending digits.
-        type_field(fields[2], pin)
-        time.sleep(0.6)
-        # Confirm what Android's actual widgets hold, not what 'adb input text'
-        # claimed to type. Never record or print the one-time secret PIN.
-        ui = get_ui()
-        edit_texts = [node.attrib.get("text", "") for node in ui.iter("node")
-                      if node.attrib.get("class") == "android.widget.EditText"]
-        evidence["host_field_entered"] = len(edit_texts) >= 3 and edit_texts[0] == "10.0.2.2"
-        evidence["pin_field_filled"] = len(edit_texts) >= 3 and len(edit_texts[2]) == 6
-        if not evidence["host_field_entered"] or not evidence["pin_field_filled"]:
-            raise RuntimeError("Android form reflow prevented host/PIN entry")
+        evidence["form_fields_before"] = field_summary(get_ui())
+        evidence["host_field_entered"] = enter_labeled_field(
+            FIELD_NAMES["host"], "10.0.2.2")
+        # The port defaults to 8787; NEVER append to its current contents.
+        port_node = find_labeled_field(get_ui(), FIELD_NAMES["port"])
+        evidence["port_field_correct"] = (port_node is not None and
+                                          port_node.attrib.get("text") == "8787")
+        evidence["pin_field_filled"] = enter_labeled_field(
+            FIELD_NAMES["pin"], pin, secret=True)
+        evidence["form_fields_after"] = field_summary(get_ui())
+        if not all((evidence["host_field_entered"],
+                    evidence["port_field_correct"],
+                    evidence["pin_field_filled"])):
+            raise RuntimeError(
+                "Android semantic field entry failed; see redacted form summary")
         if not tap_control("Bilgisayarla eşleştir"):
             raise RuntimeError("Pairing button inaccessible on Android UI")
         for _ in range(12):
