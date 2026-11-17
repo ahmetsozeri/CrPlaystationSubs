@@ -68,6 +68,13 @@ class RemoteUiTests(unittest.TestCase):
         self.assertIn('permission_dpad_navigation', EMULATOR)
         self.assertIn('focus_and_click_with_tv_remote(', EMULATOR)
 
+    def test_lan_fields_have_accessibility_identity_not_order(self):
+        self.assertIn('hostBox.setContentDescription("CRPS Windows IP address")',MAIN)
+        self.assertIn('portBox.setContentDescription("CRPS Windows port")',MAIN)
+        self.assertIn('pinBox.setContentDescription("CRPS pairing PIN")',MAIN)
+        # PIN itself must never be placed in the accessibility label.
+        self.assertNotIn('pinBox.setContentDescription(pinBox.getText()',MAIN)
+
     def test_vendor_permission_settings_fallback(self):
         self.assertIn('Settings.ACTION_APPLICATION_DETAILS_SETTINGS',MAIN)
         self.assertIn('HDMI testi izin olmadan çalışmaz',MAIN)
