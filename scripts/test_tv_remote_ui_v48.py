@@ -42,6 +42,9 @@ class RemoteUiTests(unittest.TestCase):
         self.assertIn('focus_and_click_with_tv_remote(LABEL)', EMULATOR)
         self.assertIn('"keyevent", "20"', EMULATOR)
         self.assertNotIn('if not tap_control(LABEL):', EMULATOR)
+        self.assertIn('permission_dpad_feedback_visible', EMULATOR)
+        self.assertIn('permission_dpad_navigation', EMULATOR)
+        self.assertIn('focus_and_click_with_tv_remote(', EMULATOR)
 
     def test_vendor_permission_settings_fallback(self):
         self.assertIn('Settings.ACTION_APPLICATION_DETAILS_SETTINGS',MAIN)
