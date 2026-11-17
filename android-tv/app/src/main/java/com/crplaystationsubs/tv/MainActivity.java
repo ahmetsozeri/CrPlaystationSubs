@@ -67,7 +67,22 @@ public final class MainActivity extends Activity {
         remoteTest.setFocusableInTouchMode(true);
         remoteTestButton = remoteTest;
         outer.addView(remoteTest);
-        root.addView(text("Bu test tepki verirse katman iznine ve HDMI testine geç.",
+        // Critical TV-only acceptance controls MUST be reachable without
+        // scrolling through edit fields. Soft keyboards on vendor Android 9
+        // televisions can trap D-pad focus before permission and HDMI buttons.
+        Button permissionShortcut = button("Altyazı katmanı iznini aç", () -> requestOverlay());
+        Button hdmiShortcut = button("HDMI katman testi (60 saniye)", () -> startHdmiTest());
+        remoteTest.setId(View.generateViewId());
+        permissionShortcut.setId(View.generateViewId());
+        hdmiShortcut.setId(View.generateViewId());
+        remoteTest.setNextFocusDownId(permissionShortcut.getId());
+        permissionShortcut.setNextFocusUpId(remoteTest.getId());
+        permissionShortcut.setNextFocusDownId(hdmiShortcut.getId());
+        hdmiShortcut.setNextFocusUpId(permissionShortcut.getId());
+        outer.addView(permissionShortcut);
+        outer.addView(hdmiShortcut);
+        root.addView(text("Kumandada OK testi → katman izni → HDMI testi. "
+                + "Üç kontrol de ekranın üstünde; aşağıdaki alanlar yalnız PC eşleştirme içindir.",
                 14, Color.WHITE));
 
         hostBox = field("192.168.1.100", getSharedPreferences("crps_tv", MODE_PRIVATE).getString("host", ""));
@@ -91,11 +106,9 @@ public final class MainActivity extends Activity {
                 13, 0xFFA7B9D0));
         Button pair = button("Bilgisayarla eşleştir", () -> pair());
         root.addView(pair);
-        Button overlay = button("Altyazı katmanı iznini aç", () -> requestOverlay());
-        root.addView(overlay);
-        // This checks the decisive HDMI compositor capability WITHOUT PS5,
-        // Windows pairing, network, model files or translated subtitles.
-        root.addView(button("HDMI katman testi (60 saniye)", () -> startHdmiTest()));
+        // The ONVO permission and HDMI checks are pinned above the ScrollView.
+        // Do not duplicate them below the pairing form (a TV remote can focus
+        // the wrong copy or be trapped by the Android virtual keyboard).
         root.addView(text("Testi başlatıp televizyonun HDMI girişine geç. Yazıyı görürsen "
                 + "Android katmanı HDMI üzerinde görüntülenebiliyor. Görünmezse bu "
                 + "cihazda farklı bir gösterim yolu gerekebilir.", 13, 0xFFA7B9D0));
