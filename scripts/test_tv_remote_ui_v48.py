@@ -39,7 +39,7 @@ class RemoteUiTests(unittest.TestCase):
         self.assertIn('permissionShortcut.setNextFocusDownId(hdmiShortcut.getId())', MAIN)
         self.assertIn('hdmiShortcut.setNextFocusUpId(permissionShortcut.getId())', MAIN)
     def test_emulator_uses_real_dpad_for_hdmi_activation(self):
-        self.assertIn('focus_and_click_with_tv_remote(LABEL)', EMULATOR)
+        self.assertIn('focus_and_click_with_tv_remote(\n            LABEL, max_moves=8)', EMULATOR)
         self.assertIn('"keyevent", "20"', EMULATOR)
         self.assertNotIn('if not tap_control(LABEL):', EMULATOR)
         self.assertIn('permission_dpad_feedback_visible', EMULATOR)
