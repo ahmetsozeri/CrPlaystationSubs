@@ -2,6 +2,7 @@ name: CrPlaystationSubs ONVO remote and overlay diagnostic APK
 # Windows Unicode host-test fix: explicit UTF-8 reading of Turkish Android Java labels.
 # Verifies the pinned permission + HDMI controls via real D-pad key events.
 # This build requires actual DPAD_UP/DOWN/CENTER navigation to HDMI button.
+# HDMI remote acceptance and LAN form acceptance are independent jobs.
 # Emulator is NOT external HDMI or physical ONVO acceptance.
 on:
   push:
@@ -58,7 +59,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  android9-remote-acceptance:
+  android9-hdmi-remote-acceptance:
     needs: tv-apk
     runs-on: ubuntu-24.04
     timeout-minutes: 55
@@ -88,7 +89,55 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq tesseract-ocr
-      - name: Actual Android 9 DPAD_CENTER, permission, visible overlay and LAN
+      - name: Actual Android 9 DPAD permission, HDMI overlay pixels and 60-second expiry
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 28
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-animations: true
+          script: python3 scripts/android_emulator_smoke.py --apk release/CrPlaystationSubs_TV_debug.apk --output android-emulator-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: CrPlaystationSubs-ONVO-v0484-hdmi-remote-evidence
+          path: android-emulator-evidence/
+          retention-days: 14
+          if-no-files-found: warn
+
+  android9-lan-acceptance:
+    needs: tv-apk
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: Grant emulator hardware acceleration on GitHub Linux runner
+        shell: bash
+        run: |
+          if [ ! -e /dev/kvm ]; then
+            echo "Android emulator acceleration device missing; not an APK failure"
+            exit 2
+          fi
+          sudo chmod 666 /dev/kvm
+      - uses: actions/download-artifact@v4
+        with:
+          name: CrPlaystationSubs-ONVO-v0484-remote-debug-APK
+          path: release
+      - name: Verify TV remote and Android overlay test contracts
+        shell: bash
+        run: |
+          python3 -m unittest discover -s scripts -p 'test_tv_remote_ui_v48.py' -v
+          python3 -m unittest discover -s scripts -p 'test_tv_remote_dpad_v481.py' -v
+          python3 -m unittest discover -s scripts -p 'test_android_emulator_smoke.py' -v
+          python3 -m unittest discover -s scripts -p 'test_android_visible_overlay_evidence.py' -v
+      - name: Install genuine screenshot OCR
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr
+      - name: Android 9 form PIN pairing, LAN ACK and over-app caption pixels
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 28
@@ -101,7 +150,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: CrPlaystationSubs-ONVO-v0484-remote-evidence
+          name: CrPlaystationSubs-ONVO-v0484-lan-evidence
           path: android-emulator-evidence/
           retention-days: 14
           if-no-files-found: warn
