@@ -1,4 +1,5 @@
 name: CrPlaystationSubs ONVO remote and overlay diagnostic APK
+# Verifies the pinned permission + HDMI controls via real D-pad key events.
 # This build requires actual DPAD_UP/DOWN/CENTER navigation to HDMI button.
 # Emulator is NOT external HDMI or physical ONVO acceptance.
 on:
