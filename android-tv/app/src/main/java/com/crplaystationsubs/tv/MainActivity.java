@@ -82,8 +82,21 @@ public final class MainActivity extends Activity {
         // Critical TV-only acceptance controls MUST be reachable without
         // scrolling through edit fields. Soft keyboards on vendor Android 9
         // televisions can trap D-pad focus before permission and HDMI buttons.
-        Button permissionShortcut = button("Altyazı katmanı iznini aç", () -> requestOverlay());
         Button hdmiShortcut = button("HDMI katman testi (60 saniye)", () -> startHdmiTest());
+        Button permissionShortcut = button("Altyazı katmanı iznini aç", () -> {
+            requestOverlay();
+            // Vendor Android's D-pad routing can skip the next button after
+            // another control is clicked (verified on API 28). Focus the
+            // explicit NEXT step only when the permission is already granted;
+            // do NOT silently start the 60-second HDMI probe.
+            if (Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(this)) {
+                hdmiShortcut.post(() -> {
+                    if (hdmiShortcut.requestFocus()) {
+                        state.setText("HDMI TESTİ SEÇİLDİ — başlatmak için OK'e bas");
+                    }
+                });
+            }
+        });
         remoteTest.setId(View.generateViewId());
         permissionShortcut.setId(View.generateViewId());
         hdmiShortcut.setId(View.generateViewId());
