@@ -24,6 +24,25 @@ class RemoteUiTests(unittest.TestCase):
         self.assertIn('dispatchKeyEvent(KeyEvent event)',MAIN)
         self.assertIn('remoteTestButton.performClick()',MAIN)
         self.assertIn('BASILDI:',MAIN)
+    def test_permission_and_hdmi_buttons_are_pinned_before_scroll(self):
+        self.assertIn('outer.addView(permissionShortcut);', MAIN)
+        self.assertIn('outer.addView(hdmiShortcut);', MAIN)
+        self.assertNotIn('root.addView(overlay);', MAIN)
+        self.assertLess(MAIN.index('outer.addView(remoteTest);'),
+                        MAIN.index('outer.addView(permissionShortcut);'))
+        self.assertLess(MAIN.index('outer.addView(permissionShortcut);'),
+                        MAIN.index('outer.addView(hdmiShortcut);'))
+        self.assertLess(MAIN.index('outer.addView(hdmiShortcut);'),
+                        MAIN.index('outer.addView(scroll,'))
+    def test_dpad_focus_chain_reaches_hdmi_without_edit_boxes(self):
+        self.assertIn('remoteTest.setNextFocusDownId(permissionShortcut.getId())', MAIN)
+        self.assertIn('permissionShortcut.setNextFocusDownId(hdmiShortcut.getId())', MAIN)
+        self.assertIn('hdmiShortcut.setNextFocusUpId(permissionShortcut.getId())', MAIN)
+    def test_emulator_uses_real_dpad_for_hdmi_activation(self):
+        self.assertIn('focus_and_click_with_tv_remote(LABEL)', EMULATOR)
+        self.assertIn('"keyevent", "20"', EMULATOR)
+        self.assertNotIn('if not tap_control(LABEL):', EMULATOR)
+
     def test_vendor_permission_settings_fallback(self):
         self.assertIn('Settings.ACTION_APPLICATION_DETAILS_SETTINGS',MAIN)
         self.assertIn('HDMI testi izin olmadan çalışmaz',MAIN)
