@@ -61,7 +61,12 @@ public final class MainActivity extends Activity {
         permissionState = text("", 15, Color.WHITE);
         permissionState.setPadding(dp(18), dp(4), dp(18), dp(4));
         outer.addView(permissionState);
-        lastActionState = text("SON İŞLEM: Henüz düğmeye basılmadı", 15, Color.WHITE);
+        // Do not hide revoked pairing when the new remote-first home opens.
+        boolean pairingExpired = getSharedPreferences("crps_tv", MODE_PRIVATE)
+                .getBoolean("pairing_expired", false);
+        lastActionState = text(pairingExpired
+                ? "SON İŞLEM: Eşleştirme süresi doldu veya iptal edildi. Windows'tan yeni PIN oluştur."
+                : "SON İŞLEM: Henüz düğmeye basılmadı", 15, Color.WHITE);
         lastActionState.setBackgroundColor(0xFF33465C);
         lastActionState.setPadding(dp(18), dp(4), dp(18), dp(4));
         outer.addView(lastActionState);
@@ -192,6 +197,12 @@ public final class MainActivity extends Activity {
         if (hdmiEvidenceState != null) refreshHdmiEvidence();
         if (runtimeDiagnosticsState != null) refreshRuntimeDiagnostics();
         refreshPermissionBanner();
+        if (lastActionState != null &&
+                getSharedPreferences("crps_tv", MODE_PRIVATE)
+                        .getBoolean("pairing_expired", false)) {
+            lastActionState.setText(
+                    "SON İŞLEM: Eşleştirme süresi doldu veya iptal edildi. Windows'tan yeni PIN oluştur.");
+        }
     }
 
     @Override public void onDestroy() {
