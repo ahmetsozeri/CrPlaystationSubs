@@ -1,4 +1,5 @@
 name: CrPlaystationSubs exact-source snapshot for acceptance repair
+# v0.48.5: accessibility-labeled LAN fields, focus-verified PIN input, redacted evidence.
 # Include v0.48.4 HDMI D-pad and separate LAN acceptance jobs, README status.
 # v0.48.4 source after HDMI focus handoff and Android permission settings return.
 # v0.48.3 source including persistent action banner, LAN keyboard reflow, expired PIN warning.
