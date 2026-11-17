@@ -33,6 +33,9 @@ public final class MainActivity extends Activity {
     // Separate last user action from changing D-pad focus hints. On vendor TVs,
     // focus callbacks arrive after click and used to overwrite the only result.
     private TextView lastActionState;
+    private Button hdmiShortcutButton;
+    // Only true when the user explicitly opened vendor overlay settings.
+    private boolean overlayPermissionRequestPending;
     private int remoteTestCount;
     private Button remoteTestButton;
     private boolean initialRemoteFocusSet;
@@ -83,6 +86,7 @@ public final class MainActivity extends Activity {
         // scrolling through edit fields. Soft keyboards on vendor Android 9
         // televisions can trap D-pad focus before permission and HDMI buttons.
         Button hdmiShortcut = button("HDMI katman testi (60 saniye)", () -> startHdmiTest());
+        hdmiShortcutButton = hdmiShortcut;
         Button permissionShortcut = button("Altyazı katmanı iznini aç", () -> {
             requestOverlay();
             // Vendor Android's D-pad routing can skip the next button after
@@ -210,6 +214,20 @@ public final class MainActivity extends Activity {
         if (hdmiEvidenceState != null) refreshHdmiEvidence();
         if (runtimeDiagnosticsState != null) refreshRuntimeDiagnostics();
         refreshPermissionBanner();
+        // Returning from the TV's overlay settings should not strand the user
+        // inside the IP/PIN edit fields. Permission grant selects HDMI, but
+        // the user must still press OK to begin the 60-second hardware probe.
+        if (overlayPermissionRequestPending) {
+            overlayPermissionRequestPending = false;
+            if (Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(this)) {
+                showNotice("Katman izni VERİLDİ — HDMI testi seçildi, başlatmak için OK'e bas.");
+                if (hdmiShortcutButton != null) {
+                    hdmiShortcutButton.post(() -> hdmiShortcutButton.requestFocus());
+                }
+            } else {
+                showNotice("Katman izni VERİLMEDİ. HDMI testi henüz başlatılamaz.");
+            }
+        }
         if (lastActionState != null &&
                 getSharedPreferences("crps_tv", MODE_PRIVATE)
                         .getBoolean("pairing_expired", false)) {
@@ -442,6 +460,7 @@ public final class MainActivity extends Activity {
             return;
         }
         showNotice("Katman izni ayarları açılıyor.");
+        overlayPermissionRequestPending = true;
         try {
             startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
                     Uri.parse("package:" + getPackageName())));
@@ -451,6 +470,7 @@ public final class MainActivity extends Activity {
                         Uri.parse("package:" + getPackageName())));
                 showNotice("TV özel izin sayfasını sunmuyor; uygulama ayarları açıldı.");
             } catch (Exception secondary) {
+                overlayPermissionRequestPending = false;
                 showNotice("Bu TV katman izni sayfasını açmıyor. HDMI testi izin olmadan çalışmaz.");
             }
         }
