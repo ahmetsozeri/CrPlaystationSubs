@@ -80,8 +80,25 @@ def run(output):
         if len(fields) < 3:
             raise RuntimeError("Could not locate actual Android host/port/PIN fields")
         type_field(fields[0], "10.0.2.2")
+        # A vendor ScrollView reflows as Android's soft keyboard opens/closes.
+        # Old cached screen coordinates may then tap a DIFFERENT EditText,
+        # leaving PIN empty and making a correct LAN endpoint look broken.
+        time.sleep(0.6)
+        fields = visible_fields()
+        if len(fields) < 3:
+            raise RuntimeError("PIN field not visible after keyboard reflow")
         # Port is already 8787 on a fresh app; do not risk appending digits.
         type_field(fields[2], pin)
+        time.sleep(0.6)
+        # Confirm what Android's actual widgets hold, not what 'adb input text'
+        # claimed to type. Never record or print the one-time secret PIN.
+        ui = get_ui()
+        edit_texts = [node.attrib.get("text", "") for node in ui.iter("node")
+                      if node.attrib.get("class") == "android.widget.EditText"]
+        evidence["host_field_entered"] = len(edit_texts) >= 3 and edit_texts[0] == "10.0.2.2"
+        evidence["pin_field_filled"] = len(edit_texts) >= 3 and len(edit_texts[2]) == 6
+        if not evidence["host_field_entered"] or not evidence["pin_field_filled"]:
+            raise RuntimeError("Android form reflow prevented host/PIN entry")
         if not tap_control("Bilgisayarla eşleştir"):
             raise RuntimeError("Pairing button inaccessible on Android UI")
         for _ in range(12):
@@ -91,6 +108,13 @@ def run(output):
                 evidence["real_android_http_pairing"] = True
                 break
         if not evidence["real_android_http_pairing"]:
+            screen = get_ui()
+            messages = [node.attrib.get("text", "") for node in screen.iter("node")]
+            evidence["pairing_ui_feedback"] = next((
+                value[:160] for value in messages
+                if value.startswith(("Eşleştirme başarısız", "Geçerli IPv4",
+                                     "Bilgisayara bağlanılıyor", "Eşleştirme başarılı"))
+            ), "not-visible")
             raise RuntimeError("Real Android app did not persist successful PIN pairing")
         if not tap_control("Altyazı gösterimini başlat"):
             raise RuntimeError("Start caption listener button inaccessible")
