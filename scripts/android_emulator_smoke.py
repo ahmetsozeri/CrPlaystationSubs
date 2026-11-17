@@ -236,10 +236,16 @@ def main():
         evidence["external_private_service_denied"] = require_private_service()
         if not evidence["external_private_service_denied"]:
             raise RuntimeError("Android external app was not explicitly denied private OverlayService start")
-        # The ONVO handset is a remote, not a touchscreen. Navigate from
-        # the first focused diagnostic button through the actual scroll form.
-        # v0.48.1 previously used input.tap here and could miss TV focus bugs.
-        evidence["hdmi_dpad_navigation"] = focus_and_click_with_tv_remote(LABEL)
+        # The user reported that permission/HDMI buttons gave no response.
+        # Prove both buttons respond to the ACTUAL D-pad remote, not touch.
+        evidence["permission_dpad_navigation"] = focus_and_click_with_tv_remote(
+            "Altyazı katmanı iznini aç", max_moves=8)
+        evidence["permission_dpad_feedback_visible"] = bool(
+            find_control(get_ui(), "Katman izni zaten verilmiş"))
+        if not evidence["permission_dpad_feedback_visible"]:
+            raise RuntimeError("Remote activated overlay permission button but no visible feedback")
+        evidence["hdmi_dpad_navigation"] = focus_and_click_with_tv_remote(
+            LABEL, max_moves=8)
         evidence["hdmi_started_with_real_dpad_center"] = True
         evidence["ui_control_found"] = True
         # User-facing 60-second timer; inspect before it naturally expires.
