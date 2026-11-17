@@ -17,6 +17,13 @@ jobs:
     timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
+      - name: Fail fast on ONVO remote button and D-pad tests
+        shell: pwsh
+        run: |
+          python -m unittest discover -s scripts -p 'test_tv_remote_ui_v48.py' -v
+          if ($LASTEXITCODE -ne 0) { throw 'Remote UI contract failed' }
+          python -m unittest discover -s scripts -p 'test_tv_remote_dpad_v481.py' -v
+          if ($LASTEXITCODE -ne 0) { throw 'Remote D-pad traversal contract failed' }
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
