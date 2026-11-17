@@ -1,5 +1,6 @@
 name: CrPlaystationSubs ONVO remote and overlay diagnostic APK
-# This build diagnoses TV remote buttons/permissions. Emulator is NOT HDMI.
+# This build requires actual DPAD_UP/DOWN/CENTER navigation to HDMI button.
+# Emulator is NOT external HDMI or physical ONVO acceptance.
 on:
   push:
     paths:
@@ -70,6 +71,7 @@ jobs:
         shell: bash
         run: |
           python3 -m unittest discover -s scripts -p 'test_tv_remote_ui_v48.py' -v
+          python3 -m unittest discover -s scripts -p 'test_tv_remote_dpad_v481.py' -v
           python3 -m unittest discover -s scripts -p 'test_android_emulator_smoke.py' -v
           python3 -m unittest discover -s scripts -p 'test_android_visible_overlay_evidence.py' -v
       - name: Install genuine screenshot OCR
