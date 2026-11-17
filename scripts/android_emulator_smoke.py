@@ -70,6 +70,31 @@ def tap_control(title):
         time.sleep(0.8)
     return False
 
+def focus_and_click_with_tv_remote(title: str, *, max_moves: int = 24):
+    """Use actual D-pad moves + OK, never an adb touchscreen tap.
+
+    A TV has no touchscreen. Android emulator tap-based success does NOT
+    establish that a real TV remote can reach the HDMI button. Capture
+    navigation trace so a failure distinguishes focus vs service/permission.
+    """
+    trace = []
+    for move in range(max_moves + 1):
+        tree = get_ui()
+        selected = [(node.attrib.get("text", ""), node.attrib.get("class", ""))
+                    for node in tree.iter("node")
+                    if node.attrib.get("focused") == "true"]
+        trace.append({"move": move, "focused": selected[:4]})
+        if any(title in name and widget.endswith("Button")
+               for name, widget in selected):
+            adb("shell", "input", "keyevent", "23")  # DPAD_CENTER (OK)
+            return trace
+        if move < max_moves:
+            adb("shell", "input", "keyevent", "20")  # DPAD_DOWN
+            time.sleep(0.25)
+    raise RuntimeError("TV remote could not focus '" + title
+                       + "' after " + str(max_moves)
+                       + " DPAD_DOWN presses; navigation=" + repr(trace[-8:]))
+
 def overlay_window_registered(windows: str) -> bool:
     """The overlay window may exist but be deliberately invisible before SHOW.
 
@@ -211,9 +236,11 @@ def main():
         evidence["external_private_service_denied"] = require_private_service()
         if not evidence["external_private_service_denied"]:
             raise RuntimeError("Android external app was not explicitly denied private OverlayService start")
-        # Exercise the actual USER BUTTON, not a shell-only private service intent.
-        if not tap_control(LABEL):
-            raise RuntimeError("HDMI test button not found via actual Android UI")
+        # The ONVO handset is a remote, not a touchscreen. Navigate from
+        # the first focused diagnostic button through the actual scroll form.
+        # v0.48.1 previously used input.tap here and could miss TV focus bugs.
+        evidence["hdmi_dpad_navigation"] = focus_and_click_with_tv_remote(LABEL)
+        evidence["hdmi_started_with_real_dpad_center"] = True
         evidence["ui_control_found"] = True
         # User-facing 60-second timer; inspect before it naturally expires.
         for _ in range(12):
