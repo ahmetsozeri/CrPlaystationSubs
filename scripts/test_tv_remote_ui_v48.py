@@ -24,6 +24,14 @@ class RemoteUiTests(unittest.TestCase):
         self.assertIn('dispatchKeyEvent(KeyEvent event)',MAIN)
         self.assertIn('remoteTestButton.performClick()',MAIN)
         self.assertIn('BASILDI:',MAIN)
+    def test_authorized_permission_automatically_focuses_next_hdmi_button(self):
+        self.assertIn('hdmiShortcut.post(() ->', MAIN)
+        self.assertIn('hdmiShortcut.requestFocus()', MAIN)
+        self.assertIn('HDMI TESTİ SEÇİLDİ', MAIN)
+        # Clicking permission may move focus, but MUST NOT auto-run the probe.
+        self.assertIn('Button hdmiShortcut = button(', MAIN)
+        self.assertIn('startHdmiTest()', MAIN)
+
     def test_last_user_action_is_not_overwritten_by_focus_hint(self):
         self.assertIn('outer.addView(lastActionState);', MAIN)
         self.assertIn('lastActionState.setText("SON İŞLEM: " + message)', MAIN)
