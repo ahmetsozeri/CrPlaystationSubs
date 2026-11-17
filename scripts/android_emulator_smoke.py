@@ -240,9 +240,22 @@ def main():
         # Prove both buttons respond to the ACTUAL D-pad remote, not touch.
         evidence["permission_dpad_navigation"] = focus_and_click_with_tv_remote(
             "Altyazı katmanı iznini aç", max_moves=8)
+        permission_ui = get_ui()
+        (args.output / "permission_after.xml").write_text(
+            ET.tostring(permission_ui, encoding="unicode"), encoding="utf-8")
         evidence["permission_dpad_feedback_visible"] = bool(
-            find_control(get_ui(), "Katman izni zaten verilmiş"))
+            find_control(permission_ui, "Katman izni zaten verilmiş"))
+        evidence["permission_action_banner_visible"] = bool(
+            find_control(permission_ui, "SON İŞLEM:"))
         if not evidence["permission_dpad_feedback_visible"]:
+            # Visible short labels only; no pairing PIN is entered yet.
+            evidence["permission_feedback_debug"] = [
+                node.attrib.get("text", "")[:90] for node in permission_ui.iter("node")
+                if ("KATMAN" in node.attrib.get("text", "") or
+                    "İŞLEM" in node.attrib.get("text", "") or
+                    "BASILDI" in node.attrib.get("text", "") or
+                    "Katman" in node.attrib.get("text", ""))
+            ][:8]
             raise RuntimeError("Remote activated overlay permission button but no visible feedback")
         evidence["hdmi_dpad_navigation"] = focus_and_click_with_tv_remote(
             LABEL, max_moves=8)
