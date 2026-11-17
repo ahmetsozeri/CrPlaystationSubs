@@ -128,6 +128,7 @@ STUBS = {
        public boolean hasWindowFocus(){return true;}
        public boolean performClick(){return true;}
        public void setFocusableInTouchMode(boolean value){}
+       public void setContentDescription(CharSequence label){}
        public static int generateViewId(){return 123;}
        public void setId(int id){}public int getId(){return 123;}
        public void setNextFocusDownId(int id){}public void setNextFocusUpId(int id){}
