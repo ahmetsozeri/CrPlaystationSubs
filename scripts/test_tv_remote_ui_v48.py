@@ -24,6 +24,13 @@ class RemoteUiTests(unittest.TestCase):
         self.assertIn('dispatchKeyEvent(KeyEvent event)',MAIN)
         self.assertIn('remoteTestButton.performClick()',MAIN)
         self.assertIn('BASILDI:',MAIN)
+    def test_returning_from_vendor_permission_settings_focuses_hdmi(self):
+        self.assertIn('overlayPermissionRequestPending = true;', MAIN)
+        self.assertIn('overlayPermissionRequestPending = false;', MAIN)
+        self.assertIn('hdmiShortcutButton.post(() -> hdmiShortcutButton.requestFocus())', MAIN)
+        self.assertIn('Katman izni VERİLMEDİ', MAIN)
+        self.assertIn('başlatmak için OK', MAIN)
+
     def test_authorized_permission_automatically_focuses_next_hdmi_button(self):
         self.assertIn('hdmiShortcut.post(() ->', MAIN)
         self.assertIn('hdmiShortcut.requestFocus()', MAIN)
