@@ -240,6 +240,8 @@ def main():
         # Prove both buttons respond to the ACTUAL D-pad remote, not touch.
         evidence["permission_dpad_navigation"] = focus_and_click_with_tv_remote(
             "Altyazı katmanı iznini aç", max_moves=8)
+        # Let Android finish the button click and the main-thread focus handoff.
+        time.sleep(0.45)
         permission_ui = get_ui()
         (args.output / "permission_after.xml").write_text(
             ET.tostring(permission_ui, encoding="unicode"), encoding="utf-8")
