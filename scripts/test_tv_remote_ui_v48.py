@@ -24,6 +24,13 @@ class RemoteUiTests(unittest.TestCase):
         self.assertIn('dispatchKeyEvent(KeyEvent event)',MAIN)
         self.assertIn('remoteTestButton.performClick()',MAIN)
         self.assertIn('BASILDI:',MAIN)
+    def test_last_user_action_is_not_overwritten_by_focus_hint(self):
+        self.assertIn('outer.addView(lastActionState);', MAIN)
+        self.assertIn('lastActionState.setText("SON İŞLEM: " + message)', MAIN)
+        self.assertIn('b.setOnFocusChangeListener', MAIN)
+        self.assertLess(MAIN.index('outer.addView(lastActionState);'),
+                        MAIN.index('outer.addView(scroll,'))
+
     def test_permission_and_hdmi_buttons_are_pinned_before_scroll(self):
         self.assertIn('outer.addView(permissionShortcut);', MAIN)
         self.assertIn('outer.addView(hdmiShortcut);', MAIN)
