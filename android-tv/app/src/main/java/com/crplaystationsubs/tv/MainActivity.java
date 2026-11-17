@@ -30,6 +30,9 @@ public final class MainActivity extends Activity {
     private EditText hostBox, portBox, pinBox;
     private TextView state, styleState, hdmiEvidenceState, runtimeDiagnosticsState;
     private TextView permissionState;
+    // Separate last user action from changing D-pad focus hints. On vendor TVs,
+    // focus callbacks arrive after click and used to overwrite the only result.
+    private TextView lastActionState;
     private int remoteTestCount;
     private Button remoteTestButton;
     private boolean initialRemoteFocusSet;
@@ -58,6 +61,10 @@ public final class MainActivity extends Activity {
         permissionState = text("", 15, Color.WHITE);
         permissionState.setPadding(dp(18), dp(4), dp(18), dp(4));
         outer.addView(permissionState);
+        lastActionState = text("SON İŞLEM: Henüz düğmeye basılmadı", 15, Color.WHITE);
+        lastActionState.setBackgroundColor(0xFF33465C);
+        lastActionState.setPadding(dp(18), dp(4), dp(18), dp(4));
+        outer.addView(lastActionState);
         refreshPermissionBanner();
         Button remoteTest = button("KUMANDA TESTİ — OK'e bas", () -> {
             remoteTestCount++;
@@ -213,6 +220,9 @@ public final class MainActivity extends Activity {
 
     private void showNotice(String message) {
         state.setText(message);
+        // Keep the action result visible even if a later focus change rewrites
+        // the focus-hint banner. This is essential for remote-only ONVO checks.
+        if (lastActionState != null) lastActionState.setText("SON İŞLEM: " + message);
         Toast.makeText(this, message.length() > 110 ? message.substring(0, 110) : message,
                 Toast.LENGTH_LONG).show();
     }
