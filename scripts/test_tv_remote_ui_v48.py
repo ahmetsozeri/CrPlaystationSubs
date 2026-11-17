@@ -2,9 +2,9 @@
 from pathlib import Path
 import unittest
 ROOT=Path(__file__).resolve().parents[1]
-MAIN=(ROOT/'android-tv/app/src/main/java/com/crplaystationsubs/tv/MainActivity.java').read_text()
-SERVICE=(ROOT/'android-tv/app/src/main/java/com/crplaystationsubs/tv/OverlayService.java').read_text()
-EMULATOR=(ROOT/'scripts/android_emulator_smoke.py').read_text()
+MAIN=(ROOT/'android-tv/app/src/main/java/com/crplaystationsubs/tv/MainActivity.java').read_text(encoding='utf-8')
+SERVICE=(ROOT/'android-tv/app/src/main/java/com/crplaystationsubs/tv/OverlayService.java').read_text(encoding='utf-8')
+EMULATOR=(ROOT/'scripts/android_emulator_smoke.py').read_text(encoding='utf-8')
 class RemoteUiTests(unittest.TestCase):
     def test_action_banner_pinned_above_scroll(self):
         self.assertLess(MAIN.index('outer.addView(state);'), MAIN.index('outer.addView(scroll,'))
